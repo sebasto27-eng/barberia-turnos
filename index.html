@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Turnos de Barbería</title>
+<meta name="description" content="Reservá tu turno en la barbería: elegí servicio, barbero, día y horario.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='10' y='2' width='12' height='28' rx='6' fill='%23fff' stroke='%231f3a68' stroke-width='2'/%3E%3Cpath d='M11 8l10 5M11 15l10 5M11 22l10 5' stroke='%23b3262e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="pole" aria-hidden="true"></div>
+    <h1 id="shopName">Turnos de Barbería</h1>
+    <p class="sub" id="hours">Cargando horarios…</p>
+  </header>
+
+  <div id="bookingFlow" class="flow">
+    <section class="card" aria-labelledby="h-serv">
+      <h2 id="h-serv"><span class="n">1</span>Servicio</h2>
+      <div class="chips" id="services"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-barb">
+      <h2 id="h-barb"><span class="n">2</span>Barbero</h2>
+      <div class="chips" id="barbers"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-day">
+      <h2 id="h-day"><span class="n">3</span>Día</h2>
+      <div class="days" id="days"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-time">
+      <h2 id="h-time"><span class="n">4</span>Horario</h2>
+      <div class="slots" id="slots"></div>
+      <p class="note" id="slotsNote">Cargando disponibilidad…</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-data">
+      <h2 id="h-data"><span class="n">5</span>Tus datos</h2>
+      <form id="form" class="form" novalidate>
+        <label for="name">Nombre<input id="name" autocomplete="name" required maxlength="60" placeholder="Nombre y apellido"></label>
+        <label for="phone">Teléfono<input id="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="Ej: 3465 123456"></label>
+      </form>
+      <p class="summary" id="summary"></p>
+      <button class="primary" id="confirm" type="submit" form="form" disabled>Reservar turno</button>
+      <p class="msg" id="msg" role="status"></p>
+    </section>
+  </div>
+
+  <section class="card done" id="done" hidden aria-labelledby="h-done">
+    <h2 id="h-done">Turno reservado</h2>
+    <p class="big" id="doneText"></p>
+    <p class="note">Último paso: avisale al barbero por WhatsApp para que te confirme. El mensaje ya está escrito, solo tocá Enviar.</p>
+    <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Enviar confirmación por WhatsApp</a>
+    <p class="note">Si no se abre WhatsApp, escribile al <strong id="waNumber" class="sel"></strong>.</p>
+    <button class="ghost" id="again" type="button">Reservar otro turno</button>
+  </section>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

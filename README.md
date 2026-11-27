@@ -8,7 +8,13 @@ Micro app para reservar turnos en una barbería. Sitio estático (HTML + JS, sin
 2. El turno se guarda en Supabase. Si dos personas eligen el mismo horario, solo la primera lo consigue.
 3. Se abre un botón de WhatsApp con el mensaje ya escrito para el barbero elegido; el cliente toca **Enviar** y el barbero confirma por WhatsApp.
 
-## Configurar la barbería (en Supabase → Table Editor)
+## Panel de administración
+
+Entrá a `/admin` (por ejemplo https://barberia-turnos-delta.vercel.app/admin) con el usuario administrador. Desde ahí se agregan o editan barberos y su WhatsApp, se cambian precios y servicios, se ajustan días y horarios de atención, y se ven o cancelan los próximos turnos.
+
+Para sumar otro administrador: crealo en Supabase → Authentication → Users → Add user (con *Auto Confirm User*) y agregá su email (en minúsculas) a la tabla `admins`.
+
+## Configurar la barbería a mano (en Supabase → Table Editor)
 
 | Tabla | Qué cambiar |
 |---|---|

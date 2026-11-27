@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panel · Barbería</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f3a68">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='10' y='2' width='12' height='28' rx='6' fill='%23fff' stroke='%231f3a68' stroke-width='2'/%3E%3Cpath d='M11 8l10 5M11 15l10 5M11 22l10 5' stroke='%23b3262e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main class="admin">
+
+  <!-- Login -->
+  <section id="login" class="login">
+    <div class="hero">
+      <div class="pole" aria-hidden="true"></div>
+      <h1>Panel</h1>
+      <p>Barberos, precios y horarios de la barbería.</p>
+    </div>
+    <form id="loginForm" class="content" novalidate>
+      <label class="field" for="email"><span>Email</span><input id="email" type="email" autocomplete="username" required></label>
+      <label class="field" for="password"><span>Contraseña</span><input id="password" type="password" autocomplete="current-password" required></label>
+      <p class="msg" id="loginMsg" role="status"></p>
+      <button class="cta" type="submit" id="loginBtn">Entrar</button>
+      <p class="hint">Solo para el personal de la barbería.</p>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <section id="panel" hidden>
+    <header class="top admin-top">
+      <div class="nav"><strong class="brand" id="brand">Panel</strong><button class="back" type="button" id="logout">Salir</button></div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" type="button" data-tab="turnos" aria-selected="true">Turnos</button>
+        <button role="tab" type="button" data-tab="barberos" aria-selected="false">Barberos</button>
+        <button role="tab" type="button" data-tab="servicios" aria-selected="false">Precios</button>
+        <button role="tab" type="button" data-tab="horarios" aria-selected="false">Horarios</button>
+      </nav>
+    </header>
+
+    <div class="content" id="tab-turnos" role="tabpanel">
+      <p class="lead">Próximos turnos. Cancelar un turno libera el horario.</p>
+      <div id="bookings" class="list"></div>
+    </div>
+
+    <div class="content" id="tab-barberos" role="tabpanel" hidden>
+      <p class="lead">El WhatsApp es el número al que le llega el mensaje del cliente. Escribilo como lo marcás en el celular, por ejemplo 3465 430854.</p>
+      <div id="barbersList" class="list"></div>
+      <button class="ghost add" type="button" id="addBarber">+ Agregar barbero</button>
+    </div>
+
+    <div class="content" id="tab-servicios" role="tabpanel" hidden>
+      <p class="lead">Los precios se ven en la app apenas guardás.</p>
+      <div id="servicesList" class="list"></div>
+      <button class="ghost add" type="button" id="addService">+ Agregar servicio</button>
+    </div>
+
+    <div class="content" id="tab-horarios" role="tabpanel" hidden>
+      <form id="settingsForm" class="card-form" novalidate>
+        <label class="field" for="shopName"><span>Nombre del local</span><input id="shopName" maxlength="40" required></label>
+        <fieldset class="field days-pick"><legend><span>Días de atención</span></legend><div id="openDays"></div></fieldset>
+        <div class="row2">
+          <label class="field" for="startTime"><span>Abre</span><input id="startTime" type="time" step="900" required></label>
+          <label class="field" for="endTime"><span>Cierra</span><input id="endTime" type="time" step="900" required></label>
+        </div>
+        <div class="row2">
+          <label class="field" for="stepMin"><span>Duración del turno</span>
+            <select id="stepMin"><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="40">40 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+          <label class="field" for="daysAhead"><span>Se puede reservar con</span>
+            <select id="daysAhead"><option value="7">1 semana</option><option value="14">2 semanas</option><option value="21">3 semanas</option><option value="30">1 mes</option></select></label>
+        </div>
+        <p class="msg" id="settingsMsg" role="status"></p>
+        <button class="cta" type="submit">Guardar horarios</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</main>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

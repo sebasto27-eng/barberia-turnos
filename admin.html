@@ -40,6 +40,7 @@
         <button role="tab" type="button" data-tab="barberos" aria-selected="false">Barberos</button>
         <button role="tab" type="button" data-tab="servicios" aria-selected="false">Precios</button>
         <button role="tab" type="button" data-tab="horarios" aria-selected="false">Horarios</button>
+        <button role="tab" type="button" data-tab="cuenta" aria-selected="false">Cuenta</button>
       </nav>
     </header>
 
@@ -76,6 +77,15 @@
         </div>
         <p class="msg" id="settingsMsg" role="status"></p>
         <button class="cta" type="submit">Guardar horarios</button>
+      </form>
+    </div>
+    <div class="content" id="tab-cuenta" role="tabpanel" hidden>
+      <form id="pwForm" class="card-form" novalidate>
+        <p class="lead" id="whoami"></p>
+        <label class="field" for="newPw"><span>Nueva contraseña</span><input id="newPw" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label class="field" for="newPw2"><span>Repetila</span><input id="newPw2" type="password" autocomplete="new-password" minlength="8" required></label>
+        <p class="hint" style="text-align:left">Mínimo 8 caracteres.</p>
+        <button class="cta" type="submit">Cambiar contraseña</button>
       </form>
     </div>
   </section>

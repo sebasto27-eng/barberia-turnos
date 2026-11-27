@@ -76,7 +76,7 @@ const waPretty = n => n ? `+54 9 ${n.slice(3, n.length - 6)} ${n.slice(-6)}` : "
 const waLocal = n => n && n.startsWith("549") ? n.slice(3) : n;
 
 /* ---------- Pestañas ---------- */
-const loaders = { turnos: loadBookings, barberos: loadBarbers, servicios: loadServices, horarios: loadSettings };
+const loaders = { turnos: loadBookings, barberos: loadBarbers, servicios: loadServices, horarios: loadSettings, cuenta: () => { $("whoami").textContent = session?.email ? `Entraste como ${session.email}.` : ""; } };
 function openTab(name) {
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
   document.querySelectorAll("[role=tabpanel]").forEach(p => p.hidden = p.id !== "tab-" + name);
@@ -225,6 +225,21 @@ $("settingsForm").addEventListener("submit", async e => {
   if (body.start_min >= body.end_min) return toast("El cierre tiene que ser después de la apertura.", true);
   try { await api("settings?id=eq.1", { method: "PATCH", body: JSON.stringify(body) }); toast("Horarios guardados."); $("brand").textContent = body.shop_name; }
   catch (err) { toast(friendly(err), true); }
+});
+
+/* ---------- Cuenta ---------- */
+$("pwForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const a = $("newPw").value, b = $("newPw2").value;
+  if (a.length < 8) return toast("La contraseña tiene que tener al menos 8 caracteres.", true);
+  if (a !== b) return toast("Las contraseñas no coinciden.", true);
+  try {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, { method: "PUT", headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await token()}`, "Content-Type": "application/json" }, body: JSON.stringify({ password: a }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.msg || j.message || "error");
+    $("newPw").value = $("newPw2").value = "";
+    toast("Contraseña cambiada. La próxima vez entrá con la nueva.");
+  } catch (err) { if (err.message !== "sin_sesion") toast(/weak|short|length/i.test(err.message) ? "Elegí una contraseña más larga o más difícil." : /same|different/i.test(err.message) ? "La nueva contraseña tiene que ser distinta de la actual." : "No se pudo cambiar la contraseña.", true); }
 });
 
 /* ---------- Login ---------- */

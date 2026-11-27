@@ -4,63 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Turnos de Barbería</title>
-<meta name="description" content="Reservá tu turno en la barbería: elegí servicio, barbero, día y horario.">
+<meta name="description" content="Reservá tu turno en la barbería en 4 pasos: servicio, barbero, día y horario, y tus datos.">
+<meta name="theme-color" content="#1f3a68">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='10' y='2' width='12' height='28' rx='6' fill='%23fff' stroke='%231f3a68' stroke-width='2'/%3E%3Cpath d='M11 8l10 5M11 15l10 5M11 22l10 5' stroke='%23b3262e' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="pole" aria-hidden="true"></div>
-    <h1 id="shopName">Turnos de Barbería</h1>
-    <p class="sub" id="hours">Cargando horarios…</p>
-  </header>
+<main class="app">
 
-  <div id="bookingFlow" class="flow">
-    <section class="card" aria-labelledby="h-serv">
-      <h2 id="h-serv"><span class="n">1</span>Servicio</h2>
-      <div class="chips" id="services"></div>
-    </section>
-
-    <section class="card" aria-labelledby="h-barb">
-      <h2 id="h-barb"><span class="n">2</span>Barbero</h2>
-      <div class="chips" id="barbers"></div>
-    </section>
-
-    <section class="card" aria-labelledby="h-day">
-      <h2 id="h-day"><span class="n">3</span>Día</h2>
-      <div class="days" id="days"></div>
-    </section>
-
-    <section class="card" aria-labelledby="h-time">
-      <h2 id="h-time"><span class="n">4</span>Horario</h2>
-      <div class="slots" id="slots"></div>
-      <p class="note" id="slotsNote">Cargando disponibilidad…</p>
-    </section>
-
-    <section class="card" aria-labelledby="h-data">
-      <h2 id="h-data"><span class="n">5</span>Tus datos</h2>
-      <form id="form" class="form" novalidate>
-        <label for="name">Nombre<input id="name" autocomplete="name" required maxlength="60" placeholder="Nombre y apellido"></label>
-        <label for="phone">Teléfono<input id="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="Ej: 3465 123456"></label>
-      </form>
-      <p class="summary" id="summary"></p>
-      <button class="primary" id="confirm" type="submit" form="form" disabled>Reservar turno</button>
-      <p class="msg" id="msg" role="status"></p>
-    </section>
-  </div>
-
-  <section class="card done" id="done" hidden aria-labelledby="h-done">
-    <h2 id="h-done">Turno reservado</h2>
-    <p class="big" id="doneText"></p>
-    <p class="note">Último paso: avisale al barbero por WhatsApp para que te confirme. El mensaje ya está escrito, solo tocá Enviar.</p>
-    <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Enviar confirmación por WhatsApp</a>
-    <p class="note">Si no se abre WhatsApp, escribile al <strong id="waNumber" class="sel"></strong>.</p>
-    <button class="ghost" id="again" type="button">Reservar otro turno</button>
+  <!-- 0 · Inicio -->
+  <section class="screen" id="s-inicio" data-step="0">
+    <div class="hero">
+      <div class="pole" aria-hidden="true"></div>
+      <h1 id="shopName">Barbería</h1>
+      <p>Reservá tu turno en menos de un minuto.</p>
+    </div>
+    <div class="content">
+      <div class="info"><small>Horario</small><b id="hours">Cargando…</b></div>
+      <div class="info"><small>Turnos</small><b id="stepInfo">Con confirmación por WhatsApp</b></div>
+      <p class="msg err" id="loadError" hidden></p>
+    </div>
+    <div class="foot">
+      <button class="cta" id="start" type="button" disabled>Reservar turno</button>
+      <p class="hint">4 pasos · no hace falta cuenta</p>
+    </div>
   </section>
-</div>
+
+  <!-- 1 · Servicio -->
+  <section class="screen" id="s-servicio" data-step="1" hidden>
+    <header class="top">
+      <div class="nav"><button class="back" type="button" data-back>‹ Inicio</button><span class="step">Paso 1 de 4</span></div>
+      <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <h2>¿Qué te hacés?</h2>
+      <p class="lead">Elegí un servicio.</p>
+    </header>
+    <div class="content" id="services" role="radiogroup" aria-label="Servicio"></div>
+    <div class="foot"><button class="cta" type="button" data-next disabled>Siguiente</button></div>
+  </section>
+
+  <!-- 2 · Barbero -->
+  <section class="screen" id="s-barbero" data-step="2" hidden>
+    <header class="top">
+      <div class="nav"><button class="back" type="button" data-back>‹ Atrás</button><span class="step">Paso 2 de 4</span></div>
+      <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <h2>¿Con quién?</h2>
+      <p class="lead" id="leadBarber"></p>
+    </header>
+    <div class="content" id="barbers" role="radiogroup" aria-label="Barbero"></div>
+    <div class="foot"><button class="cta" type="button" data-next disabled>Siguiente</button></div>
+  </section>
+
+  <!-- 3 · Día y horario -->
+  <section class="screen" id="s-horario" data-step="3" hidden>
+    <header class="top">
+      <div class="nav"><button class="back" type="button" data-back>‹ Atrás</button><span class="step">Paso 3 de 4</span></div>
+      <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <h2>¿Cuándo?</h2>
+      <p class="lead" id="leadWhen"></p>
+    </header>
+    <div class="content">
+      <div class="days" id="days" role="radiogroup" aria-label="Día"></div>
+      <div id="slots"></div>
+      <p class="note" id="slotsNote">Cargando disponibilidad…</p>
+    </div>
+    <div class="foot"><button class="cta" type="button" data-next disabled>Siguiente</button></div>
+  </section>
+
+  <!-- 4 · Tus datos -->
+  <section class="screen" id="s-datos" data-step="4" hidden>
+    <header class="top">
+      <div class="nav"><button class="back" type="button" data-back>‹ Atrás</button><span class="step">Paso 4 de 4</span></div>
+      <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <h2>Tus datos</h2>
+      <p class="lead">Revisá y confirmá tu turno.</p>
+    </header>
+    <form class="content" id="form" novalidate>
+      <dl class="summary" id="summary"></dl>
+      <label class="field" for="name"><span>Nombre</span><input id="name" autocomplete="name" required maxlength="60" placeholder="Nombre y apellido"></label>
+      <label class="field" for="phone"><span>Teléfono</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="Ej: 3465 123456"></label>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+    <div class="foot">
+      <button class="cta" id="confirm" type="submit" form="form" disabled>Confirmar turno</button>
+      <p class="hint">Al confirmar se reserva el horario.</p>
+    </div>
+  </section>
+
+  <!-- 5 · Listo -->
+  <section class="screen" id="s-listo" data-step="5" hidden>
+    <div class="content done">
+      <div class="ok" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>¡Turno reservado!</h2>
+      <p class="when" id="doneText"></p>
+      <p class="lead" id="doneHint"></p>
+      <p class="hint">Si no se abre WhatsApp, escribile al <strong id="waNumber" class="sel"></strong>.</p>
+    </div>
+    <div class="foot">
+      <a class="cta wa" id="waLink" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button class="ghost" id="again" type="button">Reservar otro turno</button>
+    </div>
+  </section>
+
+</main>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

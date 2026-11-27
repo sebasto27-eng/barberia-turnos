@@ -150,7 +150,7 @@ function render() {
 /* ---------- Datos ---------- */
 async function loadTaken() {
   try {
-    const rows = await rpc("taken_slots", { p_from: ymd(new Date()) });
+    const rows = await rpc("shop_taken_slots", { p_shop: state.settings.id, p_from: ymd(new Date()) });
     state.taken = new Set(rows.map(r => slotKey(r.barber_id, r.date, r.time.slice(0, 5))));
     state.loaded = true;
     render();
@@ -206,14 +206,25 @@ function showDone({ barber, service, date, time, name, phone }) {
   go(5);
 }
 
+function notFound() {
+  $("shopName").textContent = "Barbería no encontrada";
+  document.title = "Barbería no encontrada";
+  $("hours").textContent = "—"; $("stepInfo").textContent = "—";
+  const e = $("loadError"); e.hidden = false;
+  e.textContent = "No encontramos ninguna barbería con esta dirección. Revisá el link que te pasaron.";
+}
+
 async function init() {
   try {
-    const [settings, services, barbers] = await Promise.all([
-      api("settings?select=*&id=eq.1"),
-      api("services?select=id,name,price&order=sort"),
-      api("barbers?select=id,name,whatsapp&order=sort"),
+    const slug = decodeURIComponent(location.pathname.split("/")[1] || "").toLowerCase();
+    const shops = await api(`shops?select=*&active=is.true&${slug ? "slug=eq." + encodeURIComponent(slug) : "is_default=is.true"}`);
+    if (!shops.length) { notFound(); return; }
+    const shop = shops[0];
+    const [services, barbers] = await Promise.all([
+      api(`services?select=id,name,price&shop_id=eq.${shop.id}&active=is.true&order=sort`),
+      api(`barbers?select=id,name,whatsapp&shop_id=eq.${shop.id}&active=is.true&order=sort`),
     ]);
-    state.settings = settings[0]; state.services = services; state.barbers = barbers;
+    state.settings = shop; state.services = services; state.barbers = barbers;
   } catch {
     $("hours").textContent = "—";
     const e = $("loadError"); e.hidden = false;
@@ -221,14 +232,18 @@ async function init() {
     return;
   }
   const s = state.settings;
-  if (s.shop_name) { $("shopName").textContent = s.shop_name; document.title = `Turnos · ${s.shop_name}`; }
+  $("shopName").textContent = s.name; document.title = `Turnos · ${s.name}`;
+  if (!state.services.length || !state.barbers.length) {
+    const e = $("loadError"); e.hidden = false;
+    e.textContent = "Esta barbería todavía no cargó sus servicios o barberos. Volvé a intentar más tarde.";
+  }
   const od = [...s.open_days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
   $("hours").textContent = `${cap(WDL[od[0]])} a ${WDL[od[od.length - 1]]} · ${hm(s.start_min)} a ${hm(s.end_min)}`;
   $("stepInfo").textContent = `De ${s.step_min} minutos, con confirmación por WhatsApp`;
   for (let i = 0; i < s.days_ahead; i++) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); state.days.push(d); }
   state.date = ymd(state.days.find(d => s.open_days.includes(d.getDay())) || state.days[0]);
   if (state.services.length === 1) state.service = state.services[0].id;
-  $("start").disabled = false;
+  $("start").disabled = !state.services.length || !state.barbers.length;
   render();
   loadTaken();
   setInterval(loadTaken, 30000);

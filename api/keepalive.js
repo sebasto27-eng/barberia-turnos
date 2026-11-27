@@ -8,10 +8,11 @@ module.exports = async (req, res) => {
   const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" };
   const started = Date.now();
   try {
-    const [settings, slots] = await Promise.all([
-      fetch(`${SUPABASE_URL}/rest/v1/settings?select=id&id=eq.1`, { headers }),
-      fetch(`${SUPABASE_URL}/rest/v1/rpc/taken_slots`, { method: "POST", headers, body: JSON.stringify({ p_from: new Date().toISOString().slice(0, 10) }) }),
+    const [settings] = await Promise.all([
+      fetch(`${SUPABASE_URL}/rest/v1/shops?select=id&is_default=is.true`, { headers }),
     ]);
+    const shop = settings.ok ? (await settings.json())[0] : null;
+    const slots = await fetch(`${SUPABASE_URL}/rest/v1/rpc/shop_taken_slots`, { method: "POST", headers, body: JSON.stringify({ p_shop: shop?.id || null, p_from: new Date().toISOString().slice(0, 10) }) });
     const ok = settings.ok && slots.ok;
     res.setHeader("Cache-Control", "no-store");
     res.status(ok ? 200 : 502).json({ ok, settings: settings.status, slots: slots.status, ms: Date.now() - started, at: new Date().toISOString() });

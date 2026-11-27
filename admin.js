@@ -9,6 +9,14 @@ const WDL = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "S
 const MO = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const money = n => "$" + Number(n).toLocaleString("es-AR");
 
+/* ---------- Barbería actual ---------- */
+let shops = [], shop = null, isSuper = false;
+const SHOP_KEY = "barberia-admin-shop";
+const pubUrl = s => location.origin + (s.is_default ? "/" : "/" + s.slug);
+const SID = () => shop.id;
+function slugify(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40); }
+function rpcA(fn, args) { return api(`rpc/${fn}`, { method: "POST", body: JSON.stringify(args || {}), headers: { Prefer: "" } }); }
+
 /* ---------- Sesión ---------- */
 const KEY = "barberia-admin-session";
 let session = null;
@@ -52,7 +60,12 @@ function friendly(e) {
   if (m.includes("barbers_whatsapp_digits")) return "El WhatsApp no es válido. Revisá el número.";
   if (m.includes("name_len")) return "Falta el nombre.";
   if (m.includes("services_price_pos")) return "El precio no puede ser negativo.";
-  if (m.includes("settings_hours")) return "Revisá los horarios: el cierre tiene que ser después de la apertura.";
+  if (m.includes("slug_ocupado") || m.includes("shops_slug_key")) return "Ese link ya lo usa otra barbería. Elegí otro.";
+  if (m.includes("shops_slug_check")) return "El link solo puede tener letras minúsculas, números y guiones (3 a 40).";
+  if (m.includes("email_invalido")) return "El email no es válido.";
+  if (m.includes("clave_corta")) return "La contraseña temporal tiene que tener al menos 8 caracteres.";
+  if (m.includes("sin_permiso")) return "Solo el administrador general puede hacer esto.";
+  if (m.includes("shops_hours") || m.includes("settings_hours")) return "Revisá los horarios: el cierre tiene que ser después de la apertura.";
   if (m.includes("foreign key")) return "No se puede borrar porque tiene turnos cargados. Desactivalo en su lugar.";
   if (e.status === 401 || e.status === 403 || m.includes("row-level security")) return "Tu usuario no tiene permiso para hacer cambios.";
   return "No se pudo guardar. Probá de nuevo.";
@@ -76,7 +89,7 @@ const waPretty = n => n ? `+54 9 ${n.slice(3, n.length - 6)} ${n.slice(-6)}` : "
 const waLocal = n => n && n.startsWith("549") ? n.slice(3) : n;
 
 /* ---------- Pestañas ---------- */
-const loaders = { turnos: loadBookings, barberos: loadBarbers, servicios: loadServices, horarios: loadSettings, cuenta: () => { $("whoami").textContent = session?.email ? `Entraste como ${session.email}.` : ""; } };
+const loaders = { turnos: loadBookings, barberos: () => loadBarbers(), servicios: () => loadServices(), horarios: loadSettings, barberias: () => loadShops(), cuenta: () => { $("whoami").textContent = session?.email ? `Entraste como ${session.email}.` : ""; } };
 function openTab(name) {
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
   document.querySelectorAll("[role=tabpanel]").forEach(p => p.hidden = p.id !== "tab-" + name);
@@ -89,8 +102,8 @@ let barbersCache = [], servicesCache = [];
 async function loadBookings() {
   const box = $("bookings"); box.replaceChildren(el("p", "empty", "Cargando…"));
   try {
-    [barbersCache, servicesCache] = await Promise.all([api("barbers?select=id,name&order=sort"), api("services?select=id,name&order=sort")]);
-    const rows = await api(`bookings?select=id,barber_id,service_id,date,time,customer_name,customer_phone&status=neq.cancelado&date=gte.${ymd(new Date())}&order=date,time`);
+    [barbersCache, servicesCache] = await Promise.all([api(`barbers?select=id,name,sort&shop_id=eq.${SID()}&order=sort`), api(`services?select=id,name,sort&shop_id=eq.${SID()}&order=sort`)]);
+    const rows = await api(`bookings?select=id,barber_id,service_id,date,time,customer_name,customer_phone&shop_id=eq.${SID()}&status=neq.cancelado&date=gte.${ymd(new Date())}&order=date,time`);
     box.replaceChildren();
     if (!rows.length) { box.append(el("p", "empty", "No hay turnos reservados.")); return; }
     let cur = null;
@@ -112,102 +125,12 @@ async function loadBookings() {
   } catch (e) { if (e.message !== "sin_sesion") box.replaceChildren(el("p", "empty", "No se pudieron cargar los turnos.")); }
 }
 
-/* ---------- Barberos ---------- */
-function field(label, input) { const l = el("label", "field"); l.append(el("span", null, label), input); return l; }
-function input(value, attrs = {}) { const i = el("input"); i.value = value ?? ""; Object.assign(i, attrs); return i; }
-
-function barberItem(b) {
-  const isNew = !b.id;
-  const it = el("div", "item" + (b.active === false ? " off" : ""));
-  const name = input(b.name, { maxLength: 40, placeholder: "Nombre", autocomplete: "off" });
-  const wa = input(waLocal(b.whatsapp), { type: "tel", inputMode: "tel", placeholder: "Ej: 3465 430854", autocomplete: "off" });
-  const prev = el("span", "preview");
-  const upd = () => { const n = waNormalize(wa.value); prev.textContent = !wa.value ? "" : n ? `WhatsApp: ${waPretty(n)}` : "Número incompleto: poné característica y número (10 dígitos)"; prev.classList.toggle("bad", !!wa.value && !n); };
-  wa.addEventListener("input", upd); upd();
-  const waWrap = field("WhatsApp", wa); waWrap.append(prev);
-  const grid = el("div", "grid"); grid.append(field("Nombre", name), waWrap);
-  const active = el("label", "switch"); const chk = input(null, { type: "checkbox" }); chk.checked = b.active !== false; active.append(chk, document.createTextNode("Visible en la app"));
-  const save = el("button", "btn primary", isNew ? "Agregar" : "Guardar"); save.type = "button";
-  const del = el("button", "btn danger", isNew ? "Descartar" : "Borrar"); del.type = "button";
-  const btns = el("div"); btns.style.display = "flex"; btns.style.gap = "8px"; btns.append(del, save);
-  const actions = el("div", "actions"); actions.append(active, btns);
-  it.append(grid, actions);
-
-  save.addEventListener("click", async () => {
-    const n = waNormalize(wa.value);
-    if (!name.value.trim()) return toast("Falta el nombre.", true);
-    if (!n) return toast("Revisá el WhatsApp: tiene que tener característica y número.", true);
-    save.disabled = true;
-    const body = { name: name.value.trim(), whatsapp: n, active: chk.checked };
-    try {
-      if (isNew) await api("barbers", { method: "POST", body: JSON.stringify({ ...body, sort: (barbersCache.length ? Math.max(...barbersCache.map(x => x.sort || 0)) : 0) + 1 }) });
-      else await api(`barbers?id=eq.${b.id}`, { method: "PATCH", body: JSON.stringify(body) });
-      toast(isNew ? `${body.name} agregado.` : "Cambios guardados."); loadBarbers();
-    } catch (e) { toast(friendly(e), true); save.disabled = false; }
-  });
-  del.addEventListener("click", async () => {
-    if (isNew) { it.remove(); return; }
-    if (!del.dataset.armed) { del.dataset.armed = "1"; del.textContent = "¿Borrar?"; setTimeout(() => { delete del.dataset.armed; del.textContent = "Borrar"; }, 4000); return; }
-    del.disabled = true;
-    try { await api(`barbers?id=eq.${b.id}`, { method: "DELETE" }); toast(`${b.name} borrado.`); loadBarbers(); }
-    catch (e) { toast(friendly(e), true); del.disabled = false; }
-  });
-  return it;
-}
-async function loadBarbers() {
-  const box = $("barbersList"); box.replaceChildren(el("p", "empty", "Cargando…"));
-  try { barbersCache = await api("barbers?select=*&order=sort"); box.replaceChildren(...barbersCache.map(barberItem)); if (!barbersCache.length) box.append(el("p", "empty", "Todavía no hay barberos.")); }
-  catch (e) { if (e.message !== "sin_sesion") box.replaceChildren(el("p", "empty", "No se pudieron cargar los barberos.")); }
-}
-$("addBarber").addEventListener("click", () => { const it = barberItem({ active: true }); $("barbersList").append(it); it.querySelector("input").focus(); });
-
-/* ---------- Servicios ---------- */
-function serviceItem(s) {
-  const isNew = !s.id;
-  const it = el("div", "item" + (s.active === false ? " off" : ""));
-  const name = input(s.name, { maxLength: 40, placeholder: "Ej: Corte", autocomplete: "off" });
-  const price = input(s.price, { type: "number", inputMode: "numeric", min: 0, step: 100, placeholder: "8000" });
-  const grid = el("div", "grid"); grid.append(field("Servicio", name), field("Precio ($)", price));
-  const active = el("label", "switch"); const chk = input(null, { type: "checkbox" }); chk.checked = s.active !== false; active.append(chk, document.createTextNode("Visible en la app"));
-  const save = el("button", "btn primary", isNew ? "Agregar" : "Guardar"); save.type = "button";
-  const del = el("button", "btn danger", isNew ? "Descartar" : "Borrar"); del.type = "button";
-  const btns = el("div"); btns.style.display = "flex"; btns.style.gap = "8px"; btns.append(del, save);
-  const actions = el("div", "actions"); actions.append(active, btns);
-  it.append(grid, actions);
-  save.addEventListener("click", async () => {
-    const p = Math.round(Number(price.value));
-    if (!name.value.trim()) return toast("Falta el nombre del servicio.", true);
-    if (price.value === "" || !Number.isFinite(p) || p < 0) return toast("Revisá el precio.", true);
-    save.disabled = true;
-    const body = { name: name.value.trim(), price: p, active: chk.checked };
-    try {
-      if (isNew) await api("services", { method: "POST", body: JSON.stringify({ ...body, sort: (servicesCache.length ? Math.max(...servicesCache.map(x => x.sort || 0)) : 0) + 1 }) });
-      else await api(`services?id=eq.${s.id}`, { method: "PATCH", body: JSON.stringify(body) });
-      toast(isNew ? `${body.name} agregado a ${money(p)}.` : "Precio guardado."); loadServices();
-    } catch (e) { toast(friendly(e), true); save.disabled = false; }
-  });
-  del.addEventListener("click", async () => {
-    if (isNew) { it.remove(); return; }
-    if (!del.dataset.armed) { del.dataset.armed = "1"; del.textContent = "¿Borrar?"; setTimeout(() => { delete del.dataset.armed; del.textContent = "Borrar"; }, 4000); return; }
-    del.disabled = true;
-    try { await api(`services?id=eq.${s.id}`, { method: "DELETE" }); toast(`${s.name} borrado.`); loadServices(); }
-    catch (e) { toast(friendly(e), true); del.disabled = false; }
-  });
-  return it;
-}
-async function loadServices() {
-  const box = $("servicesList"); box.replaceChildren(el("p", "empty", "Cargando…"));
-  try { servicesCache = await api("services?select=*&order=sort"); box.replaceChildren(...servicesCache.map(serviceItem)); if (!servicesCache.length) box.append(el("p", "empty", "Todavía no hay servicios.")); }
-  catch (e) { if (e.message !== "sin_sesion") box.replaceChildren(el("p", "empty", "No se pudieron cargar los servicios.")); }
-}
-$("addService").addEventListener("click", () => { const it = serviceItem({ active: true }); $("servicesList").append(it); it.querySelector("input").focus(); });
-
 /* ---------- Horarios ---------- */
 const ORDER = [1, 2, 3, 4, 5, 6, 0];
 async function loadSettings() {
   try {
-    const [s] = await api("settings?select=*&id=eq.1");
-    $("shopName").value = s.shop_name;
+    const [s] = await api(`shops?select=*&id=eq.${SID()}`);
+    $("shopName").value = s.name;
     $("startTime").value = hm(s.start_min); $("endTime").value = hm(s.end_min);
     $("stepMin").value = String(s.step_min); $("daysAhead").value = String(s.days_ahead);
     if (![...$("stepMin").options].some(o => o.value === String(s.step_min))) $("stepMin").append(new Option(`${s.step_min} min`, s.step_min, true, true));
@@ -219,11 +142,11 @@ async function loadSettings() {
 $("settingsForm").addEventListener("submit", async e => {
   e.preventDefault();
   const open = [...document.querySelectorAll("#openDays input:checked")].map(c => Number(c.value));
-  const body = { shop_name: $("shopName").value.trim(), open_days: open, start_min: toMin($("startTime").value || "00:00"), end_min: toMin($("endTime").value || "00:00"), step_min: Number($("stepMin").value), days_ahead: Number($("daysAhead").value) };
-  if (!body.shop_name) return toast("Falta el nombre del local.", true);
+  const body = { name: $("shopName").value.trim(), open_days: open, start_min: toMin($("startTime").value || "00:00"), end_min: toMin($("endTime").value || "00:00"), step_min: Number($("stepMin").value), days_ahead: Number($("daysAhead").value) };
+  if (!body.name) return toast("Falta el nombre del local.", true);
   if (!open.length) return toast("Marcá al menos un día de atención.", true);
   if (body.start_min >= body.end_min) return toast("El cierre tiene que ser después de la apertura.", true);
-  try { await api("settings?id=eq.1", { method: "PATCH", body: JSON.stringify(body) }); toast("Horarios guardados."); $("brand").textContent = body.shop_name; }
+  try { await api(`shops?id=eq.${SID()}`, { method: "PATCH", body: JSON.stringify(body) }); Object.assign(shop, body); toast("Horarios guardados."); renderShopBar(); }
   catch (err) { toast(friendly(err), true); }
 });
 
@@ -260,8 +183,38 @@ async function enter() {
     const ok = await fetch(`${SUPABASE_URL}/rest/v1/rpc/is_admin`, { method: "POST", headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await token()}`, "Content-Type": "application/json" }, body: "{}" }).then(r => r.json());
     if (ok !== true) { saveSession(null); showLogin("Este usuario no es administrador de la barbería."); return; }
   } catch { return; }
+  try {
+    [shops, isSuper] = await Promise.all([rpcA("my_shops"), rpcA("is_superadmin")]);
+  } catch { return; }
+  isSuper = isSuper === true;
+  $("tabSuper").hidden = !isSuper;
   $("login").hidden = true; $("panel").hidden = false;
-  api("settings?select=shop_name&id=eq.1").then(r => { if (r[0]?.shop_name) $("brand").textContent = r[0].shop_name; }).catch(() => {});
-  openTab("turnos");
+  let saved = null; try { saved = sessionStorage.getItem(SHOP_KEY); } catch {}
+  shop = shops.find(x => x.id === saved) || shops[0] || null;
+  renderShopBar();
+  openTab(shop ? "turnos" : (isSuper ? "barberias" : "cuenta"));
 }
-if (session) enter(); else showLogin();
+
+function renderShopBar() {
+  const pick = $("shopPick");
+  $("shopPickWrap").hidden = shops.length < 2;
+  pick.replaceChildren(...shops.map(x => new Option(x.name + (x.active ? "" : " (pausada)"), x.id, false, shop && x.id === shop.id)));
+  $("brand").textContent = shop ? shop.name : "Panel";
+  const a = $("pubLink");
+  if (shop) { a.href = pubUrl(shop); a.textContent = pubUrl(shop).replace(/^https?:\/\//, ""); }
+  $("pubLink").parentElement.hidden = !shop;
+  document.querySelectorAll('[data-tab]:not([data-tab="barberias"]):not([data-tab="cuenta"])').forEach(b => b.hidden = !shop);
+}
+$("shopPick").addEventListener("change", e => {
+  shop = shops.find(x => x.id === e.target.value) || shop;
+  try { sessionStorage.setItem(SHOP_KEY, shop.id); } catch {}
+  renderShopBar();
+  const cur = document.querySelector('[data-tab][aria-selected="true"]')?.dataset.tab || "turnos";
+  openTab(cur);
+});
+$("copyLink").addEventListener("click", async () => {
+  const url = $("pubLink").href;
+  try { await navigator.clipboard.writeText(url); toast("Link copiado."); }
+  catch { const r = document.createRange(); r.selectNodeContents($("pubLink")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Seleccioné el link: copialo con Ctrl+C."); }
+});
+

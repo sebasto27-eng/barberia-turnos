@@ -40,3 +40,19 @@ fieldset{border:0;margin:0;padding:0}
 .toast.err{background:var(--red);color:#fff}
 .field .preview{text-transform:none;letter-spacing:0;font-weight:400;font-size:.82rem}
 .field .preview.bad{font-weight:500}
+.shopbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.shop-pick{display:flex;flex-direction:column;gap:4px;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.shop-pick select{padding:9px 12px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--fg)}
+.publink{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;font-size:.85rem}
+.publink span{width:100%;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.publink a{color:var(--accent);font-weight:600;overflow-wrap:anywhere;min-width:0}
+.btn.small{padding:6px 10px;font-size:.85rem}
+.form-h{font-family:var(--display);font-weight:600;font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em;margin:0}
+.shop-item .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.shop-item .head b{font-size:1.05rem}
+.shop-item .head a{color:var(--accent);font-size:.9rem;overflow-wrap:anywhere}
+.owners{display:flex;flex-direction:column;gap:6px}
+.owner{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;overflow-wrap:anywhere}
+.owner-add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+@media (max-width:520px){.owner-add{grid-template-columns:1fr}}
+.tag{font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}

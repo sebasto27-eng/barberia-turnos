@@ -10,7 +10,7 @@ Micro app para reservar turnos en una barbería. Sitio estático (HTML + JS, sin
 
 ## Panel de administración
 
-Entrá a `/admin` (por ejemplo https://barberia-turnos-delta.vercel.app/admin) con el usuario administrador. Desde ahí se agregan o editan barberos y su WhatsApp, se cambian precios y servicios, se ajustan días y horarios de atención, y se ven o cancelan los próximos turnos.
+Entrá a `/admin` (por ejemplo https://mi-turno-barberia.vercel.app/admin) con el usuario administrador. Desde ahí se agregan o editan barberos y su WhatsApp, se cambian precios y servicios, se ajustan días y horarios de atención, y se ven o cancelan los próximos turnos.
 
 Para sumar otro administrador: crealo en Supabase → Authentication → Users → Add user (con *Auto Confirm User*) y agregá su email (en minúsculas) a la tabla `admins`.
 

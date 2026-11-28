@@ -1,0 +1,33 @@
+const { chromium } = require('playwright');
+const OUT = process.argv[2];
+const SHOP = {id:'d1',slug:'barberia',name:'Barbería',open_days:[1,2,3,4,5,6],start_min:600,end_min:1200,step_min:30,days_ahead:14,active:true,is_default:true};
+const J=(r,b)=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(b)});
+(async()=>{
+  const b = await chromium.launch();
+  const p = await b.newPage({viewport:{width:390,height:844}, deviceScaleFactor:2, colorScheme:'light'});
+  const d = new Date(); d.setDate(d.getDate()+1); while(![1,2,3,4,5,6].includes(d.getDay())) d.setDate(d.getDate()+1);
+  const ymd = x=>x.toISOString().slice(0,10);
+  await p.route('https://fqxsiazauipnyjojflfs.supabase.co/**', r=>{
+    const u=r.request().url();
+    if(u.includes('/shops')) return J(r,[SHOP]);
+    if(u.includes('/services')) return J(r,[{id:'s1',name:'Corte',price:8000},{id:'s2',name:'Corte + barba',price:11000},{id:'s3',name:'Barba',price:5000},{id:'s4',name:'Corte niño',price:6500}]);
+    if(u.includes('/barbers')) return J(r,[{id:'b1',name:'Nicolás',whatsapp:'5490000000001'},{id:'b2',name:'Tomás',whatsapp:'5490000000002'}]);
+    if(u.includes('shop_taken_slots')) return J(r,['10:00','11:30','14:30','17:00','18:30'].map(t=>({barber_id:'b1',date:ymd(d),time:t+':00'})));
+    if(u.includes('book_slot')) return J(r,'x');
+    return J(r,[]);
+  });
+  await p.goto('http://localhost:8765/'); await p.waitForTimeout(1200);
+  await p.screenshot({path:OUT+'/s0.png'});
+  await p.click('#start'); await p.locator('#services .opt').nth(1).click(); await p.waitForTimeout(200);
+  await p.screenshot({path:OUT+'/s1.png'});
+  await p.click('#s-servicio [data-next]'); await p.locator('#barbers .opt').first().click();
+  await p.click('#s-barbero [data-next]');
+  await p.locator('#days .day').filter({hasText: String(d.getDate())}).first().click();
+  await p.locator('#slots .slot:not([disabled])').nth(5).click(); await p.waitForTimeout(300);
+  await p.screenshot({path:OUT+'/s3.png'});
+  await p.click('#s-horario [data-next]');
+  await p.fill('#name','Juan Pérez'); await p.fill('#phone','3465 123456');
+  await p.click('#confirm'); await p.waitForTimeout(600);
+  await p.screenshot({path:OUT+'/s5.png'});
+  await b.close();
+})();

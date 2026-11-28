@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Panel · Barbería</title>
+<title>Turnazo · Panel</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1f3a68">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='10' y='2' width='12' height='28' rx='6' fill='%23fff' stroke='%231f3a68' stroke-width='2'/%3E%3Cpath d='M11 8l10 5M11 15l10 5M11 22l10 5' stroke='%23b3262e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/icon-64.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&family=Pacifico&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="admin.css">
 </head>
@@ -19,8 +20,8 @@
   <section id="login" class="login">
     <div class="hero">
       <div class="pole" aria-hidden="true"></div>
-      <h1>Panel</h1>
-      <p>Barberos, precios y horarios de la barbería.</p>
+      <h1 class="tz-hero"><span class="tz-word">Turnazo</span><span class="tz-stripe" aria-hidden="true"></span></h1>
+      <p>Panel de tu barbería: turnos, barberos, precios y horarios.</p>
     </div>
     <form id="loginForm" class="content" novalidate>
       <label class="field" for="email"><span>Email</span><input id="email" type="email" autocomplete="username" required></label>
@@ -34,7 +35,7 @@
   <!-- Panel -->
   <section id="panel" hidden>
     <header class="top admin-top">
-      <div class="nav"><strong class="brand" id="brand">Panel</strong><button class="back" type="button" id="logout">Salir</button></div>
+      <div class="nav"><span class="brand-wrap"><img src="/icon-64.png" alt="" width="34" height="34" class="brand-ico"><strong class="brand" id="brand">Panel</strong></span><button class="back" type="button" id="logout">Salir</button></div>
       <div class="shopbar">
         <label class="shop-pick" for="shopPick" id="shopPickWrap" hidden><span>Barbería</span><select id="shopPick"></select></label>
         <div class="publink"><span>Link para clientes</span><a id="pubLink" href="#" target="_blank" rel="noopener"></a><button class="btn small" type="button" id="copyLink">Copiar</button></div>
@@ -107,6 +108,7 @@
     </div>
   </section>
 
+  <p class="tz-foot admin-foot">Hecho con <span class="tz-mini">Turnazo</span></p>
   <div class="toast" id="toast" role="status" hidden></div>
 </main>
 <script src="config.js"></script>

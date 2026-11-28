@@ -6,9 +6,10 @@
 <title>Turnos de Barbería</title>
 <meta name="description" content="Reservá tu turno en la barbería en 4 pasos: servicio, barbero, día y horario, y tus datos.">
 <meta name="theme-color" content="#1f3a68">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='10' y='2' width='12' height='28' rx='6' fill='%23fff' stroke='%231f3a68' stroke-width='2'/%3E%3Cpath d='M11 8l10 5M11 15l10 5M11 22l10 5' stroke='%23b3262e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/icon-64.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&family=Pacifico&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,6 +18,7 @@
   <!-- 0 · Inicio -->
   <section class="screen" id="s-inicio" data-step="0">
     <div class="hero">
+      <div class="tz-badge" aria-label="Turnazo"><span class="tz-word">Turnazo</span><span class="tz-stripe" aria-hidden="true"></span></div>
       <div class="pole" aria-hidden="true"></div>
       <h1 id="shopName">Barbería</h1>
       <p>Reservá tu turno en menos de un minuto.</p>
@@ -29,6 +31,7 @@
     <div class="foot">
       <button class="cta" id="start" type="button" disabled>Reservar turno</button>
       <p class="hint">4 pasos · no hace falta cuenta</p>
+      <p class="tz-foot">Turnos con <span class="tz-mini">Turnazo</span></p>
     </div>
   </section>
 
@@ -104,6 +107,7 @@
     <div class="foot">
       <a class="cta wa" id="waLink" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
       <button class="ghost" id="again" type="button">Reservar otro turno</button>
+      <p class="tz-foot">Reservado con <span class="tz-mini">Turnazo</span></p>
     </div>
   </section>
 

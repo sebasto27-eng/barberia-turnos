@@ -131,6 +131,7 @@ async function loadSettings() {
   try {
     const [s] = await api(`shops?select=*&id=eq.${SID()}`);
     $("shopName").value = s.name;
+    showLogo(s.logo_url);
     $("startTime").value = hm(s.start_min); $("endTime").value = hm(s.end_min);
     $("stepMin").value = String(s.step_min); $("daysAhead").value = String(s.days_ahead);
     if (![...$("stepMin").options].some(o => o.value === String(s.step_min))) $("stepMin").append(new Option(`${s.step_min} min`, s.step_min, true, true));
@@ -146,8 +147,58 @@ $("settingsForm").addEventListener("submit", async e => {
   if (!body.name) return toast("Falta el nombre del local.", true);
   if (!open.length) return toast("Marcá al menos un día de atención.", true);
   if (body.start_min >= body.end_min) return toast("El cierre tiene que ser después de la apertura.", true);
-  try { await api(`shops?id=eq.${SID()}`, { method: "PATCH", body: JSON.stringify(body) }); Object.assign(shop, body); toast("Horarios guardados."); renderShopBar(); }
+  try { await api(`shops?id=eq.${SID()}`, { method: "PATCH", body: JSON.stringify(body) }); Object.assign(shop, body); toast("Cambios guardados."); renderShopBar(); }
   catch (err) { toast(friendly(err), true); }
+});
+
+/* ---------- Logo ---------- */
+const LOGO_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/logos/`;
+function showLogo(url) {
+  const img = $("logoPrev");
+  img.hidden = !url; $("logoEmpty").hidden = !!url; $("logoRemove").hidden = !url;
+  if (url) img.src = url; else img.removeAttribute("src");
+}
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => {
+      const k = Math.min(1, 512 / Math.max(im.width, im.height));
+      const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => b ? res(b) : rej(new Error("img")), "image/png");
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); };
+    im.src = u;
+  });
+}
+async function storage(path, opts) {
+  const r = await fetch(`${SUPABASE_URL}/storage/v1/object/${path}`, { ...opts, headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await token()}`, ...(opts.headers || {}) } });
+  if (!r.ok) throw new Error("storage " + r.status);
+}
+async function dropOldLogo(url) {
+  if (url && url.startsWith(LOGO_PREFIX)) { try { await storage("logos/" + url.slice(LOGO_PREFIX.length), { method: "DELETE" }); } catch {} }
+}
+$("logoFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type)) return toast("Elegí una imagen PNG o JPG.", true);
+  const pick = $("logoPick"); pick.textContent = "Subiendo…";
+  try {
+    const blob = await shrink(f);
+    if (blob.size > 1048576) throw new Error("grande");
+    const path = `${SID()}/${Date.now()}.png`;
+    await storage("logos/" + path, { method: "POST", body: blob, headers: { "Content-Type": "image/png" } });
+    const url = LOGO_PREFIX + path, old = shop.logo_url;
+    await api(`shops?id=eq.${SID()}`, { method: "PATCH", body: JSON.stringify({ logo_url: url }) });
+    shop.logo_url = url; showLogo(url); dropOldLogo(old);
+    toast("Logo guardado. Ya se ve en la página de turnos.");
+  } catch (err) { if (err.message !== "sin_sesion") toast(err.message === "grande" ? "La imagen es muy pesada. Probá con otra." : err.message === "img" ? "No se pudo leer la imagen." : "No se pudo subir el logo.", true); }
+  pick.textContent = "Subir logo";
+});
+$("logoRemove").addEventListener("click", async () => {
+  const old = shop.logo_url;
+  try { await api(`shops?id=eq.${SID()}`, { method: "PATCH", body: JSON.stringify({ logo_url: null }) }); shop.logo_url = null; showLogo(null); dropOldLogo(old); toast("Logo quitado."); }
+  catch (err) { if (err.message !== "sin_sesion") toast("No se pudo quitar el logo.", true); }
 });
 
 /* ---------- Cuenta ---------- */

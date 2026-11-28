@@ -44,7 +44,7 @@
         <button role="tab" type="button" data-tab="turnos" aria-selected="true">Turnos</button>
         <button role="tab" type="button" data-tab="barberos" aria-selected="false">Barberos</button>
         <button role="tab" type="button" data-tab="servicios" aria-selected="false">Precios</button>
-        <button role="tab" type="button" data-tab="horarios" aria-selected="false">Horarios</button>
+        <button role="tab" type="button" data-tab="horarios" aria-selected="false">Local</button>
         <button role="tab" type="button" data-tab="cuenta" aria-selected="false">Cuenta</button>
         <button role="tab" type="button" data-tab="barberias" aria-selected="false" id="tabSuper" hidden>Barberías</button>
       </nav>
@@ -69,6 +69,13 @@
 
     <div class="content" id="tab-horarios" role="tabpanel" hidden>
       <form id="settingsForm" class="card-form" novalidate>
+        <div class="field"><span>Logo de la barbería</span>
+          <div class="logo-row">
+            <img id="logoPrev" class="logo-prev" alt="Logo actual" hidden><div class="logo-empty" id="logoEmpty">Sin logo</div>
+            <div class="logo-btns"><label class="btn small" for="logoFile" id="logoPick">Subir logo</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button class="btn small danger" type="button" id="logoRemove" hidden>Quitar</button></div>
+          </div>
+          <span class="preview">Una imagen PNG o JPG, mejor cuadrada. Se muestra arriba en la página de turnos, debajo de Turnazo.</span>
+        </div>
         <label class="field" for="shopName"><span>Nombre del local</span><input id="shopName" maxlength="40" required></label>
         <fieldset class="field days-pick"><legend><span>Días de atención</span></legend><div id="openDays"></div></fieldset>
         <div class="row2">
@@ -82,7 +89,7 @@
             <select id="daysAhead"><option value="7">1 semana</option><option value="14">2 semanas</option><option value="21">3 semanas</option><option value="30">1 mes</option></select></label>
         </div>
         <p class="msg" id="settingsMsg" role="status"></p>
-        <button class="cta" type="submit">Guardar horarios</button>
+        <button class="cta" type="submit">Guardar cambios</button>
       </form>
     </div>
     <div class="content" id="tab-cuenta" role="tabpanel" hidden>

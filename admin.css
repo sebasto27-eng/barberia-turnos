@@ -63,3 +63,9 @@ fieldset{border:0;margin:0;padding:0}
 .brand-wrap{display:inline-flex;align-items:center;gap:10px;min-width:0}
 .brand-ico{border-radius:9px;flex:none}
 .admin-foot{padding:18px 0 calc(22px + env(safe-area-inset-bottom,0px))}
+.logo-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-prev,.logo-empty{width:76px;height:76px;border-radius:12px;flex:none}
+.logo-prev{object-fit:contain;background:#fff;border:1px solid var(--line)}
+.logo-empty{display:grid;place-items:center;border:1px dashed var(--line);color:var(--muted);font-size:.8rem}
+.logo-btns{display:flex;gap:8px;flex-wrap:wrap}
+.field .logo-btns label{font-size:.85rem;letter-spacing:0;text-transform:none;color:var(--fg)}

@@ -233,6 +233,7 @@ async function init() {
   }
   const s = state.settings;
   $("shopName").textContent = s.name; document.title = `Turnos · ${s.name}`;
+  if (s.logo_url) { const lg = $("shopLogo"); lg.src = s.logo_url; lg.alt = `Logo de ${s.name}`; lg.hidden = false; }
   if (!state.services.length || !state.barbers.length) {
     const e = $("loadError"); e.hidden = false;
     e.textContent = "Esta barbería todavía no cargó sus servicios o barberos. Volvé a intentar más tarde.";

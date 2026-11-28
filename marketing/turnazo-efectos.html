@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@500;600;700&family=Bebas+Neue&family=Monoton&family=Rye&family=Righteous&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1600px;background:#e9e6e1;font-family:Inter,Arial,sans-serif;color:#1c1f26;padding:48px}
+h1{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:44px;margin-bottom:6px}
+.lead{color:#5b616d;font-size:20px;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(20,40,74,.08)}
+.art{height:340px;display:flex;align-items:center;justify-content:center;gap:18px;padding:24px;position:relative;overflow:hidden}
+.meta{padding:16px 22px 20px}
+.meta b{font-family:Oswald;font-size:24px;text-transform:uppercase;letter-spacing:.03em;display:block}
+.meta span{color:#5b616d;font-size:16px}
+
+/* 1 Neón */
+.neon{background:radial-gradient(circle at 50% 40%,#1a1030,#07060c 70%)}
+.neon .t{font-family:Monoton,Oswald;font-size:76px;color:#fff;letter-spacing:.04em;
+  text-shadow:0 0 4px #fff,0 0 12px #ff3d6e,0 0 26px #ff3d6e,0 0 52px #ff3d6e,0 0 90px #ff3d6e}
+.neon .s{position:absolute;bottom:58px;font-family:Inter;font-weight:600;letter-spacing:.4em;font-size:15px;color:#9fd8ff;text-shadow:0 0 8px #3fb4ff,0 0 20px #3fb4ff}
+.neon .bar{position:absolute;top:56px;left:50%;transform:translateX(-50%);width:200px;height:6px;border-radius:6px;background:#3fb4ff;box-shadow:0 0 10px #3fb4ff,0 0 24px #3fb4ff}
+
+/* 2 3D sombra larga */
+.d3{background:#f6c445}
+.d3 .t{font-family:"Bebas Neue",Oswald;font-size:140px;color:#c22a33;line-height:.85;
+  text-shadow:1px 1px 0 #8f1d24,2px 2px 0 #8f1d24,3px 3px 0 #8f1d24,4px 4px 0 #8f1d24,5px 5px 0 #8f1d24,6px 6px 0 #8f1d24,7px 7px 0 #8f1d24,8px 8px 0 #8f1d24,9px 9px 0 #14284a,10px 10px 0 #14284a,11px 11px 0 #14284a,12px 12px 0 #14284a,14px 14px 18px rgba(0,0,0,.25)}
+
+/* 3 Dorado premium */
+.gold{background:linear-gradient(135deg,#0c0c0e,#1b1b20 60%,#0c0c0e)}
+.gold .t{font-family:Oswald;font-weight:700;font-size:86px;letter-spacing:.12em;
+  background:linear-gradient(180deg,#fff6d0 0%,#f2cf6b 30%,#b8862b 55%,#f7dc8a 75%,#8a6216 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.5))}
+.gold .line{position:absolute;left:50%;transform:translateX(-50%);width:300px;height:2px;background:linear-gradient(90deg,transparent,#d9b45a,transparent)}
+.gold .s{position:absolute;bottom:72px;font-family:Inter;font-weight:600;letter-spacing:.45em;font-size:13px;color:#d9b45a}
+
+/* 4 Vintage gastado */
+.vint{background:#e8dcc4}
+.vint .t{font-family:Rye,serif;font-size:74px;color:#7a1f1f;filter:url(#rough)}
+.vint .s{font-family:Oswald;font-weight:600;letter-spacing:.3em;font-size:16px;color:#3b2a1a;margin-top:6px;text-align:center}
+.vint .frame{position:absolute;inset:26px;border:3px solid #3b2a1a;border-radius:10px;outline:1px solid #3b2a1a;outline-offset:-10px;filter:url(#rough)}
+
+/* 5 Sticker */
+.stk{background:repeating-linear-gradient(45deg,#1f3a68 0 18px,#22406f 18px 36px)}
+.stk .t{font-family:Righteous,Oswald;font-size:84px;color:#ff5a63;transform:rotate(-6deg);
+  text-shadow:7.0px 0.0px 0 #fff,6.8px 1.8px 0 #fff,6.1px 3.5px 0 #fff,4.9px 4.9px 0 #fff,3.5px 6.1px 0 #fff,1.8px 6.8px 0 #fff,0.0px 7.0px 0 #fff,-1.8px 6.8px 0 #fff,-3.5px 6.1px 0 #fff,-4.9px 4.9px 0 #fff,-6.1px 3.5px 0 #fff,-6.8px 1.8px 0 #fff,-7.0px 0.0px 0 #fff,-6.8px -1.8px 0 #fff,-6.1px -3.5px 0 #fff,-4.9px -4.9px 0 #fff,-3.5px -6.1px 0 #fff,-1.8px -6.8px 0 #fff,-0.0px -7.0px 0 #fff,1.8px -6.8px 0 #fff,3.5px -6.1px 0 #fff,4.9px -4.9px 0 #fff,6.1px -3.5px 0 #fff,6.8px -1.8px 0 #fff,0 14px 24px rgba(0,0,0,.45)}
+
+/* 6 Vidrio / degradado */
+.glass{background:linear-gradient(135deg,#ff5a63 0%,#7d4bff 50%,#2fb7ff 100%)}
+.glass .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+.glass .panel{position:relative;padding:28px 40px;border-radius:26px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);box-shadow:0 20px 40px rgba(20,10,60,.25),inset 0 1px 0 rgba(255,255,255,.6);backdrop-filter:blur(14px);display:flex;align-items:center;gap:16px}
+.glass .t{font-family:Oswald;font-weight:700;font-size:64px;color:#fff;letter-spacing:.03em;text-shadow:0 2px 12px rgba(0,0,0,.18)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 0.85 1"/></feComponentTransfer></filter>
+  <pattern id="poleG" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><rect width="5" height="14" fill="#c22a33"/><rect x="5" width="4" height="14" fill="#fff"/><rect x="9" width="5" height="14" fill="#1f3a68"/></pattern>
+</defs></svg>
+<h1>Turnazo · otros efectos</h1>
+<p class="lead">Seis estilos más: neón, 3D, dorado, vintage, sticker y vidrio.</p>
+<div class="grid">
+
+<div class="card"><div class="art neon"><div class="bar"></div><div class="t">Turnazo</div><div class="s">BARBERÍA · TURNOS</div></div>
+<div class="meta"><b>1 · Neón</b><span>Como el cartel luminoso de una barbería de noche. Ideal para historias y reels.</span></div></div>
+
+<div class="card"><div class="art d3"><div class="t">Turnazo</div></div>
+<div class="meta"><b>2 · 3D retro</b><span>Letras con volumen y sombra larga, estilo años 70. Muy llamativo.</span></div></div>
+
+<div class="card"><div class="art gold"><div class="line" style="top:110px"></div><div class="t">TURNAZO</div><div class="line" style="bottom:108px"></div><div class="s">BARBER CLUB</div></div>
+<div class="meta"><b>3 · Dorado premium</b><span>Negro y dorado, para barberías de estilo elegante.</span></div></div>
+
+<div class="card"><div class="art vint"><div class="frame"></div><div><div class="t">Turnazo</div><div class="s">— DESDE HOY, SIN ESPERAS —</div></div></div>
+<div class="meta"><b>4 · Vintage</b><span>Tipografía del oeste y textura gastada, como un cartel viejo de barbería.</span></div></div>
+
+<div class="card"><div class="art stk"><div class="t">Turnazo!</div></div>
+<div class="meta"><b>5 · Sticker</b><span>Borde blanco grueso e inclinado, como un sticker pegado. Divertido y juvenil.</span></div></div>
+
+<div class="card"><div class="art glass">
+  <div class="blob" style="width:180px;height:180px;background:#ffd25a;left:40px;top:30px"></div>
+  <div class="blob" style="width:220px;height:220px;background:#36e0c4;right:20px;bottom:-40px"></div>
+  <div class="panel"><svg width="66" height="66" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#fff"/><circle cx="32" cy="32" r="25" fill="url(#poleG)"/><circle cx="32" cy="32" r="16" fill="#fff"/><path d="M32 22v10l7 4" stroke="#1f3a68" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg><div class="t">Turnazo</div></div>
+</div>
+<div class="meta"><b>6 · Vidrio</b><span>Degradado colorido con panel transparente, estilo app moderna.</span></div></div>
+
+</div></body></html>

@@ -55,6 +55,7 @@ function tempPassword() { const a = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUV
 let slugTouched = false;
 $("nsName").addEventListener("input", () => { if (!slugTouched) $("nsSlug").value = slugify($("nsName").value); updSlug(); });
 $("nsSlug").addEventListener("input", () => { slugTouched = true; updSlug(); });
+const RESERVED = ["admin","app","qr","api","img","media","vendor","index","demo","precios","ayuda"];
 function updSlug() { const v = slugify($("nsSlug").value); $("nsSlugPrev").textContent = v ? `${location.host}/${v}` : ""; }
 $("nsEmail").addEventListener("focus", () => { if (!$("nsPass").value) $("nsPass").value = tempPassword(); });
 $("newShopForm").addEventListener("submit", async e => {
@@ -62,6 +63,7 @@ $("newShopForm").addEventListener("submit", async e => {
   const name = $("nsName").value.trim(), slug = slugify($("nsSlug").value), email = $("nsEmail").value.trim(), pass = $("nsPass").value;
   if (!name) return toast("Falta el nombre de la barbería.", true);
   if (slug.length < 3) return toast("El link tiene que tener al menos 3 letras o números.", true);
+  if (RESERVED.includes(slug)) return toast("Ese link está reservado. Elegí otro.", true);
   if (email && pass.length < 8) return toast("La contraseña temporal tiene que tener al menos 8 caracteres.", true);
   const btn = e.submitter || $("newShopForm").querySelector("button"); btn.disabled = true;
   try {

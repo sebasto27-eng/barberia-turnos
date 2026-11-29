@@ -3,118 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Turnos de Barbería</title>
-<meta name="description" content="Reservá tu turno en la barbería en 4 pasos: servicio, barbero, día y horario, y tus datos.">
+<title>Altoque · Turnos online para barberías</title>
+<meta name="description" content="Tus clientes reservan solos desde el celu, sin apps ni cuentas. Al barbero le llega el turno por WhatsApp. Panel para el dueño, tu logo y tu link.">
 <meta name="theme-color" content="#1f3a68">
+<meta property="og:title" content="Altoque · Turnos online para barberías">
+<meta property="og:description" content="Tus clientes reservan solos, las 24 horas. Al barbero le llega el turno por WhatsApp.">
+<meta property="og:image" content="https://altoqueturnos.click/img/video-poster.jpg">
 <link rel="icon" type="image/png" href="/icon-64.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&family=Pacifico&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Pacifico&display=swap">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
-<main class="app">
 
-  <!-- 0 · Inicio -->
-  <section class="screen" id="s-inicio" data-step="0">
-    <div class="hero">
-      <div class="tz-badge" aria-label="Altoque"><span class="tz-word">Altoque</span><span class="tz-stripe" aria-hidden="true"></span></div>
-      <p>Reservá tu turno en menos de un minuto.</p>
-      <div class="shop-card">
-        <img id="shopLogo" class="shop-logo" alt="" hidden>
-        <div class="shop-txt"><small>Reservás en</small><h1 id="shopName">Cargando…</h1></div>
+<header class="top">
+  <div class="in">
+    <a class="logo" href="/" aria-label="Altoque, inicio"><b>Altoque</b><i></i></a>
+    <a class="enter" href="/admin">Entrar al panel</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="pole" aria-hidden="true"></div>
+  <div class="in hero-grid">
+    <div>
+      <p class="kick"><i></i>Para barberías y peluquerías</p>
+      <h1>Turnos online para tu <em>barbería</em></h1>
+      <p class="sub">Tus clientes reservan solos desde el celu, sin bajar apps ni crear cuentas. Al barbero le llega el turno por <b>WhatsApp</b>.</p>
+      <div class="ctas">
+        <a class="btn wa js-demo" href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Pedí tu demo por WhatsApp</a>
+        <a class="btn ghost" href="#video">Ver cómo funciona</a>
       </div>
+      <ul class="stats">
+        <li><b>1 min</b><span>para reservar</span></li>
+        <li><b>0</b><span>apps para bajar</span></li>
+        <li><b>24/7</b><span>agenda abierta</span></li>
+      </ul>
     </div>
-    <div class="content">
-      <div class="info"><small>Horario</small><b id="hours">Cargando…</b></div>
-      <div class="info"><small>Turnos</small><b id="stepInfo">Con confirmación por WhatsApp</b></div>
-      <p class="msg err" id="loadError" hidden></p>
+    <div class="phones" aria-hidden="true">
+      <figure class="phone p1"><img src="/img/inicio.webp" alt="" width="600" height="1298"></figure>
+      <figure class="phone p2"><img src="/img/listo.webp" alt="" width="600" height="1298"></figure>
+      <div class="bubble"><span class="dot">✓</span><div><b>Turno nuevo</b>Corte + barba con Nicolás · Lunes 10:00</div></div>
     </div>
-    <div class="foot">
-      <button class="cta" id="start" type="button" disabled>Reservar turno</button>
-      <p class="hint">4 pasos · no hace falta cuenta</p>
-      <p class="tz-foot">Turnos con <span class="tz-mini">Altoque</span></p>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 1 · Servicio -->
-  <section class="screen" id="s-servicio" data-step="1" hidden>
-    <header class="top">
-      <div class="nav"><button class="back" type="button" data-back>‹ Inicio</button><span class="step">Paso 1 de 4</span></div>
-      <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <h2>¿Qué te hacés?</h2>
-      <p class="lead">Elegí un servicio.</p>
-    </header>
-    <div class="content" id="services" role="radiogroup" aria-label="Servicio"></div>
-    <div class="foot"><button class="cta" type="button" data-next disabled>Siguiente</button></div>
-  </section>
-
-  <!-- 2 · Barbero -->
-  <section class="screen" id="s-barbero" data-step="2" hidden>
-    <header class="top">
-      <div class="nav"><button class="back" type="button" data-back>‹ Atrás</button><span class="step">Paso 2 de 4</span></div>
-      <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <h2>¿Con quién?</h2>
-      <p class="lead" id="leadBarber"></p>
-    </header>
-    <div class="content" id="barbers" role="radiogroup" aria-label="Barbero"></div>
-    <div class="foot"><button class="cta" type="button" data-next disabled>Siguiente</button></div>
-  </section>
-
-  <!-- 3 · Día y horario -->
-  <section class="screen" id="s-horario" data-step="3" hidden>
-    <header class="top">
-      <div class="nav"><button class="back" type="button" data-back>‹ Atrás</button><span class="step">Paso 3 de 4</span></div>
-      <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <h2>¿Cuándo?</h2>
-      <p class="lead" id="leadWhen"></p>
-    </header>
-    <div class="content">
-      <div class="days" id="days" role="radiogroup" aria-label="Día"></div>
-      <div id="slots"></div>
-      <p class="note" id="slotsNote">Cargando disponibilidad…</p>
+<section class="sec" id="como">
+  <div class="in">
+    <p class="kick dark"><i></i>Paso a paso</p>
+    <h2>Así reserva tu <em>cliente</em></h2>
+    <div class="steps">
+      <article><figure class="phone sm"><img src="/img/servicio.webp" alt="Pantalla para elegir el servicio" loading="lazy" width="600" height="1298"></figure><span class="n">1</span><h3>Elige el servicio</h3><p>Corte, barba o lo que ofrezcas, con el precio a la vista.</p></article>
+      <article><figure class="phone sm"><img src="/img/horario.webp" alt="Pantalla para elegir día y horario" loading="lazy" width="600" height="1298"></figure><span class="n">2</span><h3>Barbero, día y horario</h3><p>Solo ve los horarios libres. Nunca se pisan dos turnos.</p></article>
+      <article><figure class="phone sm"><img src="/img/listo.webp" alt="Turno reservado con botón de WhatsApp" loading="lazy" width="600" height="1298"></figure><span class="n">3</span><h3>Confirma y avisa</h3><p>Al barbero le llega el turno por WhatsApp, con el mensaje ya escrito.</p></article>
     </div>
-    <div class="foot"><button class="cta" type="button" data-next disabled>Siguiente</button></div>
-  </section>
+  </div>
+</section>
 
-  <!-- 4 · Tus datos -->
-  <section class="screen" id="s-datos" data-step="4" hidden>
-    <header class="top">
-      <div class="nav"><button class="back" type="button" data-back>‹ Atrás</button><span class="step">Paso 4 de 4</span></div>
-      <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <h2>Tus datos</h2>
-      <p class="lead">Revisá y confirmá tu turno.</p>
-    </header>
-    <form class="content" id="form" novalidate>
-      <dl class="summary" id="summary"></dl>
-      <label class="field" for="name"><span>Nombre</span><input id="name" autocomplete="name" required maxlength="60" placeholder="Nombre y apellido"></label>
-      <label class="field" for="phone"><span>Teléfono</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="Ej: 3465 123456"></label>
-      <p class="msg" id="msg" role="status"></p>
-    </form>
-    <div class="foot">
-      <button class="cta" id="confirm" type="submit" form="form" disabled>Confirmar turno</button>
-      <p class="hint">Al confirmar se reserva el horario.</p>
+<section class="sec navy" id="video">
+  <div class="in video-grid">
+    <div>
+      <p class="kick"><i></i>Miralo andando</p>
+      <h2>Un turno en<br><em>27 segundos</em></h2>
+      <p class="lead">Así lo ven tus clientes cuando tocan tu link. Sin registrarse, sin descargar nada.</p>
     </div>
-  </section>
+    <div class="vwrap"><video src="/media/como-se-usa.mp4" poster="/img/video-poster.jpg" controls playsinline muted preload="none"></video></div>
+  </div>
+</section>
 
-  <!-- 5 · Listo -->
-  <section class="screen" id="s-listo" data-step="5" hidden>
-    <div class="content done">
-      <div class="ok" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h2>¡Turno reservado!</h2>
-      <p class="when" id="doneText"></p>
-      <p class="lead" id="doneHint"></p>
-      <p class="hint">Si no se abre WhatsApp, escribile al <strong id="waNumber" class="sel"></strong>.</p>
+<section class="sec" id="panel">
+  <div class="in panel-grid">
+    <figure class="phone"><img src="/img/panel.webp" alt="Panel del dueño con los turnos del día" loading="lazy" width="600" height="1298"></figure>
+    <div>
+      <p class="kick dark"><i></i>Para el dueño</p>
+      <h2>Tu negocio,<br>desde el <em>celu</em></h2>
+      <ul class="checks">
+        <li><b>Turnos del día</b>Quién viene, a qué hora y con quién. Cancelás en un toque.</li>
+        <li><b>Tu equipo</b>Barberos o peluqueros, cada uno con su WhatsApp.</li>
+        <li><b>Precios al instante</b>Los cambiás y ya se ven en tu página.</li>
+        <li><b>Horarios y días libres</b>Descanso del mediodía, feriados y vacaciones.</li>
+        <li><b>Tu marca</b>Tu logo y tu nombre arriba de todo.</li>
+        <li><b>Cartel con QR</b>Para imprimir y pegar en el espejo o la vidriera.</li>
+      </ul>
     </div>
-    <div class="foot">
-      <a class="cta wa" id="waLink" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-      <button class="ghost" id="again" type="button">Reservar otro turno</button>
-      <p class="tz-foot">Reservado con <span class="tz-mini">Altoque</span></p>
-    </div>
-  </section>
+  </div>
+</section>
 
-</main>
+<section class="sec cream2">
+  <div class="in">
+    <h2 class="center">Menos mensajes. Más <em>cortes.</em></h2>
+    <div class="cards">
+      <div class="card"><span class="ic">📲</span><h3>Sin apps</h3><p>Tus clientes reservan desde el navegador. Un toque y listo.</p></div>
+      <div class="card"><span class="ic">🗓️</span><h3>Agenda sin choques</h3><p>Los horarios ocupados se bloquean solos.</p></div>
+      <div class="card"><span class="ic">💬</span><h3>Aviso por WhatsApp</h3><p>A cada barbero le llegan sus turnos.</p></div>
+      <div class="card"><span class="ic">🔗</span><h3>Tu propio link</h3><p>Para tu bio de Instagram y tus estados.</p></div>
+      <div class="card"><span class="ic">🌙</span><h3>Reservan mientras dormís</h3><p>La agenda está abierta las 24 horas.</p></div>
+      <div class="card"><span class="ic">⚡</span><h3>Lista en el día</h3><p>Te la armamos con tu nombre y tu logo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="in narrow">
+    <h2 class="center">Preguntas <em>frecuentes</em></h2>
+    <details><summary>¿Mis clientes tienen que bajar una app?</summary><p>No. Tocan tu link (o escanean el QR del local) y reservan desde el navegador del celu. No necesitan cuenta ni contraseña.</p></details>
+    <details><summary>¿Cómo me entero de los turnos?</summary><p>Cuando el cliente confirma, le manda al barbero un WhatsApp con el turno ya escrito. Además, todos los turnos se ven en tu panel.</p></details>
+    <details><summary>¿Sirve si tengo varios barberos?</summary><p>Sí. Cada uno tiene su agenda y su WhatsApp, y el cliente elige con quién quiere atenderse.</p></details>
+    <details><summary>¿Puedo cambiar precios y horarios yo mismo?</summary><p>Sí, desde el panel en el celu. Lo que cambiás se ve al instante en tu página.</p></details>
+    <details><summary>¿Sirve para peluquerías?</summary><p>Sí. Funciona igual para peluquerías, barberías y cualquier local que trabaje con turnos.</p></details>
+    <details><summary>¿Cuánto tarda en estar lista?</summary><p>Te la dejamos andando en el día, con tu nombre, tu logo, tus servicios y tus horarios.</p></details>
+  </div>
+</section>
+
+<section class="final" id="contacto">
+  <div class="pole" aria-hidden="true"></div>
+  <div class="in center">
+    <span class="logo big"><b>Altoque</b><i></i></span>
+    <h2>¿Lo querés para tu barbería?</h2>
+    <p class="lead">Escribinos y te mostramos tu barbería andando, con tu nombre y tu logo.</p>
+    <a class="btn white js-demo" href="#contacto">Pedí tu demo por WhatsApp</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="in">
+    <span class="logo sm"><b>Altoque</b><i></i></span>
+    <span>© 2026 Altoque · Turnos online</span>
+    <a href="/admin">Panel</a>
+  </div>
+</footer>
+
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script>
+  // Botones de demo: abren WhatsApp con el mensaje escrito
+  (() => {
+    const n = (window.APP_CONFIG || {}).SALES_WHATSAPP;
+    if (!n) return;
+    const txt = encodeURIComponent("Hola! Vi Altoque y quiero una demo para mi barbería.");
+    document.querySelectorAll(".js-demo").forEach(a => { a.href = `https://wa.me/${n}?text=${txt}`; a.target = "_blank"; a.rel = "noopener"; });
+  })();
+</script>
 </body>
 </html>

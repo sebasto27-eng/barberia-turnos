@@ -69,3 +69,9 @@ fieldset{border:0;margin:0;padding:0}
 .logo-empty{display:grid;place-items:center;border:1px dashed var(--line);color:var(--muted);font-size:.8rem}
 .logo-btns{display:flex;gap:8px;flex-wrap:wrap}
 .field .logo-btns label{font-size:.85rem;letter-spacing:0;text-transform:none;color:var(--fg)}
+.off-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.off-item .who b{display:block}
+.off-item .who small{color:var(--muted)}
+.publink a.btn{text-decoration:none;color:var(--fg);font-weight:600}
+input[type=date],input[type=time]{min-width:0;width:100%;-webkit-appearance:none;appearance:none}
+.row2>.field{min-width:0}

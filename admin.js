@@ -61,6 +61,7 @@ function friendly(e) {
   if (m.includes("name_len")) return "Falta el nombre.";
   if (m.includes("services_price_pos")) return "El precio no puede ser negativo.";
   if (m.includes("slug_ocupado") || m.includes("shops_slug_key")) return "Ese link ya lo usa otra barbería. Elegí otro.";
+  if (m.includes("shops_slug_reserved")) return "Ese link está reservado. Elegí otro.";
   if (m.includes("shops_slug_check")) return "El link solo puede tener letras minúsculas, números y guiones (3 a 40).";
   if (m.includes("email_invalido")) return "El email no es válido.";
   if (m.includes("clave_corta")) return "La contraseña temporal tiene que tener al menos 8 caracteres.";
@@ -89,7 +90,7 @@ const waPretty = n => n ? `+54 9 ${n.slice(3, n.length - 6)} ${n.slice(-6)}` : "
 const waLocal = n => n && n.startsWith("549") ? n.slice(3) : n;
 
 /* ---------- Pestañas ---------- */
-const loaders = { turnos: loadBookings, barberos: () => loadBarbers(), servicios: () => loadServices(), horarios: loadSettings, barberias: () => loadShops(), cuenta: () => { $("whoami").textContent = session?.email ? `Entraste como ${session.email}.` : ""; } };
+const loaders = { turnos: loadBookings, barberos: () => loadBarbers(), servicios: () => loadServices(), horarios: () => { loadSettings(); loadTimeOff(); }, barberias: () => loadShops(), cuenta: () => { $("whoami").textContent = session?.email ? `Entraste como ${session.email}.` : ""; } };
 function openTab(name) {
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
   document.querySelectorAll("[role=tabpanel]").forEach(p => p.hidden = p.id !== "tab-" + name);
@@ -126,11 +127,18 @@ async function loadBookings() {
 }
 
 /* ---------- Horarios ---------- */
+let hasBreakCols = false;
+$("breakOn").addEventListener("change", () => $("breakRow").hidden = !$("breakOn").checked);
 const ORDER = [1, 2, 3, 4, 5, 6, 0];
 async function loadSettings() {
   try {
     const [s] = await api(`shops?select=*&id=eq.${SID()}`);
     $("shopName").value = s.name;
+    hasBreakCols = "break_start_min" in s;
+    $("breakOn").checked = s.break_start_min != null; $("breakRow").hidden = !$("breakOn").checked;
+    $("breakStart").value = s.break_start_min != null ? hm(s.break_start_min) : "13:00";
+    $("breakEnd").value = s.break_end_min != null ? hm(s.break_end_min) : "14:00";
+    $("breakOn").closest(".field").hidden = !hasBreakCols;
     showLogo(s.logo_url);
     $("startTime").value = hm(s.start_min); $("endTime").value = hm(s.end_min);
     $("stepMin").value = String(s.step_min); $("daysAhead").value = String(s.days_ahead);
@@ -147,6 +155,12 @@ $("settingsForm").addEventListener("submit", async e => {
   if (!body.name) return toast("Falta el nombre del local.", true);
   if (!open.length) return toast("Marcá al menos un día de atención.", true);
   if (body.start_min >= body.end_min) return toast("El cierre tiene que ser después de la apertura.", true);
+  if (hasBreakCols) {
+    const on = $("breakOn").checked, bs = toMin($("breakStart").value || "00:00"), be = toMin($("breakEnd").value || "00:00");
+    if (on && bs >= be) return toast("El descanso tiene que terminar después de empezar.", true);
+    if (on && (bs < body.start_min || be > body.end_min)) return toast("El descanso tiene que estar dentro del horario de atención.", true);
+    body.break_start_min = on ? bs : null; body.break_end_min = on ? be : null;
+  }
   try { await api(`shops?id=eq.${SID()}`, { method: "PATCH", body: JSON.stringify(body) }); Object.assign(shop, body); toast("Cambios guardados."); renderShopBar(); }
   catch (err) { toast(friendly(err), true); }
 });
@@ -253,6 +267,7 @@ function renderShopBar() {
   $("brand").textContent = shop ? shop.name : "Panel";
   const a = $("pubLink");
   if (shop) { a.href = pubUrl(shop); a.textContent = pubUrl(shop).replace(/^https?:\/\//, ""); }
+  if (shop) $("qrLink").href = "/qr?s=" + encodeURIComponent(shop.slug);
   $("pubLink").parentElement.hidden = !shop;
   document.querySelectorAll('[data-tab]:not([data-tab="barberias"]):not([data-tab="cuenta"])').forEach(b => b.hidden = !shop);
 }

@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/:slug([a-z0-9-]+)",
-      "destination": "/"
+      "destination": "/app"
     }
   ],
   "headers": [

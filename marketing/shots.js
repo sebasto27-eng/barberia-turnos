@@ -29,7 +29,7 @@ const J=(r,b)=>r.fulfill({status:200,contentType:'application/json',body:JSON.st
     if(u.includes('book_slot')) return J(r,'x');
     return J(r,[]);
   });
-  await p.goto('http://localhost:8765/'); await p.waitForTimeout(1200);
+  await p.goto('http://localhost:8765/app.html'); await p.waitForTimeout(1200);
   await p.screenshot({path:OUT+'/s0.png'});
   await p.click('#start'); await p.locator('#services .opt').nth(1).click(); await p.waitForTimeout(200);
   await p.screenshot({path:OUT+'/s1.png'});

@@ -22,7 +22,7 @@ const money = n => "$" + Number(n).toLocaleString("es-AR");
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const longDate = s => { const d = toDate(s); return `${cap(WDL[d.getDay()])} ${d.getDate()} de ${MO[d.getMonth()]}`; };
 
-const state = { settings: null, services: [], barbers: [], days: [], service: null, barber: null, date: null, time: null, taken: new Set(), loaded: false, busy: false, step: 0 };
+const state = { settings: null, services: [], barbers: [], days: [], service: null, barber: null, date: null, time: null, taken: new Set(), off: [], loaded: false, busy: false, step: 0 };
 const slotKey = (barber, date, time) => `${barber}|${date}|${time}`;
 const barberOf = id => state.barbers.find(b => b.id === id);
 const serviceOf = id => state.services.find(s => s.id === id);
@@ -47,8 +47,13 @@ document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click"
 document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => go(state.step - 1)));
 
 /* ---------- Disponibilidad ---------- */
-function slotTimes() { const s = state.settings, out = []; for (let m = s.start_min; m < s.end_min; m += s.step_min) out.push(m); return out; }
+/* Descanso diario y días libres (si la base todavía no los tiene, no afectan) */
+function inBreak(m) { const s = state.settings; return s.break_start_min != null && s.break_end_min != null && m < s.break_end_min && m + s.step_min > s.break_start_min; }
+const offOn = (date, barber) => state.off.some(o => date >= o.date_from && date <= o.date_to && (barber === undefined ? !o.barber_id : (!o.barber_id || o.barber_id === barber)));
+const shopClosed = d => !state.settings.open_days.includes(d.getDay()) || offOn(ymd(d));
+function slotTimes() { const s = state.settings, out = []; for (let m = s.start_min; m < s.end_min; m += s.step_min) if (!inBreak(m)) out.push(m); return out; }
 function isFree(barber, date, m) {
+  if (offOn(date, barber)) return false;
   const now = new Date();
   if (date === ymd(now) && m <= now.getHours() * 60 + now.getMinutes()) return false;
   return !state.taken.has(slotKey(barber, date, hm(m)));
@@ -98,7 +103,7 @@ function renderDays() {
   state.days.forEach(d => {
     const id = ymd(d);
     const b = el("button", "day"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", state.date === id);
-    b.disabled = !state.settings.open_days.includes(d.getDay());
+    b.disabled = shopClosed(d);
     b.setAttribute("aria-label", longDate(id) + (b.disabled ? " (cerrado)" : ""));
     b.append(el("small", null, WD[d.getDay()]), el("b", null, d.getDate()), el("small", null, MO[d.getMonth()]));
     b.addEventListener("click", () => { state.date = id; state.time = null; render(); });
@@ -124,7 +129,9 @@ function renderSlots() {
     box.append(grid);
   }
   const bName = barberOf(state.barber)?.name || "";
-  $("slotsNote").textContent = !state.loaded ? "Cargando disponibilidad…" : free ? `${free} horarios libres con ${bName} este día.` : "No quedan horarios libres este día. Probá otro día.";
+  const away = state.barber && offOn(state.date, state.barber);
+  if (away) box.replaceChildren();
+  $("slotsNote").textContent = !state.loaded ? "Cargando disponibilidad…" : away ? `${bName} no atiende este día. Elegí otro día.` : free ? `${free} horarios libres con ${bName} este día.` : "No quedan horarios libres este día. Probá otro día.";
   const s = serviceOf(state.service); $("leadWhen").textContent = s && bName ? `${s.name} con ${bName}` : "";
 }
 function renderSummary() {
@@ -148,10 +155,14 @@ function render() {
 }
 
 /* ---------- Datos ---------- */
+async function loadOff() {
+  try { return await rpc("shop_time_off", { p_shop: state.settings.id, p_from: ymd(new Date()) }) || []; } catch { return []; }
+}
 async function loadTaken() {
   try {
     const rows = await rpc("shop_taken_slots", { p_shop: state.settings.id, p_from: ymd(new Date()) });
     state.taken = new Set(rows.map(r => slotKey(r.barber_id, r.date, r.time.slice(0, 5))));
+    state.off = await loadOff();
     state.loaded = true;
     render();
   } catch {
@@ -163,6 +174,8 @@ const ERRORS = {
   ocupado: "Ese horario se acaba de ocupar. Volvé atrás y elegí otro.",
   dia_cerrado: "Ese día la barbería está cerrada.",
   horario_invalido: "Ese horario no está disponible.",
+  horario_descanso: "Ese horario es el descanso de la barbería. Elegí otro.",
+  dia_libre: "Ese día no se atiende. Volvé atrás y elegí otro.",
   fecha_invalida: "Ese horario ya pasó. Volvé atrás y elegí otro.",
   barbero_invalido: "Ese barbero ya no está disponible.",
   servicio_invalido: "Ese servicio ya no está disponible.",
@@ -184,7 +197,7 @@ async function book(e) {
     const code = Object.keys(ERRORS).find(k => (err.message || "").includes(k));
     msg.textContent = code ? ERRORS[code] : "No se pudo guardar el turno. Probá de nuevo en un momento.";
     msg.className = "msg err";
-    if (code === "ocupado" || code === "fecha_invalida") { state.time = null; loadTaken(); }
+    if (["ocupado", "fecha_invalida", "dia_libre", "horario_descanso"].includes(code)) { state.time = null; loadTaken(); }
   } finally {
     state.busy = false; renderSummary();
   }
@@ -239,10 +252,11 @@ async function init() {
     e.textContent = "Esta barbería todavía no cargó sus servicios o barberos. Volvé a intentar más tarde.";
   }
   const od = [...s.open_days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
-  $("hours").textContent = `${cap(WDL[od[0]])} a ${WDL[od[od.length - 1]]} · ${hm(s.start_min)} a ${hm(s.end_min)}`;
+  $("hours").textContent = `${cap(WDL[od[0]])} a ${WDL[od[od.length - 1]]} · ${hm(s.start_min)} a ${hm(s.end_min)}` + (s.break_start_min != null ? ` (descanso ${hm(s.break_start_min)} a ${hm(s.break_end_min)})` : "");
+  state.off = await loadOff();
   $("stepInfo").textContent = `De ${s.step_min} minutos, con confirmación por WhatsApp`;
   for (let i = 0; i < s.days_ahead; i++) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); state.days.push(d); }
-  state.date = ymd(state.days.find(d => s.open_days.includes(d.getDay())) || state.days[0]);
+  state.date = ymd(state.days.find(d => !shopClosed(d)) || state.days[0]);
   if (state.services.length === 1) state.service = state.services[0].id;
   $("start").disabled = !state.services.length || !state.barbers.length;
   render();

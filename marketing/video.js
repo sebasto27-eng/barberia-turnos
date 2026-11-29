@@ -28,7 +28,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.goto('http://localhost:8765/marketing/video.html');
   await p.evaluate(()=>document.fonts.ready);
   const app = p.frameLocator('#app');
-  const f = () => p.frames().find(x => x.url().includes('/index.html'));
+  const f = () => p.frames().find(x => x.url().includes('/app.html'));
   await wait(1500);
   // Indicador de toque dentro de la app
   await f().addStyleTag({content:'.tap{position:fixed;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(194,42,51,.35);border:3px solid rgba(194,42,51,.85);pointer-events:none;z-index:99;animation:tp .5s ease-out forwards}@keyframes tp{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}'});

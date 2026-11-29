@@ -38,7 +38,7 @@
       <div class="nav"><span class="brand-wrap"><img src="/icon-64.png" alt="" width="34" height="34" class="brand-ico"><strong class="brand" id="brand">Panel</strong></span><button class="back" type="button" id="logout">Salir</button></div>
       <div class="shopbar">
         <label class="shop-pick" for="shopPick" id="shopPickWrap" hidden><span>Barbería</span><select id="shopPick"></select></label>
-        <div class="publink"><span>Link para clientes</span><a id="pubLink" href="#" target="_blank" rel="noopener"></a><button class="btn small" type="button" id="copyLink">Copiar</button></div>
+        <div class="publink"><span>Link para clientes</span><a id="pubLink" href="#" target="_blank" rel="noopener"></a><button class="btn small" type="button" id="copyLink">Copiar</button><a class="btn small" id="qrLink" href="#" target="_blank" rel="noopener">Cartel QR</a></div>
       </div>
       <nav class="tabs" role="tablist">
         <button role="tab" type="button" data-tab="turnos" aria-selected="true">Turnos</button>
@@ -82,6 +82,13 @@
           <label class="field" for="startTime"><span>Abre</span><input id="startTime" type="time" step="900" required></label>
           <label class="field" for="endTime"><span>Cierra</span><input id="endTime" type="time" step="900" required></label>
         </div>
+        <div class="field"><span>Descanso diario</span>
+          <label class="switch"><input type="checkbox" id="breakOn"> Cerramos un rato (ej. almuerzo)</label>
+          <div class="row2" id="breakRow" hidden>
+            <label class="field" for="breakStart"><span>Desde</span><input id="breakStart" type="time" step="900"></label>
+            <label class="field" for="breakEnd"><span>Hasta</span><input id="breakEnd" type="time" step="900"></label>
+          </div>
+        </div>
         <div class="row2">
           <label class="field" for="stepMin"><span>Duración del turno</span>
             <select id="stepMin"><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="40">40 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
@@ -90,6 +97,19 @@
         </div>
         <p class="msg" id="settingsMsg" role="status"></p>
         <button class="cta" type="submit">Guardar cambios</button>
+      </form>
+      <form id="offForm" class="card-form" novalidate>
+        <h3 class="form-h">Días libres y vacaciones</h3>
+        <p class="lead">Feriados, vacaciones o días que no atienden. Esos días no se pueden reservar.</p>
+        <div id="offList" class="list"></div>
+        <div class="row2">
+          <label class="field" for="offFrom"><span>Desde</span><input id="offFrom" type="date" required></label>
+          <label class="field" for="offTo"><span>Hasta</span><input id="offTo" type="date" required></label>
+        </div>
+        <label class="field" for="offWho"><span>¿Quién no atiende?</span><select id="offWho"><option value="">Toda la barbería</option></select></label>
+        <label class="field" for="offNote"><span>Motivo (opcional)</span><input id="offNote" maxlength="60" placeholder="Ej: Feriado, vacaciones" autocomplete="off"></label>
+        <p class="msg" id="offMsg" role="status"></p>
+        <button class="cta" type="submit">Agregar día libre</button>
       </form>
     </div>
     <div class="content" id="tab-cuenta" role="tabpanel" hidden>
@@ -122,5 +142,6 @@
 <script src="admin.js"></script>
 <script src="admin-items.js"></script>
 <script src="admin-shops.js"></script>
+<script src="admin-libres.js"></script>
 </body>
 </html>

@@ -175,3 +175,23 @@ Con Altoque el cliente ve los horarios libres y reserva en 4 toques.
 
 #barberia #barbero #humor #barbershop
 ```
+
+## Carrusel "Tu panel, paso a paso" (`12-panel-1` a `12-panel-8`)
+
+Un solo post con las 8 imágenes en orden. Sirve también para mandárselo por WhatsApp a cada dueño nuevo como guía.
+
+```
+¿Cómo es el panel de Altoque? Te lo mostramos 👇
+
+1️⃣ Turnos: quién viene, a qué hora y con quién
+2️⃣ Equipo: barberos o peluqueros, cada uno con su WhatsApp
+3️⃣ Precios: los cambiás y se ven al instante
+4️⃣ Local: tu logo, tu nombre y los días que atendés
+5️⃣ Horarios: apertura, cierre y duración de cada turno
+6️⃣ Tu link: lo copiás y lo compartís donde quieras
+
+Todo desde el celu, sin computadora 📲
+Pedí tu demo 👉 altoqueturnos.click
+
+#barberia #peluqueria #barbershop #turnosonline #emprendedores
+```

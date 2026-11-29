@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Pacifico&family=Inter:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff;
+  background:radial-gradient(120% 70% at 80% 5%,#2a4d86 0%,#1f3a68 40%,#14284a 80%)}
+.pole{position:absolute;top:0;left:0;right:0;height:22px;background:repeating-linear-gradient(-45deg,#c22a33 0 22px,#fff 22px 44px,#5f84c4 44px 66px,#fff 66px 88px)}
+.logo{display:inline-flex;flex-direction:column;align-items:center}
+.logo b{font-family:Pacifico,cursive;font-weight:400;font-size:var(--s);line-height:1.1}
+.logo i{display:block;width:100%;height:calc(var(--s)*.13);border-radius:99px;margin-top:calc(var(--s)*-.1);background:repeating-linear-gradient(-50deg,#ff5a63 0 10px,transparent 10px 17px,#fff 17px 27px,transparent 27px 34px)}
+.head{position:absolute;top:70px;left:0;right:0;display:flex;flex-direction:column;align-items:center}
+.cap{position:absolute;top:220px;left:60px;right:60px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cap .k{font-family:Oswald;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:30px;color:#c9d4e8;display:flex;gap:14px;align-items:center}
+.cap .k i{display:inline-block;width:46px;height:4px;background:#ff5a63}
+.cap h2{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:84px;line-height:1;margin-top:12px}
+.cap h2 em{font-style:normal;color:#ff5a63}
+.cap.swap{animation:sw .45s ease-out}
+@keyframes sw{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.phone{position:absolute;left:50%;top:460px;width:640px;height:1340px;margin-left:-320px;border-radius:84px;background:#0b0d12;padding:22px;box-shadow:0 50px 100px rgba(0,0,0,.5),0 0 0 3px #2c3346 inset}
+.phone::before{content:"";position:absolute;top:36px;left:50%;width:170px;height:30px;transform:translateX(-50%);background:#0b0d12;border-radius:99px;z-index:2}
+.screen{width:596px;height:1296px;border-radius:64px;overflow:hidden;background:#f3f1ee;position:relative}
+.screen iframe{border:0;width:390px;height:848px;transform:scale(1.528);transform-origin:0 0;position:absolute;left:0;top:0}
+.url{position:absolute;bottom:42px;left:0;right:0;text-align:center;font-family:Oswald;font-weight:600;letter-spacing:.06em;font-size:40px;color:#c9d4e8;z-index:1}
+.over{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:40px;
+  background:radial-gradient(120% 70% at 80% 5%,#2a4d86 0%,#1f3a68 40%,#14284a 80%);transition:opacity .5s}
+.over.hide{opacity:0;pointer-events:none}
+.over h1{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:120px;line-height:.95}
+.over h1 em{font-style:normal;color:#ff5a63}
+.over p{font-size:44px;color:#dbe3f2;max-width:860px;line-height:1.3}
+.over .btn{background:#c22a33;font-family:Oswald;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:44px;padding:28px 52px;border-radius:22px}
+.over .u{font-family:Oswald;font-weight:600;font-size:56px;letter-spacing:.04em;color:#fff}
+</style></head>
+<body>
+<div class="pole"></div>
+<div class="head"><div class="logo" style="--s:86px"><b>Altoque</b><i></i></div></div>
+<div class="cap" id="cap"><span class="k"><i></i><span id="capK">Paso 1</span></span><h2 id="capT">Elegí el servicio</h2></div>
+<div class="phone"><div class="screen"><iframe id="app" src="/index.html"></iframe></div></div>
+<div class="url">altoqueturnos.click</div>
+
+<div class="over" id="intro">
+  <div class="logo" style="--s:150px"><b>Altoque</b><i></i></div>
+  <h1>Así se reserva<br>un <em>turno</em></h1>
+  <p>Desde el celu, sin apps y en menos de un minuto.</p>
+</div>
+<div class="over hide" id="outro">
+  <div class="logo" style="--s:150px"><b>Altoque</b><i></i></div>
+  <h1>Tu barbería<br>con su <em>link</em></h1>
+  <p>Tus clientes reservan solos, las 24 horas.</p>
+  <span class="btn">Pedí tu demo</span>
+  <span class="u">altoqueturnos.click</span>
+</div>
+<script>
+function setCap(k, t) {
+  const c = document.getElementById("cap");
+  document.getElementById("capK").textContent = k;
+  document.getElementById("capT").innerHTML = t;
+  c.classList.remove("swap"); void c.offsetWidth; c.classList.add("swap");
+}
+function show(id, on) { document.getElementById(id).classList.toggle("hide", !on); }
+</script>
+</body></html>

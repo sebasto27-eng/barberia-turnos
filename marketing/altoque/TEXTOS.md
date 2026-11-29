@@ -117,3 +117,61 @@ Pedí tu demo 👉 altoqueturnos.click
 - Seguí y escribile por DM a barberías de tu zona. Mandales el carrusel y el link de demo: "Hola! Armé una página de turnos para barberías, ¿te la muestro con tu nombre y tu logo?"
 - Antes de escribirles, creales la barbería desde el panel con su nombre. Mostrarles su propio link funcionando vende solo.
 - Cada barbería que lo usa muestra "Turnos con Altoque" a todos sus clientes: pedile que te etiquete cuando lo publique.
+
+## Tanda 2 de posteos
+
+Orden sugerido, uno cada 2 o 3 días, después de los 6 primeros:
+7. `07-antes-despues.png` · 8. carrusel `08-preguntas-1` a `08-preguntas-6` · 9. `09-mientras-dormis.png` · 10. `10-checklist.png` · 11. `11-chat.png`
+Historia extra: `historia-encuesta.png` (poné el sticker de **Encuesta** en el recuadro: "WhatsApp / audios" · "Cuaderno" · "Ya uso una app").
+
+**07 · Antes y después**
+```
+Antes: audios, cuaderno y turnos pisados 😵
+Con Altoque: tus clientes reservan solos y vos cortás tranquilo ✂️
+
+¿Cuál es tu barbería hoy? Contanos en los comentarios 👇
+👉 altoqueturnos.click
+
+#barberia #barberos #barbershop #emprendedores
+```
+
+**08 · Carrusel "Lo que todos nos preguntan"**
+```
+Las 4 preguntas que más nos hacen los barberos 💬
+
+¿Tenés otra? Dejala en los comentarios o mandanos un DM y te mostramos tu barbería andando.
+👉 altoqueturnos.click
+
+#barberia #barbero #turnosonline #barbershop
+```
+
+**09 · Mientras dormís**
+```
+3:47 de la mañana. Vos durmiendo, tu agenda llenándose 😴📲
+
+Con Altoque tus clientes reservan a cualquier hora y el turno le llega al barbero por WhatsApp.
+
+Pedí tu demo 👉 altoqueturnos.click
+
+#barberia #barbershop #turnos #emprendimiento
+```
+
+**10 · Test rápido**
+```
+Test rápido para barberos ✅
+
+Si marcaste 2 o más, Altoque es para vos.
+Escribinos y te armamos tu link en el día 👉 altoqueturnos.click
+
+#barberia #barberos #barbershop #peluqueria
+```
+
+**11 · El chat de siempre**
+```
+Te suena? 😅 7 mensajes, 1 hora y media… y sin turno.
+
+Con Altoque el cliente ve los horarios libres y reserva en 4 toques.
+👉 altoqueturnos.click
+
+#barberia #barbero #humor #barbershop
+```

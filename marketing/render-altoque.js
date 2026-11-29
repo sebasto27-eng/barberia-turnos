@@ -3,7 +3,9 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const OUT = __dirname + '/altoque';
 const ig = [['02-carrusel-1','c1',1350],['02-carrusel-2','c2',1350],['02-carrusel-3','c3',1350],['02-carrusel-4','c4',1350],['02-carrusel-5','c5',1350],
-  ['03-audios','p3',1350],['04-panel','p4',1350],['05-tu-link','p5',1350],['06-numeros','p6',1350],['historia','story',1920]];
+  ['03-audios','p3',1350],['04-panel','p4',1350],['05-tu-link','p5',1350],['06-numeros','p6',1350],['historia','story',1920],
+  ['07-antes-despues','p7',1350],['08-preguntas-1','f1',1350],['08-preguntas-2','f2',1350],['08-preguntas-3','f3',1350],['08-preguntas-4','f4',1350],['08-preguntas-5','f5',1350],['08-preguntas-6','f6',1350],
+  ['09-mientras-dormis','p9',1350],['10-checklist','p10',1350],['11-chat','p11',1350],['historia-encuesta','story2',1920]];
 (async()=>{
   fs.mkdirSync(OUT,{recursive:true});
   const b = await chromium.launch();

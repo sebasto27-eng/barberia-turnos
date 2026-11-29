@@ -9,6 +9,7 @@ async function brandify(pg) {
     new MutationObserver(ms => ms.forEach(m => { if (m.type === 'characterData') fix(m.target); else m.addedNodes.forEach(fix); }))
       .observe(document, { subtree: true, childList: true, characterData: true });
   }, [B.name, B.url]);
+  await pg.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = '.tz-mini{color:#1f3a68!important}'; document.head.append(st); }));
   await pg.route('**/icon-64.png', r => r.fulfill({ status: 200, contentType: 'image/png', body: require('fs').readFileSync(B.icon) }));
 }
 const SHOP = {id:'d1',slug:'barberia',name:'Barbería El Tano',open_days:[1,2,3,4,5,6],start_min:600,end_min:1200,step_min:30,days_ahead:14,active:true,is_default:true};

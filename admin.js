@@ -12,7 +12,7 @@ const money = n => "$" + Number(n).toLocaleString("es-AR");
 /* ---------- Barbería actual ---------- */
 let shops = [], shop = null, isSuper = false;
 const SHOP_KEY = "barberia-admin-shop";
-const pubUrl = s => location.origin + (s.is_default ? "/" : "/" + s.slug);
+const pubUrl = s => (window.APP_CONFIG.PUBLIC_URL || location.origin) + "/" + s.slug;
 const SID = () => shop.id;
 function slugify(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40); }
 function rpcA(fn, args) { return api(`rpc/${fn}`, { method: "POST", body: JSON.stringify(args || {}), headers: { Prefer: "" } }); }

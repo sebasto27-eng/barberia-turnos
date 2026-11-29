@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const OUT = process.argv[2];
-const SHOP = {id:'d1',slug:'barberia',name:'Barbería',open_days:[1,2,3,4,5,6],start_min:600,end_min:1200,step_min:30,days_ahead:14,active:true,is_default:true};
+const SHOP = {id:'d1',slug:'barberia',name:'Barbería El Tano',open_days:[1,2,3,4,5,6],start_min:600,end_min:1200,step_min:30,days_ahead:14,active:true,is_default:true};
 const J=(r,b)=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(b)});
 (async()=>{
   const b = await chromium.launch();
@@ -29,5 +29,23 @@ const J=(r,b)=>r.fulfill({status:200,contentType:'application/json',body:JSON.st
   await p.fill('#name','Juan Pérez'); await p.fill('#phone','3465 123456');
   await p.click('#confirm'); await p.waitForTimeout(600);
   await p.screenshot({path:OUT+'/s5.png'});
+  // Panel del dueño (turnos del día)
+  const q = await b.newPage({viewport:{width:390,height:844}, deviceScaleFactor:2, colorScheme:'light'});
+  await q.addInitScript(()=>sessionStorage.setItem('barberia-admin-session', JSON.stringify({access_token:'x',refresh_token:'y',expires_at:Date.now()+1e7,email:'dueno@demo.com'})));
+  await q.route('https://fqxsiazauipnyjojflfs.supabase.co/**', r=>{
+    const u=r.request().url();
+    if(u.includes('is_superadmin')) return J(r,false);
+    if(u.includes('is_admin')) return J(r,true);
+    if(u.includes('my_shops')) return J(r,[SHOP]);
+    if(u.includes('/barbers')) return J(r,[{id:'b1',name:'Nicolás',sort:1},{id:'b2',name:'Tomás',sort:2}]);
+    if(u.includes('/services')) return J(r,[{id:'s1',name:'Corte',sort:1},{id:'s2',name:'Corte + barba',sort:2},{id:'s3',name:'Barba',sort:3}]);
+    if(u.includes('/bookings')) { const t=ymd(d); return J(r,[
+      ['10:00','Juan Pérez','s2','b1'],['10:30','Martín Gómez','s1','b2'],['11:30','Lucas Díaz','s1','b1'],
+      ['13:00','Franco Ruiz','s3','b2'],['14:30','Diego Sosa','s2','b1'],['16:00','Matías López','s1','b2']
+    ].map(([time,n,s,bb],i)=>({id:'x'+i,barber_id:bb,service_id:s,date:t,time:time+':00',customer_name:n,customer_phone:'3465 4'+(10000+i*7311)}))); }
+    return J(r,[]);
+  });
+  await q.goto('http://localhost:8765/admin.html'); await q.waitForTimeout(1500);
+  await q.screenshot({path:OUT+'/s-panel.png'});
   await b.close();
 })();

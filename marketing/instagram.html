@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Pacifico&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#14284a;--navy2:#1f3a68;--red:#c22a33;--red2:#ff5a63;--cream:#f3f1ee;--ink:#1c1f26;--soft:#c9d4e8;--wa:#1a8f4c}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;overflow:hidden;font-family:Inter,Arial,sans-serif}
+.v{display:none;position:relative;width:1080px;height:1350px;overflow:hidden}
+.v.on{display:block}
+.v.tall{height:1920px}
+.navy{background:radial-gradient(120% 80% at 80% 10%,#2a4d86 0%,var(--navy2) 38%,var(--navy) 78%);color:#fff}
+.cream{background:var(--cream);color:var(--ink)}
+.redbg{background:radial-gradient(120% 90% at 20% 0%,#d8353e 0%,var(--red) 45%,#8f1820 100%);color:#fff}
+.pole{position:absolute;top:0;left:0;right:0;height:22px;background:repeating-linear-gradient(-45deg,var(--red) 0 22px,#fff 22px 44px,#5f84c4 44px 66px,#fff 66px 88px)}
+.redbg .pole{background:repeating-linear-gradient(-45deg,var(--navy) 0 22px,#fff 22px 44px,#5f84c4 44px 66px,#fff 66px 88px)}
+.pad{position:absolute;inset:0;padding:96px 84px 0}
+/* marca */
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start}
+.logo b{font-family:Pacifico,cursive;font-weight:400;font-size:var(--s,56px);line-height:1.1}
+.logo i{display:block;width:100%;height:calc(var(--s,56px)*.13);border-radius:99px;margin-top:calc(var(--s,56px)*-.1);background:repeating-linear-gradient(-50deg,var(--red2) 0 10px,transparent 10px 17px,#fff 17px 27px,transparent 27px 34px)}
+.cream .logo b{color:var(--red)}
+.cream .logo i{background:repeating-linear-gradient(-50deg,var(--red) 0 10px,transparent 10px 17px,var(--navy2) 17px 27px,transparent 27px 34px)}
+.foot{position:absolute;left:84px;right:84px;bottom:70px;display:flex;justify-content:space-between;align-items:flex-end}
+.url{font-family:Oswald;font-weight:600;letter-spacing:.04em;font-size:38px}
+.navy .url{color:var(--soft)} .cream .url{color:var(--navy2)} .redbg .url{color:#ffe1e3}
+/* tipografía */
+.kick{font-family:Oswald;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:30px;display:flex;align-items:center;gap:16px}
+.kick i{width:56px;height:4px;background:var(--red2);display:inline-block}
+.cream .kick{color:var(--navy2)} .cream .kick i{background:var(--red)}
+.navy .kick{color:var(--soft)}
+h1,h2{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+h1{font-size:118px} h2{font-size:92px}
+h1 em,h2 em{font-style:normal;color:var(--red2)}
+.cream h1 em,.cream h2 em{color:var(--red)}
+.lead{font-size:34px;line-height:1.35;margin-top:26px}
+.navy .lead{color:#dbe3f2} .cream .lead{color:#4a505c} .redbg .lead{color:#ffe7e8}
+.lead b{color:inherit;font-weight:700}
+.navy .lead b{color:#fff}
+/* teléfono */
+.phone{position:absolute;width:var(--pw,360px);aspect-ratio:390/844;border-radius:calc(var(--pw,360px)*.13);background:#0b0d12;padding:calc(var(--pw,360px)*.035);box-shadow:0 40px 80px rgba(0,0,0,.4),0 0 0 2px #2c3346 inset}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:calc(var(--pw,360px)*.1);display:block}
+.phone::before{content:"";position:absolute;top:calc(var(--pw,360px)*.055);left:50%;width:28%;height:calc(var(--pw,360px)*.045);transform:translateX(-50%);background:#0b0d12;border-radius:99px;z-index:2}
+/* piezas */
+.ck{display:flex;flex-direction:column;gap:30px}
+.ck div{display:flex;gap:20px;align-items:flex-start;font-size:31px;line-height:1.3}
+.ck span{flex:none;width:50px;height:50px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin-top:2px}
+.ck b{display:block;font-family:Oswald;font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:36px}
+.navy .ck div{color:#dbe3f2} .navy .ck b{color:#fff}
+.num{font-family:Oswald;font-weight:700;font-size:200px;line-height:.8;color:var(--red2);opacity:.95}
+.bubble{position:absolute;background:#fff;color:var(--ink);border-radius:28px 28px 28px 6px;padding:24px 28px;box-shadow:0 24px 50px rgba(0,0,0,.3);font-size:27px;line-height:1.35;z-index:3}
+.bubble .who{display:flex;align-items:center;gap:12px;font-weight:700;font-size:24px;margin-bottom:8px;color:var(--wa)}
+.bubble .dot{width:36px;height:36px;border-radius:50%;background:var(--wa);display:grid;place-items:center}
+.swipe{position:absolute;right:84px;bottom:70px;font-family:Oswald;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:30px;display:flex;align-items:center;gap:14px}
+.dots{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:12px}
+.dots b{width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.3}
+.dots b.on{opacity:1}
+.browser{background:#fff;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.35);display:flex;align-items:center;gap:18px;padding:26px 30px;color:var(--ink);font-size:44px;font-weight:600}
+.browser svg{flex:none}
+.browser em{font-style:normal;color:var(--red)}
+.stats{display:grid;gap:30px;margin-top:70px}
+.stat{display:flex;align-items:baseline;gap:30px;border-top:3px solid #d8d3cb;padding-top:26px}
+.stat b{font-family:Oswald;font-weight:700;font-size:150px;line-height:.85;color:var(--navy2);min-width:340px}
+.stat span{font-size:36px;line-height:1.3;color:#4a505c}
+.stat span strong{display:block;color:var(--ink);font-family:Oswald;text-transform:uppercase;letter-spacing:.03em;font-size:42px}
+.ctab{display:inline-flex;align-items:center;gap:16px;background:var(--red);color:#fff;font-family:Oswald;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:36px;padding:26px 40px;border-radius:18px}
+.navy .ctab{background:var(--red)}
+.redbg .ctab{background:#fff;color:var(--red)}
+.audio{display:flex;align-items:center;gap:18px;background:#fff;border-radius:40px;padding:18px 26px;box-shadow:0 10px 30px rgba(0,0,0,.08);width:560px}
+.audio .pl{width:54px;height:54px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
+.audio .wv{flex:1;height:40px;background:repeating-linear-gradient(90deg,#9aa3ae 0 5px,transparent 5px 11px);-webkit-mask:linear-gradient(90deg,#000 0 100%);clip-path:polygon(0 40%,5% 20%,10% 60%,15% 10%,20% 50%,25% 30%,30% 70%,35% 15%,40% 55%,45% 35%,50% 65%,55% 20%,60% 50%,65% 25%,70% 60%,75% 30%,80% 70%,85% 40%,90% 55%,95% 35%,100% 50%,100% 60%,95% 75%,90% 70%,85% 85%,80% 75%,75% 90%,70% 70%,65% 85%,60% 75%,55% 95%,50% 80%,45% 90%,40% 70%,35% 95%,30% 80%,25% 90%,20% 75%,15% 95%,10% 80%,5% 90%,0 70%)}
+.audio small{font-size:24px;color:#8a909b;flex:none}
+/* destacadas */
+.hl{background:var(--navy2)}
+.hl .ring{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a4d86,var(--navy) 75%);display:grid;place-items:center;box-shadow:inset 0 0 0 14px rgba(255,255,255,.08)}
+.hl .ring svg{width:300px;height:300px}
+.hl .stripe{position:absolute;left:50%;top:calc(50% + 200px);width:260px;height:22px;margin-left:-130px;border-radius:99px;background:repeating-linear-gradient(-50deg,var(--red2) 0 14px,transparent 14px 22px,#fff 22px 36px,transparent 36px 44px)}
+</style></head>
+<body>
+
+<!-- 02 · Carrusel: así reserva tu cliente -->
+<section class="v navy" id="c1"><div class="pole"></div><div class="pad">
+  <div class="logo" style="--s:64px"><b>Turnazo</b><i></i></div>
+  <div class="kick" style="margin-top:90px"><i></i>Paso a paso</div>
+  <h1 style="margin-top:24px;font-size:150px">Así reserva<br>tu <em>cliente</em></h1>
+  <p class="lead" style="font-size:40px;max-width:820px">Desde el celu, sin descargar nada y <b>en menos de un minuto.</b></p>
+  <div class="phone" style="--pw:330px;right:84px;bottom:-140px;transform:rotate(6deg)"><img src="s0.png"></div>
+  <div class="swipe" style="left:84px;right:auto;color:#fff">Deslizá <svg width="44" height="24" viewBox="0 0 44 24" fill="none"><path d="M2 12h38M30 3l10 9-10 9" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="dots" style="color:#fff"><b class="on"></b><b></b><b></b><b></b><b></b></div>
+</div></section>
+
+<section class="v navy" id="c2"><div class="pole"></div><div class="pad">
+  <div class="num">1</div>
+  <h2 style="margin-top:20px">Elige el<br><em>servicio</em></h2>
+  <p class="lead" style="max-width:420px">Corte, barba, lo que ofrezcas. Con el precio a la vista.</p>
+  <div class="phone" style="--pw:430px;right:84px;top:150px"><img src="s1.png"></div>
+  <div class="dots" style="color:#fff"><b></b><b class="on"></b><b></b><b></b><b></b></div>
+</div></section>
+
+<section class="v navy" id="c3"><div class="pole"></div><div class="pad">
+  <div class="num">2</div>
+  <h2 style="margin-top:20px">Barbero,<br>día y<br><em>horario</em></h2>
+  <p class="lead" style="max-width:420px">Solo ve los horarios libres. <b>Los ocupados se bloquean solos</b>, nunca se pisan dos turnos.</p>
+  <div class="phone" style="--pw:430px;right:84px;top:150px"><img src="s3.png"></div>
+  <div class="dots" style="color:#fff"><b></b><b></b><b class="on"></b><b></b><b></b></div>
+</div></section>
+
+<section class="v navy" id="c4"><div class="pole"></div><div class="pad">
+  <div class="num">3</div>
+  <h2 style="margin-top:20px;font-size:84px">Confirma<br>y avisa por<br><em>WhatsApp</em></h2>
+  <p class="lead" style="max-width:430px">Al barbero le llega el turno con el mensaje ya escrito.</p>
+  <div class="phone" style="--pw:430px;right:84px;top:150px"><img src="s5.png"></div>
+  <div class="bubble" style="left:84px;bottom:150px;width:470px"><div class="who"><span class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Turno nuevo</div>Corte + barba con Nicolás · Lunes 10:00 · Juan Pérez</div>
+  <div class="dots" style="color:#fff"><b></b><b></b><b></b><b class="on"></b><b></b></div>
+</div></section>
+
+<section class="v redbg" id="c5"><div class="pole"></div><div class="pad" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:200px">
+  <div class="logo" style="--s:120px"><b>Turnazo</b><i></i></div>
+  <h2 style="margin-top:80px;font-size:100px">Tu barbería<br>con su propio link</h2>
+  <p class="lead" style="font-size:40px;max-width:820px">Lo ponés en tu bio y tus clientes reservan solos, las 24 horas.</p>
+  <div class="browser" style="margin-top:70px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="#1a8f4c" stroke-width="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#1a8f4c" stroke-width="2.2"/></svg>turnazo.click/<em>tu-barberia</em></div>
+  <div class="ctab" style="margin-top:80px">Escribinos por DM</div>
+  <div class="dots" style="color:#fff"><b></b><b></b><b></b><b></b><b class="on"></b></div>
+</div></section>
+
+<!-- 03 · Dolor -->
+<section class="v cream" id="p3"><div class="pole"></div><div class="pad">
+  <div class="kick"><i></i>Barberos, una pregunta</div>
+  <h1 style="margin-top:40px;font-size:124px">¿Seguís dando<br>turnos por <em>audio</em><br>a las 11 de<br>la noche?</h1>
+  <div style="margin-top:60px;display:flex;flex-direction:column;gap:18px">
+    <div class="audio"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span class="wv"></span><small>0:47</small></div>
+    <div class="audio" style="margin-left:120px"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><span class="wv"></span><small>1:12</small></div>
+  </div>
+  <p class="lead" style="font-size:44px;margin-top:60px;color:var(--ink)">Con Turnazo <b style="color:var(--red)">se reservan solos.</b><br>Vos cortás.</p>
+  <div class="foot"><div class="logo" style="--s:58px"><b>Turnazo</b><i></i></div><span class="url">turnazo.click</span></div>
+</div></section>
+
+<!-- 04 · Panel -->
+<section class="v navy" id="p4"><div class="pole"></div><div class="pad">
+  <div class="kick"><i></i>Para el dueño</div>
+  <h2 style="margin-top:24px;font-size:104px">Tu agenda,<br>en el <em>celu</em></h2>
+  <div class="ck" style="margin-top:60px;width:470px">
+    <div><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b>Turnos del día</b>Quién viene, a qué hora y con quién.</p></div>
+    <div><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b>Precios al toque</b>Los cambiás y se ven al instante.</p></div>
+    <div><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b>Tu equipo</b>Sumá barberos, horarios y tu logo.</p></div>
+  </div>
+  <div class="phone" style="--pw:380px;right:70px;top:400px;transform:rotate(4deg)"><img src="s-panel.png"></div>
+  <div class="foot"><div class="logo" style="--s:58px"><b>Turnazo</b><i></i></div><span class="url">turnazo.click</span></div>
+</div></section>
+
+<!-- 05 · Link -->
+<section class="v redbg" id="p5"><div class="pole"></div><div class="pad">
+  <div class="kick" style="color:#ffe1e3"><i style="background:#fff"></i>Sin apps · sin cuentas</div>
+  <h2 style="margin-top:24px;font-size:112px">Tu barbería.<br>Tu link.</h2>
+  <p class="lead" style="max-width:470px">Lo pegás en la bio de Instagram o en tu estado de WhatsApp. <b>El cliente toca y reserva.</b></p>
+  <div class="browser" style="position:absolute;left:84px;top:900px;font-size:38px;z-index:3"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="#1a8f4c" stroke-width="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#1a8f4c" stroke-width="2.2"/></svg>turnazo.click/<em>el-tano</em></div>
+  <div class="phone" style="--pw:370px;right:70px;top:440px;transform:rotate(5deg)"><img src="s0.png"></div>
+  <div class="foot"><div class="logo" style="--s:58px"><b>Turnazo</b><i></i></div></div>
+</div></section>
+
+<!-- 06 · Números -->
+<section class="v cream" id="p6"><div class="pole"></div><div class="pad">
+  <div class="kick"><i></i>Turnazo en números</div>
+  <h2 style="margin-top:24px;font-size:96px">Menos mensajes.<br>Más <em>cortes.</em></h2>
+  <div class="stats">
+    <div class="stat"><b>1 min</b><span><strong>Para reservar</strong>Cuatro toques y listo.</span></div>
+    <div class="stat"><b>0</b><span><strong>Apps para bajar</strong>Ni cuentas para crear.</span></div>
+    <div class="stat"><b>24/7</b><span><strong>Agenda abierta</strong>Reservan mientras dormís.</span></div>
+  </div>
+  <div class="foot"><span class="ctab">Pedí tu demo</span><span class="url">turnazo.click</span></div>
+</div></section>
+
+<!-- Historia -->
+<section class="v tall navy" id="story"><div class="pole"></div><div class="pad" style="padding-top:170px;text-align:center;display:flex;flex-direction:column;align-items:center">
+  <div class="logo" style="--s:110px"><b>Turnazo</b><i></i></div>
+  <h1 style="margin-top:70px;font-size:132px">¿Tenés<br><em>barbería?</em></h1>
+  <p class="lead" style="font-size:44px;max-width:900px">Que tus clientes reserven solos.</p>
+  <div class="phone" style="--pw:350px;left:365px;top:790px"><img src="s3.png"></div>
+  <div style="position:absolute;left:84px;right:84px;bottom:150px;display:flex;flex-direction:column;align-items:center;gap:20px">
+    <div style="width:520px;height:130px;border:4px dashed rgba(255,255,255,.55);border-radius:30px;display:grid;place-items:center;font-family:Oswald;letter-spacing:.1em;text-transform:uppercase;font-size:30px;color:rgba(255,255,255,.75);background:rgba(20,40,74,.85)">Acá va el sticker de link</div>
+    <span class="url" style="font-size:44px">turnazo.click</span>
+  </div>
+</div></section>
+
+<!-- Destacadas -->
+<section class="v tall hl" id="h-como"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></div><div class="stripe"></div></section>
+<section class="v tall hl" id="h-demo"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div><div class="stripe"></div></section>
+<section class="v tall hl" id="h-panel"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7.5 13h3M13.5 13h3M7.5 17h3"/></svg></div><div class="stripe"></div></section>
+<section class="v tall hl" id="h-precios"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div class="stripe"></div></section>
+<section class="v tall hl" id="h-contacto"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg></div><div class="stripe"></div></section>
+
+<script>
+const id = location.hash.slice(1) || "c1";
+document.getElementById(id).classList.add("on");
+document.documentElement.style.height = document.body.style.height = document.getElementById(id).offsetHeight + "px";
+</script>
+</body></html>

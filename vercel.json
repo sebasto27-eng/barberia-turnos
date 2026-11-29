@@ -22,5 +22,51 @@
       "path": "/api/keepalive",
       "schedule": "17 12 * * *"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "turnazo.click"
+        }
+      ],
+      "destination": "https://altoqueturnos.click/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.turnazo.click"
+        }
+      ],
+      "destination": "https://altoqueturnos.click/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "turnazo-app.vercel.app"
+        }
+      ],
+      "destination": "https://altoqueturnos.click/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "mi-turno-barberia.vercel.app"
+        }
+      ],
+      "destination": "https://altoqueturnos.click/:path",
+      "permanent": true
+    }
   ]
 }

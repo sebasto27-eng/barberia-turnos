@@ -63,6 +63,13 @@ h1 em{font-style:normal;color:#ff6b72}
   </div>
 </div>
 <script>
+// ?brand=altoque cambia la marca, el dominio y usa las capturas de alt/
+(()=>{ const B={altoque:{name:"Altoque",url:"altoqueturnos.click"}}[new URLSearchParams(location.search).get("brand")]; if(!B) return;
+ const fix=n=>{ if(n.nodeType===3) n.nodeValue=n.nodeValue.replace(/Turnazo/g,B.name).replace(/turnazo\.click/g,B.url); else n.childNodes.forEach(fix); };
+ fix(document.body); document.querySelectorAll("img").forEach(i=>{ const s=i.getAttribute("src"); if(/^s[-0-9a-z]*\.png$/.test(s)) i.src="alt/"+s; });
+})();
+</script>
+<script>
 const story = location.hash === "#story";
 const v = story
  ? {bw:"96px",h:"1920px",h1a:"120px",h1b:"110px",sub:"38px",stageTop:"40px",pw:"380px",p1x:"80px",p1y:"420px",p2x:"470px",p2y:"470px",bx:"480px",by:"300px",fy:"0px",fw:"920px",ff:"30px",ctaT:"64px"}

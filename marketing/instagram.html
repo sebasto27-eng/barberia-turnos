@@ -189,6 +189,13 @@ h1 em,h2 em{font-style:normal;color:var(--red2)}
 <section class="v tall hl" id="h-contacto"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg></div><div class="stripe"></div></section>
 
 <script>
+// ?brand=altoque cambia la marca, el dominio y usa las capturas de alt/
+(()=>{ const B={altoque:{name:"Altoque",url:"altoqueturnos.click"}}[new URLSearchParams(location.search).get("brand")]; if(!B) return;
+ const fix=n=>{ if(n.nodeType===3) n.nodeValue=n.nodeValue.replace(/Turnazo/g,B.name).replace(/turnazo\.click/g,B.url); else n.childNodes.forEach(fix); };
+ fix(document.body); document.querySelectorAll("img").forEach(i=>{ const s=i.getAttribute("src"); if(/^s[-0-9a-z]*\.png$/.test(s)) i.src="alt/"+s; });
+})();
+</script>
+<script>
 const id = location.hash.slice(1) || "c1";
 document.getElementById(id).classList.add("on");
 document.documentElement.style.height = document.body.style.height = document.getElementById(id).offsetHeight + "px";

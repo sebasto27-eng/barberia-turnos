@@ -1,0 +1,119 @@
+# Instagram de Altoque
+
+## Perfil
+- **Usuario** (probá en este orden hasta que uno esté libre): `altoqueturnos` · `altoque.turnos` · `altoqueapp` · `reservaltoque`
+- **Nombre** (se busca por esto, ponelo con palabras clave): `Altoque · Turnos para barberías`
+- **Foto:** `00-foto-perfil.png`
+- **Categoría:** Software / Servicio de software
+- **Link:** `https://altoqueturnos.click`
+- **Bio** (copiar y pegar):
+
+```
+Turnos online para barberías 💈
+Tus clientes reservan solos, 24/7 ⏰
+Aviso al barbero por WhatsApp ✅
+Probalo gratis 👇
+```
+
+- **Destacadas** (subí cada portada como historia, guardala en una destacada y elegila de portada):
+  - `destacada-como-funciona.png` → "Cómo va" (meté ahí las láminas del carrusel)
+  - `destacada-demo.png` → "Demo" (grabación de pantalla reservando un turno)
+  - `destacada-panel.png` → "Panel" (captura del panel del dueño)
+  - `destacada-precios.png` → "Precios"
+  - `destacada-contacto.png` → "Contacto"
+
+## Orden de publicación
+Instagram muestra arriba lo último que subís. Publicá en este orden para que la grilla quede bien:
+
+1. `01-lanzamiento.png`
+2. Carrusel `02-carrusel-1` a `02-carrusel-5` (en un solo post)
+3. `03-audios.png`
+4. `04-panel.png`
+5. `05-tu-link.png`
+6. `06-numeros.png`
+
+Ritmo sugerido: los 3 primeros el mismo día (así el perfil no se ve vacío) y después uno cada 2 o 3 días. Las historias (`historia.png`, `historia-2-flyer.png`) van con el sticker de link a altoqueturnos.click.
+
+## Textos de cada post
+
+**01 · Lanzamiento**
+```
+Llegó Altoque 💈
+
+Una página de turnos para tu barbería: tus clientes eligen servicio, barbero y horario desde el celu, y al barbero le llega el turno por WhatsApp.
+
+✅ Sin descargar apps
+✅ Sin crear cuentas
+✅ Los horarios ocupados se bloquean solos
+
+Escribinos por DM y tené tu link hoy mismo.
+👉 altoqueturnos.click
+
+#barberia #barbershop #barberos #turnosonline #emprendedores
+```
+
+**02 · Carrusel "Así reserva tu cliente"**
+```
+Así de fácil reserva tu cliente con Altoque 👇
+
+1️⃣ Elige el servicio
+2️⃣ Elige barbero, día y horario (solo ve los libres)
+3️⃣ Confirma y el turno le llega al barbero por WhatsApp
+
+Todo en menos de un minuto, desde tu link: altoqueturnos.click/tu-barberia
+
+¿Lo querés para tu barbería? Mandanos un DM 💬
+
+#barberia #barbero #turnos #agendaonline #barbershop
+```
+
+**03 · Audios**
+```
+Si cada noche contestás audios para dar turnos, esto es para vos 😅
+
+Con Altoque tus clientes reservan solos, a cualquier hora. Vos te enterás por WhatsApp y te dedicás a cortar.
+
+Probalo gratis 👉 altoqueturnos.click
+
+#barberia #barberos #peluqueria #emprendimiento
+```
+
+**04 · Panel**
+```
+Tu agenda entera en el celu 📲
+
+Desde el panel ves los turnos del día, cambiás precios, sumás barberos, ponés tus horarios y tu logo. Lo que cambiás se ve al instante en tu página.
+
+¿Te armamos la tuya? DM 💬
+
+#barberia #barbershop #gestion #turnosonline
+```
+
+**05 · Tu link**
+```
+Tu barbería, tu link 🔗
+
+altoqueturnos.click/tu-barberia
+Lo ponés en la bio, en tu estado de WhatsApp o en un QR en el local. El cliente toca y reserva.
+
+Escribinos y lo tenés hoy.
+
+#barberia #barbero #instagramtips #turnos
+```
+
+**06 · Números**
+```
+1 minuto para reservar.
+0 apps para descargar.
+24/7 con la agenda abierta.
+
+Menos mensajes, más cortes ✂️
+Pedí tu demo 👉 altoqueturnos.click
+
+#barberia #barbershop #barberos #emprendedores
+```
+
+## Para conseguir clientes rápido
+- Seguí y escribile por DM a barberías de tu zona. Mandales el carrusel y el link de demo: "Hola! Armé una página de turnos para barberías, ¿te la muestro con tu nombre y tu logo?"
+- Antes de escribirles, creales la barbería desde el panel con su nombre. Mostrarles su propio link funcionando vende solo.
+- Cada barbería que lo usa muestra "Turnos con Altoque" a todos sus clientes: pedile que te etiquete cuando lo publique.

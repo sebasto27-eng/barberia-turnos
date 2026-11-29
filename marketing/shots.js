@@ -1,10 +1,22 @@
 const { chromium } = require('playwright');
 const OUT = process.argv[2];
+const BRAND = process.env.BRAND; // ej: BRAND=altoque -> reemplaza la marca en las capturas
+const BRANDS = { altoque: { name: 'Altoque', url: 'altoqueturnos.click', icon: __dirname + '/logo-altoque/icon-64.png' } };
+async function brandify(pg) {
+  const B = BRANDS[BRAND]; if (!B) return;
+  await pg.addInitScript(([name, url]) => {
+    const fix = n => { if (n.nodeType === 3) { const t = n.nodeValue.replace(/Turnazo/g, name).replace(/turnazo\.click/g, url); if (t !== n.nodeValue) n.nodeValue = t; } else n.childNodes.forEach(fix); };
+    new MutationObserver(ms => ms.forEach(m => { if (m.type === 'characterData') fix(m.target); else m.addedNodes.forEach(fix); }))
+      .observe(document, { subtree: true, childList: true, characterData: true });
+  }, [B.name, B.url]);
+  await pg.route('**/icon-64.png', r => r.fulfill({ status: 200, contentType: 'image/png', body: require('fs').readFileSync(B.icon) }));
+}
 const SHOP = {id:'d1',slug:'barberia',name:'Barbería El Tano',open_days:[1,2,3,4,5,6],start_min:600,end_min:1200,step_min:30,days_ahead:14,active:true,is_default:true};
 const J=(r,b)=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(b)});
 (async()=>{
   const b = await chromium.launch();
   const p = await b.newPage({viewport:{width:390,height:844}, deviceScaleFactor:2, colorScheme:'light'});
+  await brandify(p);
   const d = new Date(); d.setDate(d.getDate()+1); while(![1,2,3,4,5,6].includes(d.getDay())) d.setDate(d.getDate()+1);
   const ymd = x=>x.toISOString().slice(0,10);
   await p.route('https://fqxsiazauipnyjojflfs.supabase.co/**', r=>{
@@ -31,6 +43,7 @@ const J=(r,b)=>r.fulfill({status:200,contentType:'application/json',body:JSON.st
   await p.screenshot({path:OUT+'/s5.png'});
   // Panel del dueño (turnos del día)
   const q = await b.newPage({viewport:{width:390,height:844}, deviceScaleFactor:2, colorScheme:'light'});
+  await brandify(q);
   await q.addInitScript(()=>sessionStorage.setItem('barberia-admin-session', JSON.stringify({access_token:'x',refresh_token:'y',expires_at:Date.now()+1e7,email:'dueno@demo.com'})));
   await q.route('https://fqxsiazauipnyjojflfs.supabase.co/**', r=>{
     const u=r.request().url();

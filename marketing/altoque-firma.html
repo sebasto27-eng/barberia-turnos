@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Pacifico&display=swap">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{background:transparent}
+.logo{display:inline-flex;flex-direction:column;align-items:center;padding:40px 60px}
+.word{font-family:Pacifico,cursive;font-size:220px;line-height:1.15;color:var(--word)}
+.stripe{width:700px;height:20px;border-radius:10px;margin-top:-14px;background:repeating-linear-gradient(-50deg,#c22a33 0 14px,var(--mid) 14px 26px,var(--blue) 26px 40px,var(--mid) 40px 52px)}
+.tag{font-family:Oswald;font-weight:600;font-size:38px;letter-spacing:.42em;color:var(--tag);margin-top:62px;padding-left:.42em}
+.light{--word:#c22a33;--mid:#ffffff;--blue:#1f3a68;--tag:#14284a}
+.dark{--word:#ffffff;--mid:#14284a;--blue:#ffffff;--tag:#c9d4e8}
+.dark .stripe{background:repeating-linear-gradient(-50deg,#ff5a63 0 14px,transparent 14px 26px,#ffffff 26px 40px,transparent 40px 52px)}
+.icon{width:1024px;height:1024px;border-radius:230px;background:#f3f1ee;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.icon .t{font-family:Pacifico,cursive;font-size:600px;line-height:1;color:#c22a33;margin:-90px 70px 0 0}
+.icon .stripe{position:absolute;bottom:170px;width:560px;height:44px;border-radius:22px;--mid:#f3f1ee;--blue:#1f3a68}
+.round{border-radius:50%}
+</style></head><body>
+<div id="light" class="logo light"><div class="word">Altoque</div><div class="stripe"></div><div class="tag">TURNOS · BARBERÍA</div></div>
+<div id="dark" class="logo dark"><div class="word">Altoque</div><div class="stripe"></div><div class="tag">TURNOS · BARBERÍA</div></div>
+<div id="icon" class="icon"><div class="t">A</div><div class="stripe"></div></div>
+<div id="round" class="icon round"><div class="t">A</div><div class="stripe"></div></div>
+</body></html>

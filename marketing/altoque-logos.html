@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Pacifico&family=Inter:wght@500;700;800;900&family=Archivo+Black&family=Baloo+2:wght@800&family=Permanent+Marker&display=swap">
+<style>
+:root{--navy:#14284a;--navy2:#1f3a68;--red:#c22a33;--red2:#ff5a63;--cream:#f3f1ee;--ink:#1c1f26;--soft:#c9d4e8;--wa:#1a8f4c}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;background:#e9e6e1;font-family:Inter,sans-serif;padding:50px 40px}
+h1{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:46px;color:var(--ink);letter-spacing:.02em}
+.sub{color:#5b616d;font-size:22px;margin:6px 0 34px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.card{height:330px;border-radius:24px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card .n{position:absolute;left:20px;top:16px;font-family:Oswald;font-weight:600;font-size:22px;letter-spacing:.1em;opacity:.55}
+.lt{background:var(--cream);color:var(--ink)}
+.dk{background:radial-gradient(120% 90% at 80% 0%,#2a4d86,var(--navy) 75%);color:#fff}
+.rd{background:var(--red);color:#fff}
+.lbl{grid-column:1/-1;font-family:Oswald;font-weight:600;font-size:28px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin:16px 0 -6px;display:flex;gap:14px;align-items:baseline}
+.lbl small{font-family:Inter;text-transform:none;letter-spacing:0;font-weight:500;font-size:20px;color:#6a6f7a}
+
+/* 1 Firma */
+.firma{display:flex;flex-direction:column;align-items:center}
+.firma b{font-family:Pacifico,cursive;font-weight:400;font-size:118px;line-height:1.15}
+.firma i{display:block;width:440px;height:14px;border-radius:99px;margin-top:-14px;background:repeating-linear-gradient(-50deg,var(--red) 0 12px,transparent 12px 20px,var(--navy2) 20px 32px,transparent 32px 40px)}
+.lt .firma b{color:var(--red)}
+.dk .firma i{background:repeating-linear-gradient(-50deg,var(--red2) 0 12px,transparent 12px 20px,#fff 20px 32px,transparent 32px 40px)}
+.firma small{font-family:Oswald;font-weight:600;font-size:22px;letter-spacing:.42em;margin-top:40px;padding-left:.42em;opacity:.8}
+
+/* 2 Rayo */
+.rayo{display:flex;align-items:center;gap:6px;font-family:Oswald;font-weight:700;font-style:italic;font-size:118px;line-height:1;text-transform:uppercase;letter-spacing:-.01em;transform:skewX(-8deg)}
+.rayo svg{width:78px;height:118px;margin:0 2px}
+.rayo .sp{display:flex;flex-direction:column;gap:12px;margin-right:12px}
+.rayo .sp i{display:block;height:9px;border-radius:9px;background:currentColor;opacity:.45}
+
+/* 3 Reloj */
+.reloj{display:flex;align-items:center;gap:24px}
+.reloj .ic{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none}
+.lt .reloj .ic{background:var(--navy2)} .dk .reloj .ic{background:#fff}
+.reloj b{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:116px;line-height:.9;letter-spacing:-.02em}
+.lt .reloj b{color:var(--navy2)}
+.reloj b em{font-style:normal;color:var(--red)} .dk .reloj b em{color:var(--red2)}
+
+/* 4 Sello */
+.sello{position:relative;width:270px;height:270px}
+.sello svg{position:absolute;inset:0}
+.sello .c{position:absolute;inset:62px;border-radius:50%;display:grid;place-items:center}
+.lt .sello .c{background:var(--red)} .dk .sello .c{background:var(--red2)}
+
+/* 5 Burbuja */
+.burbuja{position:relative;padding:34px 54px 40px;border-radius:60px 60px 60px 14px;font-family:Inter;font-weight:900;font-size:104px;letter-spacing:-.04em;line-height:1}
+.lt .burbuja{background:var(--navy2);color:#fff} .dk .burbuja{background:#fff;color:var(--navy2)}
+.burbuja em{font-style:normal;color:var(--red2)} .dk .burbuja em{color:var(--red)}
+.burbuja .tk{position:absolute;right:26px;bottom:14px;display:flex;gap:0}
+.burbuja .tk svg{width:36px;height:24px}
+
+/* 6 Tijera A */
+.tij{display:flex;align-items:flex-end;gap:2px}
+.tij svg{width:170px;height:190px}
+.tij b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:96px;letter-spacing:-.03em;line-height:1}
+.lt .tij b{color:var(--ink)}
+.tij b em{font-style:normal;color:var(--red)} .dk .tij b em{color:var(--red2)}
+
+/* 7 Sticker */
+.stk{font-family:"Permanent Marker",cursive;font-size:112px;line-height:1;padding:20px 46px 30px;border-radius:26px;transform:rotate(-5deg);box-shadow:0 0 0 12px #fff,0 22px 40px rgba(0,0,0,.28)}
+.lt .stk{background:var(--red);color:#fff} .dk .stk{background:#fff;color:var(--red);box-shadow:0 0 0 12px var(--red2),0 22px 40px rgba(0,0,0,.4)}
+
+/* 8 Punto */
+.punto{font-family:Inter;font-weight:800;font-size:132px;letter-spacing:-.06em;line-height:1;display:flex;align-items:flex-end}
+.lt .punto{color:var(--ink)}
+.punto i{display:inline-block;width:40px;height:40px;border-radius:50%;margin:0 0 18px 16px;background:repeating-linear-gradient(-45deg,var(--red) 0 7px,#fff 7px 14px,var(--navy2) 14px 21px,#fff 21px 28px);box-shadow:0 0 0 3px var(--red)}
+</style></head><body>
+<h1>Altoque · logos</h1>
+<p class="sub">8 ideas, cada una en fondo claro y oscuro. Elegí por número.</p>
+
+<div class="row">
+  <div class="lbl">1 · Firma <small>la misma línea que te gustó: cursiva + franja del poste</small></div>
+  <div class="card lt"><span class="n">1</span><div class="firma"><b>Altoque</b><i></i><small>TURNOS · BARBERÍA</small></div></div>
+  <div class="card dk"><span class="n">1</span><div class="firma"><b>Altoque</b><i></i><small>TURNOS · BARBERÍA</small></div></div>
+
+  <div class="lbl">2 · Rayo <small>velocidad: reservás en un toque</small></div>
+  <div class="card lt"><span class="n">2</span><div class="rayo" style="color:var(--navy2)"><span class="sp"><i style="width:60px"></i><i style="width:90px"></i><i style="width:44px"></i></span>AL<svg viewBox="0 0 26 40"><path d="M16 0L2 23h9l-3 17L24 15h-9l4-15z" fill="#c22a33"/></svg>TOQUE</div></div>
+  <div class="card dk"><span class="n">2</span><div class="rayo"><span class="sp"><i style="width:60px"></i><i style="width:90px"></i><i style="width:44px"></i></span>AL<svg viewBox="0 0 26 40"><path d="M16 0L2 23h9l-3 17L24 15h-9l4-15z" fill="#ff5a63"/></svg>TOQUE</div></div>
+
+  <div class="lbl">3 · Reloj <small>reloj con tijera en vez de agujas</small></div>
+  <div class="card lt"><span class="n">3</span><div class="reloj"><span class="ic"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><circle cx="8.5" cy="16.5" r="2"/><circle cx="15.5" cy="16.5" r="2"/><path d="M9.6 14.9L13.5 5.5M14.4 14.9L10.5 5.5"/></svg></span><b>al<em>toque</em></b></div></div>
+  <div class="card dk"><span class="n">3</span><div class="reloj"><span class="ic"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><circle cx="8.5" cy="16.5" r="2"/><circle cx="15.5" cy="16.5" r="2"/><path d="M9.6 14.9L13.5 5.5M14.4 14.9L10.5 5.5"/></svg></span><b>al<em>toque</em></b></div></div>
+</div>
+
+<div class="row">
+  <div class="lbl">4 · Sello <small>insignia redonda, ideal foto de perfil</small></div>
+  <div class="card lt"><span class="n">4</span><div class="sello"><svg viewBox="0 0 270 270"><defs><path id="cA" d="M135,135 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"/></defs><circle cx="135" cy="135" r="132" fill="#1f3a68"/><text font-family="Oswald" font-weight="600" font-size="25" fill="#fff"><textPath href="#cA" textLength="640" lengthAdjust="spacing">ALTOQUE · TURNOS · BARBERÍA ·</textPath></text></svg><div class="c"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#fff"/></svg></div></div></div>
+  <div class="card dk"><span class="n">4</span><div class="sello"><svg viewBox="0 0 270 270"><defs><path id="cB" d="M135,135 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"/></defs><circle cx="135" cy="135" r="132" fill="#fff"/><text font-family="Oswald" font-weight="600" font-size="25" fill="#1f3a68"><textPath href="#cB" textLength="640" lengthAdjust="spacing">ALTOQUE · TURNOS · BARBERÍA ·</textPath></text></svg><div class="c"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#fff"/></svg></div></div></div>
+
+  <div class="lbl">5 · Burbuja <small>como un mensaje: "al toque" ✓✓</small></div>
+  <div class="card lt"><span class="n">5</span><div class="burbuja">al<em>toque</em><span class="tk"><svg viewBox="0 0 36 24" fill="none" stroke="#5fb8ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l6 6L20 5M14 17l2 2L32 5"/></svg></span></div></div>
+  <div class="card dk"><span class="n">5</span><div class="burbuja">al<em>toque</em><span class="tk"><svg viewBox="0 0 36 24" fill="none" stroke="#2b8be6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l6 6L20 5M14 17l2 2L32 5"/></svg></span></div></div>
+
+  <div class="lbl">6 · Tijera <small>la "A" es una tijera abierta</small></div>
+  <div class="card lt"><span class="n">6</span><div class="tij"><svg viewBox="0 0 34 38" fill="none" stroke-linecap="round"><path d="M17 3L8 27M17 3l9 24" stroke="#1c1f26" stroke-width="4.2"/><path d="M11 18h12" stroke="#c22a33" stroke-width="3.4"/><circle cx="7" cy="31" r="5" stroke="#c22a33" stroke-width="3.4"/><circle cx="27" cy="31" r="5" stroke="#c22a33" stroke-width="3.4"/></svg><b>L<em>TOQUE</em></b></div></div>
+  <div class="card dk"><span class="n">6</span><div class="tij"><svg viewBox="0 0 34 38" fill="none" stroke-linecap="round"><path d="M17 3L8 27M17 3l9 24" stroke="#fff" stroke-width="4.2"/><path d="M11 18h12" stroke="#ff5a63" stroke-width="3.4"/><circle cx="7" cy="31" r="5" stroke="#ff5a63" stroke-width="3.4"/><circle cx="27" cy="31" r="5" stroke="#ff5a63" stroke-width="3.4"/></svg><b>L<em>TOQUE</em></b></div></div>
+</div>
+
+<div class="row">
+  <div class="lbl">7 · Sticker <small>marcador a mano, onda calle</small></div>
+  <div class="card dk"><span class="n">7</span><div class="stk">¡altoque!</div></div>
+  <div class="card lt"><span class="n">7</span><div class="stk">¡altoque!</div></div>
+
+  <div class="lbl">8 · Punto <small>minimalista, el punto es el poste de barbería</small></div>
+  <div class="card lt"><span class="n">8</span><div class="punto">altoque<i></i></div></div>
+  <div class="card dk"><span class="n">8</span><div class="punto">altoque<i></i></div></div>
+</div>
+<script>
+document.fonts.ready.then(()=>document.querySelectorAll('.card').forEach(c=>{
+  const l=c.lastElementChild; const r=l.getBoundingClientRect(), cr=c.getBoundingClientRect();
+  const k=Math.min(1,(cr.width-70)/r.width,(cr.height-80)/r.height);
+  l.style.transform=(l.style.transform||getComputedStyle(l).transform.replace('none',''))+` scale(${k})`;
+}));
+</script>
+</body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Pacifico&family=Inter:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff;background:#14284a}
+.bg{position:absolute;inset:-200px;background:radial-gradient(40% 30% at 20% 20%,#2f5aa0 0%,transparent 70%),radial-gradient(45% 35% at 85% 75%,#7a1d2a 0%,transparent 70%),linear-gradient(160deg,#1f3a68,#0f1f3d);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,80px) scale(1.08)}}
+.pole{position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(-45deg,#c22a33 0 22px,#fff 22px 44px,#5f84c4 44px 66px,#fff 66px 88px);background-size:124px 22px;animation:roll 2s linear infinite;z-index:3}
+.pole.t{top:0} .pole.b{bottom:0}
+@keyframes roll{to{background-position:124px 0}}
+.logo{display:inline-flex;flex-direction:column;align-items:center}
+.logo b{font-family:Pacifico,cursive;font-weight:400;font-size:var(--s);line-height:1.1}
+.logo i{display:block;width:100%;height:calc(var(--s)*.13);border-radius:99px;margin-top:calc(var(--s)*-.1);background:repeating-linear-gradient(-50deg,#ff5a63 0 10px,transparent 10px 17px,#fff 17px 27px,transparent 27px 34px)}
+.head{position:absolute;top:64px;left:0;right:0;display:flex;justify-content:center;z-index:2}
+/* pasos */
+.prog{position:absolute;top:200px;left:50%;transform:translateX(-50%);display:flex;gap:14px;z-index:2;opacity:0;transition:opacity .4s}
+.prog.on{opacity:1}
+.prog span{width:120px;height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;position:relative}
+.prog span::after{content:"";position:absolute;inset:0;background:#ff5a63;transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.prog span.f::after{transform:scaleX(1)}
+.cap{position:absolute;top:240px;left:50px;right:50px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2}
+.cap .k{font-family:Oswald;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:32px;color:#c9d4e8}
+.cap h2{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:92px;line-height:.98;margin-top:10px}
+.cap h2 em{font-style:normal;color:#ff5a63}
+.w{display:inline-block;opacity:0;transform:translateY(40px) scale(.9);animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+/* teléfono */
+.stage{position:absolute;left:0;right:0;top:470px;height:1400px;perspective:1800px}
+.phone{position:absolute;left:50%;top:0;width:620px;height:1300px;margin-left:-310px;border-radius:82px;background:#0b0d12;padding:22px;box-shadow:0 60px 120px rgba(0,0,0,.55),0 0 0 3px #2c3346 inset;transform:translateY(1500px) rotateX(18deg) rotate(-6deg);transition:transform 1.1s cubic-bezier(.2,.9,.2,1)}
+.phone.in{transform:none}
+.phone.zoom{transform:scale(1.07) translateY(-30px)}
+.phone::before{content:"";position:absolute;top:36px;left:50%;width:170px;height:30px;transform:translateX(-50%);background:#0b0d12;border-radius:99px;z-index:2}
+.screen{width:576px;height:1256px;border-radius:62px;overflow:hidden;background:#f3f1ee;position:relative}
+.screen iframe{border:0;width:390px;height:850px;transform:scale(1.477);transform-origin:0 0;position:absolute;left:0;top:0}
+/* notificación */
+.notif{position:absolute;left:70px;right:70px;top:-260px;z-index:6;display:flex;gap:24px;align-items:center;background:rgba(255,255,255,.96);color:#1c1f26;border-radius:38px;padding:30px 34px;box-shadow:0 30px 60px rgba(0,0,0,.4);transition:top .7s cubic-bezier(.2,1.2,.3,1)}
+.notif.in{top:560px}
+.notif .ic{width:88px;height:88px;border-radius:22px;background:#1a8f4c;display:grid;place-items:center;flex:none}
+.notif b{display:block;font-size:34px} .notif p{font-size:32px;color:#4a505c;margin-top:4px}
+.notif small{margin-left:auto;align-self:flex-start;color:#8a909b;font-size:26px}
+/* intro / outro */
+.over{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px;transition:opacity .5s, transform .5s}
+.over.hide{opacity:0;transform:scale(1.06);pointer-events:none}
+.over .bg2{position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,#1f3a68,#0f1f3d)}
+.over h1{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:150px;line-height:.92}
+.over h1 em{font-style:normal;color:#ff5a63}
+.over p{font-size:46px;color:#dbe3f2;max-width:880px;line-height:1.3}
+.zoomin{animation:zin 1s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes zin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.card{background:#fff;color:#1c1f26;border-radius:40px;padding:46px 60px;box-shadow:0 40px 80px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:10px}
+.card .g{background:#c22a33;color:#fff;font-family:Oswald;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:40px;padding:12px 30px;border-radius:999px}
+.card .pr{font-family:Oswald;font-weight:700;font-size:150px;line-height:1;color:#1f3a68}
+.card .pr small{font-size:44px;color:#5b616d}
+.btn{background:#c22a33;font-family:Oswald;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:48px;padding:30px 56px;border-radius:24px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 0 18px rgba(194,42,51,.25)}}
+.u{font-family:Oswald;font-weight:600;font-size:60px;letter-spacing:.04em}
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="pole t"></div><div class="pole b"></div>
+<div class="head"><div class="logo" style="--s:90px"><b>Altoque</b><i></i></div></div>
+<div class="prog" id="prog"><span></span><span></span><span></span><span></span></div>
+<div class="cap" id="cap"><span class="k" id="capK"></span><h2 id="capT"></h2></div>
+<div class="stage"><div class="phone" id="phone"><div class="screen"><iframe id="app" src="/index.html"></iframe></div></div></div>
+<div class="notif" id="notif"><span class="ic"><svg width="50" height="50" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span><div><b>Turno nuevo 💈</b><p>Corte + barba · Lunes 13:30 · Juan</p></div><small>ahora</small></div>
+
+<div class="over" id="intro"><div class="bg2"></div>
+  <div class="logo zoomin" style="--s:170px"><b>Altoque</b><i></i></div>
+  <h1 id="introT"></h1>
+</div>
+<div class="over hide" id="outro"><div class="bg2"></div>
+  <div class="logo" style="--s:140px"><b>Altoque</b><i></i></div>
+  <h1 style="font-size:110px">Tu barbería<br>con su <em>link</em></h1>
+  <div class="card"><span class="g">1er mes gratis</span><span class="pr">$14.900<small>/mes</small></span></div>
+  <span class="btn">Pedí tu demo</span>
+  <span class="u">altoqueturnos.click</span>
+</div>
+<script>
+const words = (html, base = 0) => html.split(" ").map((w, i) => `<span class="w" style="animation-delay:${base + i * 0.09}s">${w}</span>`).join(" ");
+function setCap(k, t, step) {
+  document.getElementById("capK").innerHTML = `<span class="w">${k}</span>`;
+  document.getElementById("capT").innerHTML = words(t, .08);
+  document.querySelectorAll("#prog span").forEach((s, i) => s.classList.toggle("f", step != null && i < step));
+  document.getElementById("prog").classList.toggle("on", step != null);
+}
+function intro() { document.getElementById("introT").innerHTML = words("Así se reserva", .5) + "<br>" + words('un <em>turno</em>', .8); }
+function show(id, on) { document.getElementById(id).classList.toggle("hide", !on); }
+function phone(cls, on) { document.getElementById("phone").classList.toggle(cls, on); }
+function notif(on, txt) { if (txt) document.querySelector("#notif p").textContent = txt; document.getElementById("notif").classList.toggle("in", on); }
+intro();
+</script>
+</body></html>

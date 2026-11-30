@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Pacifico&family=Inter:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Anton&family=Permanent+Marker&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;overflow:hidden;font-family:Inter,sans-serif}
+.v{display:none;position:relative;width:1080px;height:1350px;overflow:hidden}
+.v.on{display:block}
+.pad{position:absolute;inset:0;padding:90px 80px}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start}
+.logo b{font-family:Pacifico,cursive;font-weight:400;font-size:var(--s,60px);line-height:1.1;color:var(--lc)}
+.logo i{display:block;width:100%;height:calc(var(--s,60px)*.13);border-radius:99px;margin-top:calc(var(--s,60px)*-.1);background:var(--stripe)}
+.phone{position:absolute;width:var(--pw,360px);aspect-ratio:390/844;border-radius:calc(var(--pw,360px)*.13);background:#0b0d12;padding:calc(var(--pw,360px)*.035);box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:calc(var(--pw,360px)*.1);display:block}
+.phone::before{content:"";position:absolute;top:calc(var(--pw,360px)*.055);left:50%;width:28%;height:calc(var(--pw,360px)*.045);transform:translateX(-50%);background:#0b0d12;border-radius:99px;z-index:2}
+
+/* ===== 1 · CLÁSICO DORADO ===== */
+.oro{background:#121212;color:#f3e9d6;--lc:#d8b56a;--stripe:repeating-linear-gradient(-50deg,#d8b56a 0 10px,transparent 10px 17px,#f3e9d6 17px 27px,transparent 27px 34px)}
+.oro::before{content:"";position:absolute;inset:34px;border:2px solid rgba(216,181,106,.55);border-radius:6px;pointer-events:none}
+.oro::after{content:"";position:absolute;inset:46px;border:1px solid rgba(216,181,106,.25);border-radius:4px;pointer-events:none}
+.oro .orn{display:flex;align-items:center;gap:18px;color:#d8b56a;font-family:Oswald;letter-spacing:.32em;text-transform:uppercase;font-size:24px}
+.oro .orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#d8b56a)} .oro .orn i:last-child{background:linear-gradient(90deg,#d8b56a,transparent)}
+.oro h1{font-family:"Playfair Display",serif;font-weight:900;font-size:92px;line-height:1;margin-top:34px}
+.oro h1 em{color:#d8b56a;font-style:italic}
+.oro p.l{font-size:32px;line-height:1.4;color:#cfc5b2;margin-top:28px;max-width:520px}
+.oro ul{list-style:none;padding:0;margin-top:40px;display:grid;gap:20px;font-size:31px;max-width:520px}
+.oro li{display:flex;gap:16px;align-items:center} .oro li::before{content:"✦";color:#d8b56a;font-size:26px}
+.oro .cta{position:absolute;left:80px;bottom:96px;font-family:Oswald;letter-spacing:.2em;text-transform:uppercase;font-size:30px;border:2px solid #d8b56a;color:#d8b56a;padding:20px 34px}
+.oro .url{position:absolute;right:80px;bottom:108px;font-family:"Playfair Display",serif;font-style:italic;font-size:34px;color:#cfc5b2}
+.oro .price{white-space:nowrap;font-family:"Playfair Display",serif;font-weight:900;font-size:170px;line-height:.9;color:#d8b56a;text-align:center;margin-top:30px}
+.oro .price small{font-size:52px;color:#cfc5b2;font-style:italic;font-weight:700}
+.oro .seal{display:inline-block;border:2px solid #d8b56a;border-radius:999px;padding:14px 34px;font-family:Oswald;letter-spacing:.22em;text-transform:uppercase;color:#121212;background:#d8b56a;font-size:28px}
+
+/* ===== 2 · CALLE / NEÓN ===== */
+.neon{background:#0e0e10;color:#fff;--lc:#fff;--stripe:repeating-linear-gradient(-50deg,#ff2d55 0 10px,transparent 10px 17px,#ffe14d 17px 27px,transparent 27px 34px)}
+.neon .grain{position:absolute;inset:0;background:radial-gradient(70% 45% at 85% 20%,rgba(255,45,85,.35),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(255,225,77,.18),transparent 70%)}
+.neon .tape{position:absolute;left:-60px;right:-60px;height:86px;background:#ffe14d;color:#0e0e10;font-family:Anton,sans-serif;font-size:50px;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.neon h1{font-family:Anton,sans-serif;font-weight:400;font-size:150px;line-height:.92;text-transform:uppercase;margin-top:40px}
+.neon h1 em{font-style:normal;color:#ff2d55;text-shadow:0 0 30px rgba(255,45,85,.6)}
+.neon p.l{font-size:32px;line-height:1.35;color:#d7d7de;margin-top:24px;max-width:540px}
+.neon .tag{font-family:"Permanent Marker",cursive;color:#ffe14d;font-size:44px;transform:rotate(-4deg);display:inline-block}
+.neon ul{list-style:none;padding:0;margin-top:34px;display:grid;gap:18px;font-size:31px;max-width:540px}
+.neon li{display:flex;gap:16px;align-items:center;font-weight:700} .neon li::before{content:"";width:18px;height:18px;background:#ff2d55;transform:rotate(45deg);flex:none}
+.neon .cta{position:absolute;left:80px;bottom:150px;background:#ff2d55;color:#fff;font-family:Anton,sans-serif;font-size:42px;letter-spacing:.04em;padding:20px 36px;transform:rotate(-2deg);box-shadow:8px 8px 0 #ffe14d}
+.neon .price{white-space:nowrap;font-family:Anton,sans-serif;font-size:230px;line-height:.9;color:#fff;margin-top:20px}
+.neon .price small{font-size:60px;color:#ffe14d}
+
+/* ===== 3 · CLARO MODERNO ===== */
+.claro{background:#f6f7fb;color:#0f172a;--lc:#2f5bff;--stripe:repeating-linear-gradient(-50deg,#2f5bff 0 10px,transparent 10px 17px,#ff5a5f 17px 27px,transparent 27px 34px)}
+.claro .blob{position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#dfe6ff,#c4d1ff);right:-220px;top:300px}
+.claro .chip{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e7f2;border-radius:999px;padding:12px 22px;font-weight:700;font-size:24px;color:#2f5bff;box-shadow:0 6px 20px rgba(47,91,255,.12)}
+.claro .chip i{width:12px;height:12px;border-radius:50%;background:#22c55e}
+.claro h1{font-family:Inter;font-weight:900;font-size:108px;line-height:.98;letter-spacing:-.04em;margin-top:36px}
+.claro h1 em{font-style:normal;color:#2f5bff}
+.claro p.l{font-size:32px;line-height:1.4;color:#475569;margin-top:26px;max-width:520px}
+.claro .cards{display:grid;gap:16px;margin-top:36px;max-width:500px}
+.claro .card{background:#fff;border-radius:22px;padding:20px 24px;display:flex;gap:16px;align-items:center;font-size:28px;font-weight:700;box-shadow:0 10px 30px rgba(15,23,42,.06);border:1px solid #edf0f7}
+.claro .card span{width:48px;height:48px;border-radius:14px;background:#eef2ff;display:grid;place-items:center;font-size:26px;flex:none}
+.claro .cta{position:absolute;left:80px;bottom:100px;background:#2f5bff;color:#fff;font-weight:800;font-size:32px;padding:24px 38px;border-radius:20px;box-shadow:0 16px 40px rgba(47,91,255,.35)}
+.claro .url{position:absolute;right:80px;bottom:120px;font-weight:700;color:#64748b;font-size:28px}
+.claro .price{white-space:nowrap;font-weight:900;font-size:180px;letter-spacing:-.05em;line-height:.9;margin-top:24px}
+.claro .price small{font-size:54px;color:#64748b;letter-spacing:0;font-weight:700}
+</style></head><body>
+
+<!-- ORO -->
+<section class="v oro" id="oro1"><div class="pad">
+  <div class="orn"><i></i>Barbería · turnos online<i></i></div>
+  <div style="text-align:center;margin-top:40px"><div class="logo" style="--s:80px;align-items:center"><b>Altoque</b><i></i></div></div>
+  <h1>Tu barbería,<br>con turnos<br><em>de categoría</em></h1>
+  <p class="l">Tus clientes reservan solos desde el celu. Al barbero le llega el turno por WhatsApp.</p>
+  <ul><li>Sin apps ni cuentas</li><li>Agenda sin choques</li><li>Tu logo y tu link</li></ul>
+  <div class="phone" style="--pw:330px;right:84px;top:640px;transform:rotate(4deg)"><img src="alt/s3.png"></div>
+  <span class="cta">Pedí tu demo</span><span class="url" style="right:auto;left:80px;bottom:200px">altoqueturnos.click</span>
+</div></section>
+<section class="v oro" id="oro2"><div class="pad" style="text-align:center">
+  <div class="orn"><i></i>Un solo plan<i></i></div>
+  <div style="margin-top:50px"><div class="logo" style="--s:90px;align-items:center"><b>Altoque</b><i></i></div></div>
+  <div style="margin-top:60px"><span class="seal">1er mes gratis</span></div>
+  <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;color:#cfc5b2;margin-top:40px">y después</p>
+  <div class="price">$14.900<small> /mes</small></div>
+  <ul style="margin:60px auto 0;max-width:600px;text-align:left"><li>Barberos y turnos ilimitados</li><li>Tu logo, tu link y aviso por WhatsApp</li><li>Pago anual: 10 meses y usás 12</li></ul>
+  <span class="url" style="left:0;right:0;bottom:110px">altoqueturnos.click</span>
+</div></section>
+
+<!-- NEÓN -->
+<section class="v neon" id="neon1"><div class="grain"></div>
+  <div class="tape" style="top:70px;transform:rotate(-3deg)">ALTOQUE ✂ TURNOS ONLINE ✂ ALTOQUE ✂ TURNOS ONLINE ✂ ALTOQUE ✂</div>
+  <div class="pad" style="padding-top:220px">
+  <span class="tag">¡Barberos!</span>
+  <h1>Turnos<br>sin <em>audios</em><br>de 2 min</h1>
+  <p class="l">Tus clientes reservan solos y al barbero le llega el turno por WhatsApp.</p>
+  <ul><li>Sin apps ni cuentas</li><li>Los ocupados se bloquean solos</li><li>Tu propio link</li></ul>
+  <div class="phone" style="--pw:350px;right:70px;top:480px;transform:rotate(7deg)"><img src="alt/s5.png"></div>
+  <span class="cta">PEDÍ TU DEMO ➜</span>
+  <div style="position:absolute;left:80px;bottom:70px"><div class="logo" style="--s:56px"><b>Altoque</b><i></i></div></div>
+  <span style="position:absolute;right:80px;bottom:80px;font-family:Anton;font-size:34px;letter-spacing:.04em;color:#ffe14d">ALTOQUETURNOS.CLICK</span>
+</div></section>
+<section class="v neon" id="neon2"><div class="grain"></div>
+  <div class="tape" style="top:70px;transform:rotate(-3deg)">1 MES GRATIS ✂ 1 MES GRATIS ✂ 1 MES GRATIS ✂ 1 MES GRATIS ✂ 1 MES GRATIS ✂</div>
+  <div class="pad" style="padding-top:230px">
+  <span class="tag">Un solo plan</span>
+  <h1 style="font-size:120px">Todo<br><em>incluido</em></h1>
+  <div class="price">$14.900<small>/MES</small></div>
+  <ul style="margin-top:40px"><li>Barberos y turnos ilimitados</li><li>Tu logo y tu link</li><li>Aviso por WhatsApp</li><li>Pago anual: 10 meses y usás 12</li></ul>
+  <span class="cta" style="bottom:150px">ARRANCÁ GRATIS ➜</span>
+  <div style="position:absolute;left:80px;bottom:70px"><div class="logo" style="--s:56px"><b>Altoque</b><i></i></div></div>
+  <span style="position:absolute;right:80px;bottom:80px;font-family:Anton;font-size:34px;letter-spacing:.04em;color:#ffe14d">ALTOQUETURNOS.CLICK</span>
+</div></section>
+
+<!-- CLARO -->
+<section class="v claro" id="claro1"><div class="blob"></div><div class="pad">
+  <div class="logo" style="--s:64px"><b>Altoque</b><i></i></div>
+  <div style="margin-top:40px"><span class="chip"><i></i>Turnos online para barberías</span></div>
+  <h1>Que tus clientes<br>reserven <em>solos.</em></h1>
+  <p class="l">Sin apps, sin cuentas y sin contestar mensajes. El turno le llega al barbero por WhatsApp.</p>
+  <div class="cards"><div class="card"><span>📲</span>Reservan en 1 minuto</div><div class="card"><span>🗓️</span>Agenda sin choques</div><div class="card"><span>💬</span>Aviso por WhatsApp</div></div>
+  <div class="phone" style="--pw:370px;right:70px;top:520px"><img src="alt/s3.png"></div>
+  <span class="cta">Pedí tu demo →</span><span class="url" style="right:auto;left:80px;bottom:56px">altoqueturnos.click</span>
+</div></section>
+<section class="v claro" id="claro2"><div class="blob" style="top:600px"></div><div class="pad">
+  <div class="logo" style="--s:64px"><b>Altoque</b><i></i></div>
+  <div style="margin-top:50px"><span class="chip"><i></i>Un solo plan · todo incluido</span></div>
+  <p style="font-size:44px;font-weight:800;color:#16a34a;margin-top:44px">1er mes gratis</p>
+  <p style="font-size:32px;color:#64748b;margin-top:6px">y después</p>
+  <div class="price">$14.900<small> /mes</small></div>
+  <div class="cards" style="max-width:none;grid-template-columns:1fr 1fr;margin-top:44px"><div class="card"><span>👥</span>Barberos ilimitados</div><div class="card"><span>🗓️</span>Turnos ilimitados</div><div class="card"><span>🔗</span>Tu logo y tu link</div><div class="card"><span>💬</span>Aviso por WhatsApp</div></div>
+  <p style="font-size:30px;color:#475569;margin-top:28px">💳 Pago anual: pagás 10 meses y usás 12.</p>
+  <span class="cta">Arrancá gratis →</span><span class="url">altoqueturnos.click</span>
+</div></section>
+
+<script>
+const id = location.hash.slice(1) || "oro1";
+document.getElementById(id).classList.add("on");
+document.documentElement.style.height = document.body.style.height = "1350px";
+</script>
+</body></html>

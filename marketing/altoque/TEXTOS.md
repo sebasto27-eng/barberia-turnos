@@ -195,3 +195,32 @@ Pedí tu demo 👉 altoqueturnos.click
 
 #barberia #peluqueria #barbershop #turnosonline #emprendedores
 ```
+
+## Convocatoria "¿Te copás a probarla gratis?"
+
+Post: `13-probala-gratis.png` · Historia: `historia-probala-gratis.png` (poné el sticker de **Preguntas** o de **Link** en el recuadro punteado).
+
+```
+Barberos, ¿se copan? ✂️
+
+Buscamos barberías que quieran probar Altoque GRATIS y contarnos qué les parece.
+
+✅ Tu página de turnos con tu nombre y tu logo
+✅ Tus clientes reservan solos, las 24 horas
+✅ El turno le llega al barbero por WhatsApp
+
+Comentá QUIERO o mandanos un DM y te la armamos 🙌
+
+#barberia #barberos #barbershop #emprendedores #turnosonline
+```
+
+Respuesta para mandar por DM a los que comenten:
+```
+¡Hola! Gracias por sumarte 🙌 Te armo tu página de turnos de Altoque gratis. Pasame:
+1. Nombre de la barbería
+2. Servicios y precios
+3. Nombre y WhatsApp de cada barbero
+4. Días y horarios que atienden
+5. Tu logo (si tenés)
+Y en el día te paso tu link y tu acceso al panel 💈
+```

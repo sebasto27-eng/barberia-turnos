@@ -224,3 +224,31 @@ Respuesta para mandar por DM a los que comenten:
 5. Tu logo (si tenés)
 Y en el día te paso tu link y tu acceso al panel 💈
 ```
+
+## Precio (un solo plan)
+
+Post: `14-precio.png` · Historia: `historia-precio.png` (guardala en la destacada **Precios**).
+
+```
+Un solo plan, todo incluido 💈
+
+🎁 El primer mes es gratis
+💰 Después, $14.900 por mes
+
+✅ Barberos y turnos ilimitados
+✅ Tu logo y tu link
+✅ Aviso por WhatsApp
+✅ Panel en el celu y soporte por WhatsApp
+
+💳 Pago anual: pagás 10 meses y usás 12
+⭐ Precio fundador: las primeras 10 barberías lo congelan 6 meses
+
+Escribinos por DM y arrancá gratis 👉 altoqueturnos.click
+
+#barberia #barberos #barbershop #turnosonline
+```
+
+Respuesta corta para cuando pregunten el precio por DM:
+```
+¡Hola! Es un solo plan con todo incluido: el primer mes es gratis y después $14.900 por mes, con barberos y turnos ilimitados. Si pagás el año, son 10 meses y usás 12. Y si te sumás ahora entrás como barbería fundadora: el precio te queda congelado 6 meses. ¿Te la armo? 💈
+```

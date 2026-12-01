@@ -69,3 +69,10 @@ fieldset{border:0;margin:0;padding:0}
 .logo-empty{display:grid;place-items:center;border:1px dashed var(--line);color:var(--muted);font-size:.8rem}
 .logo-btns{display:flex;gap:8px;flex-wrap:wrap}
 .field .logo-btns label{font-size:.85rem;letter-spacing:0;text-transform:none;color:var(--fg)}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.theme{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center}
+.theme input{position:absolute;opacity:0;pointer-events:none}
+.theme .sw{width:100%;aspect-ratio:1;border-radius:14px;border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
+.theme input:checked + .sw{border-color:var(--fg);box-shadow:0 0 0 2px var(--surface) inset}
+.theme input:focus-visible + .sw{outline:2px solid var(--red);outline-offset:2px}
+.field .theme small{font-size:.75rem;letter-spacing:0;text-transform:none;font-weight:500;color:var(--fg)}

@@ -1,0 +1,14 @@
+Capturas de Altoque para videos (1170 x 2532, alta resolución)
+
+normal/            La app como está publicada (azul) + el panel del dueño
+colores-rosa/      Uñas by Sofi (rubro uñas, color rosa)        *vista previa, todavía no publicado*
+colores-verde/     Espacio Zen (masajes, verde, turnos de 60')   *vista previa*
+colores-lila/      Estudio Bella (peluquería, lila)              *vista previa*
+colores-negro/     Barbería El Tano (negro y dorado)             *vista previa*
+
+app-1-inicio · app-2-servicio · app-3-profesional · app-4-dia-y-horario · app-5-datos · app-6-reservado
+panel-0-entrar · panel-1-turnos · panel-2-equipo · panel-3-precios · panel-4-local
+
+Los archivos "celu-..." son la misma captura dentro de un celular, con fondo transparente:
+se pueden poner encima de cualquier fondo en CapCut, Canva, etc.
+Los nombres, precios y teléfonos son de ejemplo.

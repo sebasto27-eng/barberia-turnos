@@ -278,7 +278,7 @@ Primer mes gratis 👉 altoqueturnos.click
 
 ## Video de textos animados (18 s) — `video-sonido-suave.mp4`
 
-Textos con sonidos suaves propios (whoosh, pops, marimba). Sirve para reel o historia.
+Textos con sonidos suaves propios (whoosh, pops, marimba). Versión con música lo-fi de fondo: `video-con-musica.mp4`. Sirve para reel o historia.
 
 ```
 Estás cortando y el celu no para 📲

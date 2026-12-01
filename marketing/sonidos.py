@@ -48,7 +48,8 @@ t = T(dur); lfo = .6 + .4 * np.sin(2 * np.pi * .18 * t)
 pad = sum(np.sin(2 * np.pi * N(m) * t + p) for m, p in [(45, 0), (52, 1.1), (57, 2.3), (64, .7)]) / 4
 pad = lp(pad, .08) * lfo * .055
 fi = int(1.5 * SR); pad[:fi] *= np.linspace(0, 1, fi)
-out += pad
+import os
+if not os.environ.get('SIN_AMBIENTE'): out += pad
 # reverb liviano y normalización
 rev = np.zeros_like(out)
 for d, g in [(.037, .28), (.083, .2), (.151, .13), (.233, .08)]:

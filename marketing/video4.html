@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Pacifico&family=Permanent+Marker&family=Inter:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0e0e10;color:#fff;font-family:Inter,sans-serif}
+.glow{position:absolute;inset:0;background:radial-gradient(60% 35% at 80% 15%,rgba(255,45,85,.38),transparent 70%),radial-gradient(55% 30% at 10% 90%,rgba(255,225,77,.18),transparent 70%)}
+.tape{position:absolute;left:-80px;right:-80px;height:110px;background:#ffe14d;color:#0e0e10;font-family:Anton,sans-serif;font-size:62px;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:5}
+.tape span{display:inline-block;padding-left:20px;animation:marq 6s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.t1{top:110px;transform:rotate(-4deg)} .t2{bottom:150px;transform:rotate(3deg);background:#ff2d55;color:#fff}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92}
+em{font-style:normal;color:#ff2d55;text-shadow:0 0 34px rgba(255,45,85,.7)}
+.tag{font-family:"Permanent Marker",cursive;color:#ffe14d;font-size:70px;transform:rotate(-5deg)}
+/* animaciones */
+.in{animation:in .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes in{from{opacity:0;transform:scale(.4) rotate(-6deg)}to{opacity:1;transform:none}}
+.up{animation:up .7s cubic-bezier(.2,1,.3,1) both}
+@keyframes up{from{opacity:0;transform:translateY(500px) rotate(8deg)}to{opacity:1;transform:rotate(4deg)}}
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:22px;background:#ff2d55;transform:scaleX(0) rotate(-4deg);transform-origin:left;box-shadow:0 0 24px rgba(255,45,85,.8)}
+.strike.go::after{animation:st .35s ease-out forwards}
+@keyframes st{to{transform:scaleX(1) rotate(-4deg)}}
+.stamp{font-family:Anton;font-size:150px;color:#0e0e10;background:#ffe14d;padding:6px 40px;transform:rotate(-8deg);box-shadow:14px 14px 0 #ff2d55}
+.phone{width:470px;aspect-ratio:390/844;border-radius:62px;background:#000;padding:16px;box-shadow:0 0 0 3px #2c2c33 inset,0 40px 100px rgba(255,45,85,.35)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:48px;display:block}
+.pill{display:inline-block;font-family:Anton;font-size:52px;letter-spacing:.03em;padding:14px 30px;margin:10px;background:#fff;color:#0e0e10;border-radius:14px}
+.pill.r{background:#ff2d55;color:#fff} .pill.y{background:#ffe14d}
+.logo{display:inline-flex;flex-direction:column;align-items:center}
+.logo b{font-family:Pacifico,cursive;font-weight:400;font-size:var(--s);line-height:1.1}
+.logo i{display:block;width:100%;height:calc(var(--s)*.13);border-radius:99px;margin-top:calc(var(--s)*-.1);background:repeating-linear-gradient(-50deg,#ff2d55 0 10px,transparent 10px 17px,#ffe14d 17px 27px,transparent 27px 34px)}
+.arrow{font-family:Anton;font-size:46px;color:#ffe14d;display:flex;flex-direction:column;align-items:center;gap:6px;animation:bob 0.8s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-18px)}}
+</style></head>
+<body>
+<div class="glow"></div>
+<div class="tape t1"><span>ALTOQUE ✂ TURNOS ONLINE ✂ ALTOQUE ✂ TURNOS ONLINE ✂ ALTOQUE ✂ TURNOS ONLINE ✂ ALTOQUE ✂ TURNOS ONLINE ✂&nbsp;</span></div>
+
+<!-- 1 -->
+<div class="scene" id="s1">
+  <span class="tag in" style="animation-delay:.1s">Barberos…</span>
+  <h1 style="font-size:190px;margin-top:30px"><span class="in" style="display:block;animation-delay:.35s">¿Turnos</span><span class="in" style="display:block;animation-delay:.6s">por <span class="strike" id="k1">audio</span>?</span></h1>
+</div>
+<!-- 2 -->
+<div class="scene" id="s2">
+  <div class="stamp in">NO VA MÁS</div>
+  <h1 style="font-size:120px;margin-top:80px" class="in" ><span style="animation-delay:.3s">Ahora <em>reservan</em><br>solos</span></h1>
+</div>
+<!-- 3 -->
+<div class="scene" id="s3" style="justify-content:flex-start;padding-top:330px">
+  <h1 style="font-size:130px" class="in">En <em>1 minuto</em></h1>
+  <div class="phone up" style="margin-top:50px;animation-delay:.2s"><img src="alt/s3.png"></div>
+  <div style="position:absolute;left:0;right:0;bottom:300px">
+    <span class="pill in" style="animation-delay:.7s">SIN APPS</span><span class="pill y in" style="animation-delay:.9s">24/7</span><span class="pill r in" style="animation-delay:1.1s">AVISO X WHATSAPP</span>
+  </div>
+</div>
+<!-- 4 -->
+<div class="scene" id="s4">
+  <div class="logo in" style="--s:170px"><b>Altoque</b><i></i></div>
+  <h1 style="font-size:170px;margin-top:40px" class="in"><span>1 mes</span><br><em>gratis</em></h1>
+  <div class="arrow in" style="margin-top:70px;animation-delay:.4s">▲<span>TOCÁ EL LINK</span></div>
+  <p style="font-family:Anton;font-size:56px;letter-spacing:.04em;margin-top:40px;color:#fff" class="in">ALTOQUETURNOS.CLICK</p>
+</div>
+
+<div class="tape t2"><span>1 MES GRATIS ✂ 1 MES GRATIS ✂ 1 MES GRATIS ✂ 1 MES GRATIS ✂ 1 MES GRATIS ✂ 1 MES GRATIS ✂ 1 MES GRATIS ✂&nbsp;</span></div>
+<script>
+function scene(n) {
+  document.querySelectorAll(".scene").forEach(s => {
+    const on = s.id === "s" + n;
+    s.style.opacity = on ? 1 : 0;
+    if (on) s.querySelectorAll(".in,.up").forEach(e => { e.style.animationName = "none"; void e.offsetWidth; e.style.animationName = ""; });
+  });
+}
+function strike() { document.getElementById("k1").classList.add("go"); }
+</script>
+</body></html>

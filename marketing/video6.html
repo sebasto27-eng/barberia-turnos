@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Oswald:wght@500;600;700&family=Pacifico&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#060b18;color:#fff;font-family:Inter,sans-serif}
+/* Fondo: azul noche + haces diagonales que se mueven (reflejo del poste) */
+.bg{position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 38%,#16305c 0%,#0b1630 55%,#060b18 100%)}
+.beams{position:absolute;inset:-400px;background:repeating-linear-gradient(115deg,transparent 0 140px,rgba(255,90,99,.10) 140px 190px,transparent 190px 300px,rgba(120,160,255,.09) 300px 350px,transparent 350px 520px);filter:blur(18px);animation:sweep 9s linear infinite}
+@keyframes sweep{to{transform:translateX(520px)}}
+.dust{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.5px);background-size:120px 160px;opacity:.18;animation:dust 20s linear infinite}
+@keyframes dust{to{background-position:0 -320px}}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,transparent 55%,rgba(0,0,0,.65) 100%)}
+/* cabecera */
+.top{position:absolute;top:120px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.top .lg{font-family:Pacifico,cursive;font-size:56px;line-height:1}
+.top .st{font-family:Oswald;font-weight:500;letter-spacing:.2em;font-size:30px;color:#9fb2d8}
+.top .st b{color:#fff;font-weight:600}
+.prog{position:absolute;top:210px;left:70px;right:70px;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;z-index:5}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,#ff5a63 0 14px,#fff 14px 28px,#5f84ff 28px 42px,#fff 42px 56px);transition:width .5s ease}
+/* bloques de texto */
+.blk{position:absolute;left:70px;right:70px;z-index:4;transition:transform .7s cubic-bezier(.2,.9,.2,1),filter .7s,opacity .7s}
+.blk.old{filter:blur(7px);opacity:.38;transform:translateY(-300px) scale(.8);transform-origin:left top}
+.blk.gone{opacity:0;filter:blur(14px);transform:translateY(-420px) scale(.75)}
+.h{font-weight:900;font-size:122px;line-height:1.04;letter-spacing:-.035em}
+.h .w{display:inline-block;opacity:0;transform:translateY(30px);filter:blur(6px);animation:win .45s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes win{to{opacity:1;transform:none;filter:none}}
+.hl{position:relative;display:inline-block;padding:0 12px;margin:0 -6px;z-index:0}
+.hl::before{content:"";position:absolute;inset:6px 0 2px;background:#e8323c;border-radius:12px;transform:scaleX(0);transform-origin:left;z-index:-1;animation:hl .4s .35s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes hl{to{transform:scaleX(1)}}
+.ul{background:linear-gradient(#5f84ff,#5f84ff) left bottom/0 10px no-repeat;animation:ul .5s .4s forwards}
+@keyframes ul{to{background-size:100% 10px}}
+/* notificación */
+.notif{position:absolute;left:70px;right:70px;top:290px;z-index:6;display:flex;gap:24px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);border-radius:36px;padding:28px 32px;transform:translateY(-500px);transition:transform .6s cubic-bezier(.2,1.2,.3,1),opacity .5s}
+.notif.in{transform:none}
+.notif.out{opacity:0;transform:translateY(-120px)}
+.notif .ic{width:86px;height:86px;border-radius:22px;background:#1a8f4c;display:grid;place-items:center;flex:none}
+.notif b{display:block;font-size:30px;color:#c9d4e8;font-weight:700} .notif p{font-size:36px;font-weight:800;margin-top:4px}
+.notif small{margin-left:auto;align-self:flex-start;font-size:26px;color:#9fb2d8}
+.badge{position:absolute;right:-12px;top:-14px;width:52px;height:52px;border-radius:50%;background:#e8323c;display:grid;place-items:center;font-weight:900;font-size:28px;border:4px solid #0b1630}
+/* chips de mensajes */
+.chip{position:absolute;z-index:5;background:#fff;color:#14284a;font-weight:800;font-size:46px;padding:18px 30px;border-radius:26px 26px 26px 8px;box-shadow:0 18px 40px rgba(0,0,0,.4);opacity:0;transform:scale(.4) rotate(-6deg);transition:all .35s cubic-bezier(.2,1.5,.4,1)}
+.chip.in{opacity:1;transform:rotate(var(--r,0deg))}
+.chip.fade{opacity:.0;transform:translateY(-80px) scale(.8);transition:all .6s}
+/* tarjeta de reserva (estilo app Altoque) */
+.card{position:absolute;left:90px;right:90px;top:960px;z-index:6;background:#f3f1ee;color:#1c1f26;border-radius:44px;padding:44px 44px 40px;box-shadow:0 40px 90px rgba(0,0,0,.55);opacity:0;transform:translateY(120px) scale(.94);transition:all .7s cubic-bezier(.2,1,.3,1)}
+.card.in{opacity:1;transform:none}
+.card .k{font-family:Oswald;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:26px;color:#c22a33}
+.card h3{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:66px;line-height:1;margin-top:10px;color:#1f3a68}
+.card .svc{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid #dcd8d2;border-radius:20px;padding:22px 26px;margin-top:26px;font-size:34px;font-weight:800}
+.card .svc span{font-weight:600;color:#6a6f7a;font-size:30px}
+.card .lab{font-family:Oswald;letter-spacing:.12em;font-size:24px;color:#6a6f7a;margin-top:30px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.slots div{background:#fff;border:2px solid #dcd8d2;border-radius:18px;padding:22px 0;text-align:center;font-weight:800;font-size:34px;transition:all .25s}
+.slots div.x{background:#e7e3dd;border-color:#e7e3dd;color:#9a9ea7;text-decoration:line-through}
+.slots div.on{background:#1f3a68;border-color:#1f3a68;color:#fff;transform:scale(1.06)}
+.ok{display:flex;align-items:center;gap:18px;margin-top:26px;background:#e6f5ec;border:2px solid #1a8f4c;border-radius:20px;padding:20px 24px;font-size:32px;font-weight:800;color:#14532d;opacity:0;transform:translateY(20px);transition:all .45s}
+.ok.in{opacity:1;transform:none}
+.ok i{width:48px;height:48px;border-radius:50%;background:#1a8f4c;display:grid;place-items:center;flex:none;color:#fff;font-style:normal}
+.wa{display:flex;align-items:center;gap:14px;margin-top:14px;font-size:28px;font-weight:700;color:#1a8f4c;opacity:0;transition:opacity .45s}
+.wa.in{opacity:1}
+.tap{position:absolute;z-index:9;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.25);pointer-events:none;animation:tp .6s ease-out forwards}
+@keyframes tp{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+/* final */
+.end{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px;opacity:0;transition:opacity .6s}
+.end.in{opacity:1}
+.end .logo{display:inline-flex;flex-direction:column;align-items:center}
+.end .logo b{font-family:Pacifico,cursive;font-weight:400;font-size:170px;line-height:1.1}
+.end .logo i{display:block;width:100%;height:20px;border-radius:99px;margin-top:-14px;background:repeating-linear-gradient(-50deg,#ff5a63 0 12px,transparent 12px 20px,#fff 20px 32px,transparent 32px 40px)}
+.end .gift{background:#e8323c;font-family:Oswald;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:44px;padding:16px 36px;border-radius:999px}
+.end .url{font-family:Oswald;font-weight:600;font-size:54px;letter-spacing:.04em;border:3px solid rgba(255,255,255,.5);border-radius:22px;padding:18px 40px}
+</style></head>
+<body>
+<div class="bg"></div><div class="beams"></div><div class="dust"></div><div class="vig"></div>
+<div class="top"><span class="lg">Altoque</span><span class="st" id="st"><b>01</b> / 04</span></div>
+<div class="prog"><i id="pr"></i></div>
+<div id="stage"></div>
+<div class="notif" id="notif"><span class="ic"><svg width="48" height="48" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span><div><b>Mensaje nuevo</b><p>¿Tenés lugar hoy?</p></div><small>18:42</small><span class="badge" id="badge">1</span></div>
+<div class="card" id="card">
+  <div class="k">Barbería El Tano · Altoque</div>
+  <h3>¿Cuándo?</h3>
+  <div class="svc">Corte + barba <span>con Nicolás</span></div>
+  <div class="lab">HOY</div>
+  <div class="slots"><div class="x">17:30</div><div>18:00</div><div class="x">18:30</div><div id="pick">19:00</div></div>
+  <div class="ok" id="ok"><i>✓</i>Turno reservado · Hoy 19:00</div>
+  <div class="wa" id="wa"><svg width="34" height="34" viewBox="0 0 24 24" fill="#1a8f4c"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Le llega a Nicolás por WhatsApp</div>
+</div>
+<div class="end" id="end">
+  <div class="logo"><b>Altoque</b><i></i></div>
+  <div class="h" style="font-size:92px;text-align:center" id="endT"></div>
+  <span class="gift">1er mes gratis</span>
+  <span class="url">altoqueturnos.click</span>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let n = 0;
+// texto con palabras animadas; [[...]] = resaltado rojo, {{...}} = subrayado azul
+function words(t, base = 0) {
+  let i = 0;
+  return t.replace(/\[\[(.+?)\]\]|\{\{(.+?)\}\}|([^\s\[\{]+)/g, (m, hl, ul, w) => {
+    const d = (base + (i++) * .07).toFixed(2);
+    if (hl) return hl.split(" ").map((x, k) => `<span class="hl w" style="animation-delay:${(+d + k * .07).toFixed(2)}s">${x}</span>`).join(" ");
+    if (ul) return `<span class="ul w" style="animation-delay:${d}s">${ul}</span>`;
+    return `<span class="w" style="animation-delay:${d}s">${w}</span>`;
+  });
+}
+function say(t, top, size) {
+  document.querySelectorAll(".blk.old").forEach(b => b.classList.add("gone"));
+  document.querySelectorAll(".blk:not(.old)").forEach(b => b.classList.add("old"));
+  const b = document.createElement("div"); b.className = "blk"; b.style.top = top + "px";
+  b.innerHTML = `<div class="h" style="${size ? "font-size:" + size + "px" : ""}">${words(t)}</div>`;
+  $("stage").append(b);
+}
+function clearText() { document.querySelectorAll(".blk").forEach(b => b.classList.add("gone")); }
+function step(k) { $("st").innerHTML = `<b>0${k}</b> / 04`; $("pr").style.width = (k * 25) + "%"; }
+function notif(on) { $("notif").classList.toggle("in", on); if (!on) $("notif").classList.add("out"); }
+function badge(v) { $("badge").textContent = v; }
+const CH = [];
+function chip(text, x, y, r) { const c = document.createElement("div"); c.className = "chip"; c.textContent = text; c.style.left = x + "px"; c.style.top = y + "px"; c.style.setProperty("--r", r + "deg"); document.body.append(c); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("in"))); CH.push(c); }
+function chipsOut() { CH.forEach(c => c.classList.add("fade")); }
+function card(on) { $("card").classList.toggle("in", on); }
+function tapPick() { const p = $("pick"), r = p.getBoundingClientRect(); const t = document.createElement("div"); t.className = "tap"; t.style.left = (r.left + r.width / 2) + "px"; t.style.top = (r.top + r.height / 2) + "px"; document.body.append(t); p.classList.add("on"); }
+function ok() { $("ok").classList.add("in"); }
+function wa() { $("wa").classList.add("in"); }
+function end() { clearText(); card(false); $("endT").innerHTML = words("Vos cortás.", .3) + "<br>" + words("[[Altoque]] agenda.", .6); $("end").classList.add("in"); }
+</script>
+</body></html>

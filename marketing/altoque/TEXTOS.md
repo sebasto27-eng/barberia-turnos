@@ -275,3 +275,18 @@ Primer mes gratis 👉 altoqueturnos.click
 
 #barberia #barberos #barbershop #gamer #turnosonline
 ```
+
+## Video "Timbre" (textos animados, 18 s) — `video-timbre.mp4`
+
+Textos que aparecen con una campanita suave (sonido propio). Sirve para reel o historia.
+
+```
+Estás cortando y el celu no para 📲
+
+Cada mensaje sin respuesta es un cliente que se va a otra silla. Con Altoque reserva solo, al toque, y el turno te llega por WhatsApp.
+
+Vos cortás. Altoque agenda. ✂️
+Primer mes gratis 👉 altoqueturnos.click
+
+#barberia #barberos #barbershop #turnosonline
+```

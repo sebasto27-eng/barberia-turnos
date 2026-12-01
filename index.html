@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Turnos de Barbería</title>
-<meta name="description" content="Reservá tu turno en la barbería en 4 pasos: servicio, barbero, día y horario, y tus datos.">
+<title>Reservá tu turno</title>
+<meta name="description" content="Reservá tu turno online en 4 pasos: servicio, profesional, día y horario, y tus datos.">
 <meta name="theme-color" content="#1f3a68">
 <link rel="icon" type="image/png" href="/icon-64.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
@@ -42,7 +42,7 @@
     <header class="top">
       <div class="nav"><button class="back" type="button" data-back>‹ Inicio</button><span class="step">Paso 1 de 4</span></div>
       <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <h2>¿Qué te hacés?</h2>
+      <h2 id="qServ">¿Qué te hacés?</h2>
       <p class="lead">Elegí un servicio.</p>
     </header>
     <div class="content" id="services" role="radiogroup" aria-label="Servicio"></div>
@@ -115,6 +115,7 @@
 
 </main>
 <script src="config.js"></script>
+<script src="rubros.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

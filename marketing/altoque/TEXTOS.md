@@ -252,3 +252,26 @@ Respuesta corta para cuando pregunten el precio por DM:
 ```
 ¡Hola! Es un solo plan con todo incluido: el primer mes es gratis y después $14.900 por mes, con barberos y turnos ilimitados. Si pagás el año, son 10 meses y usás 12. Y si te sumás ahora entrás como barbería fundadora: el precio te queda congelado 6 meses. ¿Te la armo? 💈
 ```
+
+## Video "Modo difícil" (arcade, 20 s) — `video-modo-dificil.mp4`
+
+Trae música 8-bit propia (sin derechos de terceros). Si querés voz, grabala con "Voz en off" de Instagram siguiendo los subtítulos:
+
+| Segundo | Lo que se dice |
+|---|---|
+| 0 – 3 | "Si todavía das turnos por WhatsApp…" |
+| 3 – 7 | "…estás jugando en modo difícil." |
+| 7 – 10 | "Agarrá el power-up: Altoque." |
+| 10 – 13 | "Tus clientes reservan solos…" |
+| 13 – 15 | "…y el turno te llega directo." |
+| 15 – 20 | "Nivel superado. El primer mes es gratis. Tocá el link." |
+
+```
+¿Seguís jugando en modo difícil? 🎮💈
+
+Con Altoque tus clientes reservan solos y el turno te llega directo al WhatsApp. Chau mensajes a las 12 de la noche.
+
+Primer mes gratis 👉 altoqueturnos.click
+
+#barberia #barberos #barbershop #gamer #turnosonline
+```

@@ -1,11 +1,11 @@
 // Video "texto + timbre" (≈18 s): textos animados con campanita suave -> marketing/altoque/video-timbre.mp4
 const { chromium } = require('playwright');
 const fs = require('fs'), { execSync } = require('child_process');
-const TMP = __dirname + '/.video-tmp', OUT = __dirname + '/altoque/video-timbre.mp4', WAV = __dirname + '/.video-tmp-bells.wav';
+const TMP = __dirname + '/.video-tmp', OUT = __dirname + '/altoque/video-sonido-suave.mp4', WAV = __dirname + '/.video-tmp-bells.wav';
 const DUR = 18;
 // [segundo, acción, sonido]  b = timbre, s = timbre chico, t = toque, end = cierre
 const TL = [
-  [0.3, `notif(true)`, 'b'],
+  [0.3, `notif(true)`, 'n'],
   [1.1, `step(1); say("Estás cortando…", 880)`, 'b'],
   [2.4, `say("Y el celu [[no para.]]", 880)`, 'b'],
   [2.9, `badge(2)`, null], [3.3, `badge(3)`, null], [3.7, `badge(4)`, null],
@@ -18,14 +18,14 @@ const TL = [
   [9.7, `step(3); chipsOut(); clearText(); say("Con Altoque [[reserva solo,]] al toque.", 300)`, 'b'],
   [10.4, `card(true)`, 's'],
   [11.8, `tapPick()`, 't'],
-  [12.3, `ok()`, 'b'],
-  [13.0, `wa()`, 's'],
+  [12.3, `ok()`, 'ok'],
+  [13.0, `wa()`, 'n'],
   [14.6, `step(4); end()`, 'end'],
 ];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   fs.rmSync(TMP, { recursive: true, force: true });
-  execSync(`python3 "${__dirname}/bells.py" "${WAV}" ${DUR} '${JSON.stringify(TL.filter(e => e[2]).map(e => [e[0], e[2]]))}'`);
+  execSync(`python3 "${__dirname}/sonidos.py" "${WAV}" ${DUR} '${JSON.stringify(TL.filter(e => e[2]).map(e => [e[0], e[2]]))}'`);
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1080, height: 1920 }, recordVideo: { dir: TMP, size: { width: 1080, height: 1920 } } });
   const p = await ctx.newPage(); const t0 = Date.now();

@@ -276,9 +276,9 @@ Primer mes gratis 👉 altoqueturnos.click
 #barberia #barberos #barbershop #gamer #turnosonline
 ```
 
-## Video "Timbre" (textos animados, 18 s) — `video-timbre.mp4`
+## Video de textos animados (18 s) — `video-sonido-suave.mp4`
 
-Textos que aparecen con una campanita suave (sonido propio). Sirve para reel o historia.
+Textos con sonidos suaves propios (whoosh, pops, marimba). Sirve para reel o historia.
 
 ```
 Estás cortando y el celu no para 📲

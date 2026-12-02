@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Pacifico&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0c10;color:#fff;font-family:Inter,sans-serif}
+.bg{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 45%,#1d2230,#0b0c10)}
+/* texto tipo TikTok */
+.cap{position:absolute;left:70px;right:70px;top:230px;text-align:center;font-weight:800;font-size:74px;line-height:1.12;letter-spacing:-.01em;z-index:5;text-shadow:0 0 1px #000}
+.cap span{background:#fff;color:#111;padding:6px 18px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.5}
+.cap.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+/* notificación iOS */
+.n{position:absolute;left:60px;right:60px;z-index:6;display:flex;gap:22px;align-items:center;padding:26px 28px;border-radius:38px;background:rgba(40,42,52,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.5);animation:ni .45s cubic-bezier(.2,1.2,.3,1)}
+.n .ic{width:76px;height:76px;border-radius:20px;background:#25a85d;display:grid;place-items:center;flex:none;font-size:40px}
+.n b{display:block;font-size:26px;color:#aab3c5;font-weight:600} .n p{font-size:36px;font-weight:700;margin-top:2px}
+.n small{margin-left:auto;align-self:flex-start;color:#8a93a5;font-size:24px}
+@keyframes ni{from{opacity:0;transform:translateY(-80px) scale(.95)}to{opacity:1;transform:none}}
+.clock{position:absolute;left:0;right:0;top:560px;text-align:center;font-weight:300;font-size:230px;letter-spacing:-.04em;opacity:0;transition:opacity .4s}
+.clock small{display:block;font-size:44px;font-weight:600;color:#aab3c5;letter-spacing:0}
+.emoji{position:absolute;left:0;right:0;top:820px;text-align:center;font-size:360px;z-index:7;transform:scale(0);transition:transform .3s cubic-bezier(.2,1.7,.4,1)}
+.emoji.in{transform:scale(1)}
+/* audio eterno */
+.aud{position:absolute;left:90px;right:90px;top:760px;z-index:6;background:#d9fdd3;color:#111;border-radius:40px;padding:34px 36px;display:flex;align-items:center;gap:26px;box-shadow:0 20px 60px rgba(0,0,0,.5);opacity:0;transform:scale(.8);transition:all .4s cubic-bezier(.2,1.4,.4,1)}
+.aud.in{opacity:1;transform:none}
+.aud .pl{width:90px;height:90px;border-radius:50%;background:#25a85d;display:grid;place-items:center;font-size:42px;color:#fff;flex:none}
+.aud .wv{flex:1;height:70px;position:relative;background:repeating-linear-gradient(90deg,#9aa5ab 0 7px,transparent 7px 14px);clip-path:polygon(0 40%,6% 10%,12% 60%,18% 0,24% 55%,30% 20%,36% 70%,42% 5%,48% 60%,54% 25%,60% 75%,66% 15%,72% 65%,78% 30%,84% 80%,90% 20%,100% 50%,100% 60%,90% 85%,84% 95%,78% 75%,72% 90%,66% 95%,60% 85%,54% 80%,48% 90%,42% 100%,36% 85%,30% 95%,24% 80%,18% 100%,12% 85%,6% 95%,0 70%)}
+.aud .wv i{position:absolute;inset:0;width:0;background:#25a85d;transition:width 3s linear}
+.aud b{font-size:44px;font-weight:800}
+/* stack de mensajes */
+.msgs{position:absolute;left:90px;right:90px;top:600px;display:flex;flex-direction:column;gap:18px;z-index:6}
+.m{align-self:flex-start;background:#fff;color:#111;border-radius:30px;padding:20px 30px;font-size:46px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:ni .3s cubic-bezier(.2,1.4,.3,1)}
+.m small{font-size:22px;color:#8a909b;margin-left:14px}
+/* remate */
+.punch{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center;opacity:0;background:radial-gradient(90% 60% at 50% 40%,#22417a,#0e1a33);transition:opacity .35s}
+.punch.in{opacity:1}
+.punch h2{font-weight:900;font-size:96px;line-height:1.02;letter-spacing:-.04em;padding:0 60px}
+.punch h2 em{font-style:normal;color:#3ddc84}
+.punch .lg{font-family:Pacifico,cursive;font-size:150px;line-height:1.1}
+.punch .ph{width:400px;border-radius:60px;background:#0b0d12;padding:13px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.punch .ph img{display:block;width:100%;border-radius:48px}
+.punch .u{font-weight:800;font-size:44px;background:#e8323c;padding:18px 38px;border-radius:999px}
+.list{display:grid;gap:16px;width:760px}
+.list div{display:flex;justify-content:space-between;align-items:center;padding:22px 30px;border-radius:24px;background:rgba(61,220,132,.16);font-size:40px;font-weight:700;opacity:0;transform:translateX(-40px);transition:all .35s}
+.list div.in{opacity:1;transform:none}
+.list div::after{content:"✓";color:#3ddc84;font-weight:900}
+.shake{animation:sh .1s linear 6}
+@keyframes sh{50%{transform:translate(8px,-6px)}}
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="cap" id="cap"></div>
+<div class="clock" id="clock"></div>
+<div id="stage"></div>
+<div class="emoji" id="emo"></div>
+<div class="punch" id="punch"></div>
+<script>
+const $ = id => document.getElementById(id);
+function cap(html) { const c = $("cap"); c.innerHTML = html.split("<br>").map(l => `<span>${l}</span>`).join("<br>"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+function clock(t, d) { $("clock").innerHTML = `${t}<small>${d}</small>`; $("clock").style.opacity = 1; }
+function notif(title, text, top, time = "ahora") { const n = document.createElement("div"); n.className = "n"; n.style.top = top + "px"; n.innerHTML = `<span class="ic">💬</span><div><b>${title}</b><p>${text}</p></div><small>${time}</small>`; $("stage").append(n); }
+function emo(e) { $("emo").textContent = e; $("emo").classList.add("in"); }
+function aud(len) { $("stage").innerHTML = `<div class="aud" id="aud"><span class="pl">▶</span><span class="wv"><i id="prog"></i></span><b>${len}</b></div>`; requestAnimationFrame(() => requestAnimationFrame(() => $("aud").classList.add("in"))); }
+function play() { $("prog").style.width = "8%"; }
+function msgs() { if (!$("msgs")) $("stage").innerHTML = `<div class="msgs" id="msgs"></div>`; }
+function m(t, time) { msgs(); const d = document.createElement("div"); d.className = "m"; d.innerHTML = `${t}<small>${time}</small>`; $("msgs").append(d); document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake"); }
+function punch(html) { $("punch").innerHTML = html; $("punch").classList.add("in"); }
+function li(i) { const x = document.querySelectorAll(".list div")[i]; if (x) x.classList.add("in"); }
+</script>
+</body></html>

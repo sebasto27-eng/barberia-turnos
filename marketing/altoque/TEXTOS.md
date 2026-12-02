@@ -319,3 +319,28 @@ Primer mes gratis 👉 altoqueturnos.click
 
 #barberia #barberos #barbershop #turnosonline #emprendedores
 ```
+
+## Reels meme / POV (8–9 s) — `meme-1-medianoche.mp4`, `meme-2-audio.mp4`, `meme-3-sabado.mp4`
+Traen efectos de sonido; al subirlos podés sumar un audio en tendencia de Instagram bien bajito.
+
+**Meme 1 · Medianoche**
+```
+Todo barbero conoce este mensaje 🫠
+Con Altoque reservan solos y vos dormís tranquilo 😴
+👉 altoqueturnos.click · 1er mes gratis
+#barberia #barberos #barbermeme #humorbarbero
+```
+**Meme 2 · El audio eterno**
+```
+4 minutos de audio para pedir un turno 💀
+Con Altoque: 4 toques y listo.
+👉 altoqueturnos.click
+#barberia #barbero #barbermeme #audios
+```
+**Meme 3 · Sábado 7 AM**
+```
+El cliente a las 7 AM: "estás??" 😅
+Con Altoque la agenda se llena sola mientras dormís.
+👉 altoqueturnos.click · 1er mes gratis
+#barberia #barberos #barbershop #barbermeme
+```

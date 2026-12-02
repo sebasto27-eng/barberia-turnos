@@ -3,9 +3,11 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), { execSync } = require('child_process');
 const A = process.argv[2], MUSIC = process.argv[3];
-const TMP = __dirname + '/.video-tmp', OUT = __dirname + '/altoque/video-comic-dos-barberias.mp4';
+const TMP = __dirname + '/.video-tmp', OUT = __dirname + '/altoque/' + (process.env.OUTF || 'video-comic-dos-barberias.mp4');
 const DUR = 30.5;
-const VOZ = [0.4, 2.8, 6.2, 12.4, 15.1, 19.9, 25.7];
+const VOZ = process.env.VOZ ? JSON.parse(process.env.VOZ) : [0.4, 2.8, 6.2, 12.4, 15.1, 19.9, 25.7];
+const PREF = process.env.PREF || 'voz';
+const OUTF = process.env.OUTF || 'video-comic-dos-barberias.mp4';
 // [segundo, acción en la página, efecto de sonido, volumen]
 const TL = [
   [0.0, `S.intro()`, 'whoosh', .5], [0.5, ``, 'boing', .55],
@@ -38,7 +40,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   // ---- audio: voz + efectos + música bajita ----
   const ins = [], flt = []; let n = 0;
   const addIn = (file, at, vol) => { ins.push(`-i "${file}"`); const ms = Math.round(at * 1000); flt.push(`[${n}:a]aresample=44100,aformat=channel_layouts=mono,volume=${vol},adelay=${ms}:all=1[s${n}]`); n++; };
-  VOZ.forEach((t, i) => addIn(`${A}/voz${i}.mp3`, t, 1.0));
+  VOZ.forEach((t, i) => addIn(`${A}/${PREF}${i}.mp3`, t, 1.0));
   TL.filter(e => e[2]).forEach(([t, , s, v]) => addIn(`${A}/sfx-${s}.mp3`, t, v));
   addIn(MUSIC, 0, 0.13);
   const mix = Array.from({ length: n }, (_, i) => `[s${i}]`).join('');

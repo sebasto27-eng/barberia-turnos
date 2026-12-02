@@ -320,7 +320,7 @@ Primer mes gratis 👉 altoqueturnos.click
 #barberia #barberos #barbershop #turnosonline #emprendedores
 ```
 
-## Reels meme / POV — `meme-1-medianoche.mp4`, `meme-2-audio.mp4`, `meme-3-sabado.mp4` (sin voz, 8–9 s) y versiones con narración cómica `*-voz.mp4` (13–15 s, voz "Agus")
+## Reels meme / POV — `meme-1-medianoche.mp4`, `meme-2-audio.mp4`, `meme-3-sabado.mp4` (sin voz, 8–9 s) y versiones con narración `*-voz.mp4` (15–17 s, voz femenina "Sol", locutora argentina)
 Traen efectos de sonido; al subirlos podés sumar un audio en tendencia de Instagram bien bajito.
 
 **Meme 1 · Medianoche**

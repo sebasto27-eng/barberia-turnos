@@ -304,3 +304,18 @@ Primer mes gratis 👉 altoqueturnos.click
 
 #barberia #barberos #barbershop #turnosonline #emprendedores
 ```
+
+## Video moderno "Dos barberías" con locutor argentino — `video-dos-barberias-locutor.mp4` (32 s)
+
+Locutor: "Carlos Pro" (ElevenLabs). Música house suave generada con ElevenLabs, baja sola cuando habla el locutor.
+
+```
+Dos barberías. El mismo sábado. 💈
+
+Una contesta mensajes hasta la medianoche… y los clientes se van a otra.
+La otra usa Altoque: los clientes reservan solos y cada turno llega directo al WhatsApp.
+
+Primer mes gratis 👉 altoqueturnos.click
+
+#barberia #barberos #barbershop #turnosonline #emprendedores
+```

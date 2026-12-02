@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Pacifico&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Comic Neue",sans-serif}
+body{background:#f6ecd3}
+.paper{position:absolute;inset:0;background:radial-gradient(#e2cfa3 22%,transparent 23%) 0 0/22px 22px,#f6ecd3}
+/* viñetas */
+.panel{position:absolute;left:60px;width:960px;border:10px solid #111;box-shadow:16px 16px 0 #111;background:#fff;overflow:hidden;transition:transform .55s cubic-bezier(.2,1.2,.3,1),opacity .4s}
+.panel.hide{transform:scale(.6) rotate(-6deg);opacity:0}
+.panel .bg{position:absolute;inset:0}
+.cap{position:absolute;left:-10px;top:-10px;z-index:5;background:#ffe14d;border:8px solid #111;padding:14px 22px;font-family:Bangers;font-size:50px;letter-spacing:.03em;line-height:1;color:#111}
+.cap.b{background:#7cf2a6}
+.title{position:absolute;left:40px;right:40px;top:90px;z-index:8;text-align:center;font-family:Bangers;font-size:118px;line-height:.95;color:#fff;-webkit-text-stroke:8px #111;paint-order:stroke fill;text-shadow:10px 10px 0 #111;transition:transform .5s cubic-bezier(.2,1.4,.3,1),opacity .3s}
+.title.hide{transform:scale(.3);opacity:0}
+/* globos */
+.bub{position:absolute;z-index:6;background:#fff;border:7px solid #111;border-radius:40px;padding:16px 26px;font-size:44px;color:#111;box-shadow:8px 8px 0 #111;transform:scale(0);transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.bub.in{transform:scale(1)}
+.bub::after{content:"";position:absolute;bottom:-34px;left:46px;border:20px solid transparent;border-top:24px solid #111}
+.bub.r::after{left:auto;right:46px}
+.bub.g{background:#d9fdd3}
+.think{border-radius:60px;font-size:54px}
+/* onomatopeyas */
+.burst{position:absolute;z-index:7;width:380px;height:290px;transform:scale(0) rotate(-12deg);transition:transform .25s cubic-bezier(.2,1.8,.4,1)}
+.burst.in{transform:scale(1) rotate(-8deg)}
+.burst svg{position:absolute;inset:0;width:100%;height:100%}
+.burst b{position:absolute;inset:0;display:grid;place-items:center;font-family:Bangers;font-size:80px;color:#fff;-webkit-text-stroke:5px #111;paint-order:stroke fill;letter-spacing:.02em}
+/* contador */
+.count{position:absolute;z-index:7;background:#111;color:#fff;font-family:Bangers;font-size:54px;padding:12px 24px;letter-spacing:.03em;border:6px solid #fff;outline:6px solid #111;transform:rotate(-3deg)}
+.count em{font-style:normal;color:#ff4d5a}
+.count.g em{color:#7cf2a6}
+/* toast turno */
+.toast{position:absolute;z-index:7;right:40px;background:#fff;border:7px solid #111;border-radius:26px;padding:16px 24px;font-size:40px;color:#111;box-shadow:8px 8px 0 #111;display:flex;gap:14px;align-items:center;transform:translateX(130%);transition:transform .4s cubic-bezier(.2,1.3,.3,1)}
+.toast.in{transform:none}
+.toast i{width:52px;height:52px;border-radius:50%;background:#1a8f4c;color:#fff;display:grid;place-items:center;font-style:normal;border:4px solid #111}
+/* final */
+.end{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center;opacity:0;transition:opacity .4s}
+.end.in{opacity:1}
+.end .ray{position:absolute;inset:-300px;background:repeating-conic-gradient(#ffe14d 0 8deg,#ffd000 8deg 16deg);animation:spin 18s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.end .lg{font-family:Pacifico,cursive;font-size:190px;color:#fff;-webkit-text-stroke:8px #111;paint-order:stroke fill;text-shadow:12px 12px 0 #111;line-height:1.1}
+.end .q{font-family:Bangers;font-size:110px;line-height:.95;color:#111}
+.end .gift{font-family:Bangers;font-size:72px;background:#ff4d5a;color:#fff;border:8px solid #111;box-shadow:10px 10px 0 #111;padding:14px 40px;transform:rotate(-3deg)}
+.end .u{font-family:Bangers;font-size:64px;background:#fff;border:8px solid #111;padding:10px 34px;box-shadow:10px 10px 0 #111}
+.shake{animation:sh .12s linear infinite}
+@keyframes sh{50%{transform:translate(4px,-3px) rotate(2deg)}}
+</style></head>
+<body>
+<div class="paper"></div>
+<div id="root"></div>
+<div class="end" id="end"><div class="ray"></div>
+  <div class="lg">Altoque</div>
+  <div class="q">¿Cuál querés<br>ser vos?</div>
+  <div class="gift">1er mes gratis</div>
+  <div class="u">altoqueturnos.click</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const K = "#111", SW = 7;
+/* ---------- escena de barbería en SVG (estilo cómic) ---------- */
+function shop(mode, id) {
+  const gray = mode === "a";
+  const wall = gray ? "#b9b4aa" : "#5ec8f2", wall2 = gray ? "#a8a297" : "#46b3e0", floor = gray ? "#8d877c" : "#ffd24d";
+  const apron = gray ? "#3a3a3a" : "#1f3a68", cape = gray ? "#9a9a9a" : "#ff4d5a", chair = gray ? "#6b6b6b" : "#c22a33";
+  const dots = gray ? "rgba(0,0,0,.12)" : "rgba(255,255,255,.25)";
+  return `<svg viewBox="0 0 940 1000" width="940" height="1000" id="${id}">
+  <defs><pattern id="${id}d" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="${dots}"/></pattern></defs>
+  <rect width="940" height="1000" fill="${wall}"/><rect width="940" height="1000" fill="url(#${id}d)"/>
+  <rect y="700" width="940" height="300" fill="${floor}" stroke="${K}" stroke-width="${SW}"/>
+  <path d="M0 800 L940 800 M0 900 L940 900" stroke="${K}" stroke-width="4" opacity=".35"/>
+  <!-- espejo y poste -->
+  <rect x="80" y="110" width="330" height="360" rx="20" fill="${gray ? "#d7dde3" : "#e9fbff"}" stroke="${K}" stroke-width="${SW}"/>
+  <path d="M140 140 L200 140 L120 300 L80 300Z" fill="#fff" opacity=".6"/>
+  <g><rect x="800" y="80" width="56" height="300" rx="20" fill="#fff" stroke="${K}" stroke-width="${SW}"/>
+  <path d="M806 110 L850 150 M806 170 L850 210 M806 230 L850 270 M806 290 L850 330" stroke="${gray ? "#777" : "#ff4d5a"}" stroke-width="18"/></g>
+  <!-- mesada -->
+  <rect x="560" y="560" width="340" height="40" fill="${wall2}" stroke="${K}" stroke-width="${SW}"/>
+  <rect x="580" y="600" width="300" height="110" fill="${wall2}" stroke="${K}" stroke-width="${SW}"/>
+  <!-- celular sobre la mesada -->
+  <g id="${id}-phone" class="${gray ? "" : ""}"><rect x="690" y="470" width="80" height="96" rx="12" fill="#222" stroke="${K}" stroke-width="5" transform="rotate(-8 730 520)"/>
+  <rect x="700" y="482" width="60" height="70" rx="6" fill="${gray ? "#7cf2a6" : "#7cf2a6"}" transform="rotate(-8 730 520)"/></g>
+  <!-- agenda en la pared (solo B) -->
+  ${gray ? `<g><circle cx="620" cy="210" r="90" fill="#fff" stroke="${K}" stroke-width="${SW}"/><path id="${id}-hand" d="M620 210 L620 150" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M620 210 L665 210" stroke="${K}" stroke-width="10" stroke-linecap="round"/></g>`
+          : `<g><rect x="480" y="100" width="260" height="330" rx="14" fill="#fff" stroke="${K}" stroke-width="${SW}"/><text x="610" y="150" text-anchor="middle" font-family="Bangers" font-size="40">AGENDA</text>
+             ${[0,1,2,3,4].map(i => `<rect x="505" y="${175+i*48}" width="210" height="36" rx="8" fill="#eee" stroke="${K}" stroke-width="3"/><rect id="${id}-slot${i}" x="505" y="${175+i*48}" width="210" height="36" rx="8" fill="#7cf2a6" stroke="${K}" stroke-width="3" opacity="0"/>`).join("")}</g>`}
+  <!-- sillón + cliente -->
+  <g id="${id}-client">
+   <rect x="170" y="840" width="140" height="30" fill="#555" stroke="${K}" stroke-width="${SW}"/><rect x="225" y="760" width="30" height="90" fill="#777" stroke="${K}" stroke-width="${SW}"/>
+   <rect x="120" y="600" width="240" height="170" rx="26" fill="${chair}" stroke="${K}" stroke-width="${SW}"/>
+   <g id="${id}-person"><path d="M150 640 Q240 420 330 640 L350 790 L130 790Z" fill="${cape}" stroke="${K}" stroke-width="${SW}"/>
+   <circle cx="240" cy="470" r="78" fill="#f2c29b" stroke="${K}" stroke-width="${SW}"/>
+   <path d="M165 455 Q180 380 245 385 Q310 385 318 450 Q290 420 240 425 Q190 425 165 455Z" fill="#3b2a1e" stroke="${K}" stroke-width="5"/>
+   <circle cx="215" cy="470" r="8"/><circle cx="268" cy="470" r="8"/>
+   <path id="${id}-cmouth" d="${gray ? "M215 515 Q242 500 268 515" : "M212 505 Q242 532 270 505"}" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>
+   <path id="${id}-brow" d="M200 448 L228 456 M256 456 L284 448" stroke="${K}" stroke-width="7" stroke-linecap="round" opacity="${gray ? 1 : 0}"/>
+  </g></g>
+  <!-- barbero -->
+  <g id="${id}-barber">
+   <rect x="430" y="820" width="46" height="150" fill="#333" stroke="${K}" stroke-width="${SW}"/><rect x="490" y="820" width="46" height="150" fill="#333" stroke="${K}" stroke-width="${SW}"/>
+   <path d="M410 560 Q483 520 556 560 L566 840 L400 840Z" fill="#fff" stroke="${K}" stroke-width="${SW}"/>
+   <path d="M425 600 L541 600 L552 840 L414 840Z" fill="${apron}" stroke="${K}" stroke-width="${SW}"/>
+   <circle cx="483" cy="450" r="82" fill="#e8b48c" stroke="${K}" stroke-width="${SW}"/>
+   <path d="M403 440 Q410 360 483 358 Q560 360 565 440 Q540 400 483 402 Q426 402 403 440Z" fill="#1d1d1d" stroke="${K}" stroke-width="5"/>
+   <path d="M415 470 Q420 560 483 565 Q546 560 551 470 Q520 520 483 518 Q446 520 415 470Z" fill="#2b2b2b" stroke="${K}" stroke-width="5"/>
+   <circle cx="455" cy="450" r="9"/><circle cx="512" cy="450" r="9"/>
+   <path id="${id}-bmouth" d="${gray ? "M462 500 Q483 488 505 500" : "M458 492 Q483 515 508 492"}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+   <g id="${id}-sweat" opacity="0"><path d="M570 400 Q585 430 570 445 Q555 430 570 400Z" fill="#6fd3ff" stroke="${K}" stroke-width="4"/></g>
+   <!-- brazo con tijera -->
+   <g id="${id}-arm" style="transform-origin:420px 600px;transition:transform .3s">
+     <path d="M420 600 Q360 600 330 520" fill="none" stroke="#e8b48c" stroke-width="34" stroke-linecap="round"/>
+     <path d="M420 600 Q360 600 330 520" fill="none" stroke="${K}" stroke-width="44" stroke-linecap="round" opacity=".0"/>
+     <g id="${id}-scis" transform="translate(300 470)"><circle cx="0" cy="40" r="14" fill="none" stroke="${K}" stroke-width="7"/><circle cx="34" cy="44" r="14" fill="none" stroke="${K}" stroke-width="7"/><path d="M8 28 L40 -30 M26 30 L-6 -30" stroke="#aaa" stroke-width="9" stroke-linecap="round"/></g>
+   </g>
+   <!-- brazo con celular (oculto al inicio) -->
+   <g id="${id}-armphone" opacity="0">
+     <path d="M550 620 Q600 560 560 470" fill="none" stroke="#e8b48c" stroke-width="34" stroke-linecap="round"/>
+     <rect x="528" y="390" width="70" height="110" rx="12" fill="#222" stroke="${K}" stroke-width="5"/><rect x="537" y="402" width="52" height="82" rx="6" fill="#7cf2a6"/>
+   </g>
+  </g>
+ </svg>`;
+}
+/* ---------- utilidades de armado ---------- */
+function panel(id, top, h, html, cls = "") { const p = document.createElement("div"); p.className = "panel hide " + cls; p.id = id; p.style.top = top + "px"; p.style.height = h + "px"; p.innerHTML = html; $("root").append(p); return p; }
+function show(id, on = true) { $(id).classList.toggle("hide", !on); }
+function bub(parent, text, x, y, cls = "") { const b = document.createElement("div"); b.className = "bub " + cls; b.innerHTML = text; b.style.left = x + "px"; b.style.top = y + "px"; $(parent).append(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("in"))); return b; }
+const BURST = c => `<svg viewBox="0 0 340 260"><polygon points="170,0 205,70 290,25 250,105 340,120 255,160 300,245 205,195 170,260 135,195 40,245 85,160 0,120 90,105 50,25 135,70" fill="${c}" stroke="#111" stroke-width="9" stroke-linejoin="round"/></svg>`;
+function burst(parent, text, x, y, color) { const b = document.createElement("div"); b.className = "burst"; b.style.left = x + "px"; b.style.top = y + "px"; b.innerHTML = BURST(color) + `<b>${text}</b>`; $(parent).append(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("in"))); setTimeout(() => b.classList.remove("in"), 900); }
+function count(parent, html, x, y, cls = "") { let c = $(parent + "-count"); if (!c) { c = document.createElement("div"); c.id = parent + "-count"; c.className = "count " + cls; c.style.left = x + "px"; c.style.top = y + "px"; $(parent).append(c); } c.innerHTML = html; c.animate([{ transform: "rotate(-3deg) scale(1.25)" }, { transform: "rotate(-3deg) scale(1)" }], { duration: 250 }); }
+function toast(parent, text, y) { const t = document.createElement("div"); t.className = "toast"; t.style.top = y + "px"; t.innerHTML = `<i>✓</i>${text}`; $(parent).append(t); requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add("in"))); setTimeout(() => { t.style.transition = "opacity .4s"; t.style.opacity = 0; }, 1300); }
+function title(t, on = true) { let e = $("ttl"); if (!e) { e = document.createElement("div"); e.id = "ttl"; e.className = "title hide"; document.body.append(e); } if (t) e.innerHTML = t; e.classList.toggle("hide", !on); }
+function q(sel) { return document.querySelector(sel); }
+/* ---------- escenas ---------- */
+const S = {
+  intro() {
+    panel("pa0", 470, 680, `<div class="bg">${shop("a", "a0")}</div><div class="cap">BARBERÍA "CONTESTO CUANDO PUEDO"</div>`);
+    panel("pb0", 1190, 680, `<div class="bg">${shop("b", "b0")}</div><div class="cap b">BARBERÍA CON ALTOQUE</div>`);
+    q("#pa0 svg").style.cssText = "margin-top:-120px"; q("#pb0 svg").style.cssText = "margin-top:-120px";
+    title("DOS BARBERÍAS.<br>MISMO SÁBADO.");
+    setTimeout(() => show("pa0"), 150); setTimeout(() => show("pb0"), 400);
+  },
+  a() {
+    title(null, false); show("pa0", false); show("pb0", false);
+    panel("pa", 260, 1440, `<div class="bg" style="top:300px">${shop("a", "a1")}</div><div class="cap">BARBERÍA "CONTESTO CUANDO PUEDO"</div>`);
+    setTimeout(() => show("pa"), 100);
+  },
+  snipA() { const s = q("#a1-arm"); s.animate([{ transform: "rotate(0)" }, { transform: "rotate(-14deg)" }, { transform: "rotate(0)" }], { duration: 300, iterations: 3 }); },
+  buzz(t) { q("#a1-phone").classList.add("shake"); setTimeout(() => q("#a1-phone").classList.remove("shake"), 700); burst("pa", "¡BZZZ!", 560, 600, "#ff4d5a"); },
+  msg(t, x, y, r) { bub("pa", t, x, y, (r ? "r " : "") + "g"); },
+  grabPhone() { q("#a1-arm").style.opacity = 0; q("#a1-armphone").style.opacity = 1; q("#a1-sweat").style.opacity = 1; q("#a1-bmouth").setAttribute("d", "M462 505 Q483 490 505 505"); },
+  audio(t, x, y) { bub("pa", "🎤 " + t, x, y, "g r"); },
+  think() { bub("pa", "…", 120, 560, "think"); },
+  angry() { bub("pa", "¡ME VOY A OTRA!", 70, 600, ""); q("#a1-person").animate([{ transform: "translate(0,0)" }, { transform: "translate(-80px,-60px)", offset: .3 }, { transform: "translate(-760px,-40px)" }], { duration: 900, fill: "forwards", easing: "ease-in" }); },
+  lost(n) { count("pa", `TURNOS PERDIDOS: <em>${n}</em>`, 40, 1260); },
+  b() {
+    show("pa", false);
+    panel("pb", 260, 1440, `<div class="bg" style="top:300px">${shop("b", "b1")}</div><div class="cap b">BARBERÍA CON ALTOQUE</div>`);
+    setTimeout(() => show("pb"), 100);
+  },
+  snipB() { const s = q("#b1-arm"); s.animate([{ transform: "rotate(0)" }, { transform: "rotate(-14deg)" }, { transform: "rotate(0)" }], { duration: 300, iterations: 4 }); bub("pb", "♪ tranqui ♪", 520, 120, "think"); },
+  turno(i, txt) { q("#b1-slot" + i).setAttribute("opacity", 1); toast("pb", txt, 160 + i * 20); burst("pb", "¡DING!", 40, 140 + i * 30, "#7cf2a6"); count("pb", `TURNOS: <em>${i + 1}</em> · MENSAJES: <em>0</em>`, 40, 1260, "g"); },
+  compare() {
+    show("pb", false);
+    panel("pa2", 260, 700, `<div class="bg" style="top:-80px">${shop("a", "a2")}</div><div class="cap">CONTESTO CUANDO PUEDO</div>`);
+    panel("pb2", 1010, 700, `<div class="bg" style="top:-80px">${shop("b", "b2")}</div><div class="cap b">CON ALTOQUE</div>`);
+    q("#a2-person").style.opacity = 0; q("#a2-sweat").style.opacity = 1; [0, 1, 2, 3, 4].forEach(i => q("#b2-slot" + i).setAttribute("opacity", 1));
+    setTimeout(() => show("pa2"), 100); setTimeout(() => show("pb2"), 350);
+  },
+  msgs(n) { count("pa2", `MENSAJES: <em>${n}</em> · CLIENTES PERDIDOS: <em>3</em>`, 30, 580); },
+  full() { count("pb2", `<em>AGENDA LLENA</em> · MENSAJES: <em>0</em>`, 30, 580, "g"); burst("pb2", "¡CHA-CHING!", 560, 80, "#ffe14d"); },
+  end() { ["pa2", "pb2"].forEach(i => show(i, false)); $("end").classList.add("in"); },
+};
+</script>
+</body></html>

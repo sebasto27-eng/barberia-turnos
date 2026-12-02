@@ -290,3 +290,17 @@ Primer mes gratis 👉 altoqueturnos.click
 
 #barberia #barberos #barbershop #turnosonline
 ```
+
+## Video cómic "Dos barberías" (31 s, voz argentina ElevenLabs) — `video-comic-dos-barberias.mp4`
+
+```
+Dos barberías. Mismo sábado. ✂️
+
+Una contesta WhatsApp cuando puede… y los clientes se van a otra.
+La otra usa Altoque: reservan solos y el turno le llega directo al WhatsApp.
+
+¿Cuál querés ser vos? 👀
+Primer mes gratis 👉 altoqueturnos.click
+
+#barberia #barberos #barbershop #turnosonline #emprendedores
+```

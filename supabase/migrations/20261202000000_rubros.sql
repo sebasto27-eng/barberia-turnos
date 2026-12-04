@@ -1,5 +1,5 @@
 -- Rubro del local: cambia el vocabulario de la página de turnos (barbero, estilista, manicurista, masajista…).
--- PENDIENTE: no aplicada todavía en producción.
+-- Aplicada en producción el 2026-12-04.
 alter table public.shops add column if not exists kind text not null default 'barberia';
 alter table public.shops drop constraint if exists shops_kind_check;
 alter table public.shops add constraint shops_kind_check

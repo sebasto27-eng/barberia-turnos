@@ -126,11 +126,21 @@ async function loadBookings() {
 }
 
 /* ---------- Horarios ---------- */
+let hasKindCol = false, hasThemeCol = false;
 const ORDER = [1, 2, 3, 4, 5, 6, 0];
 async function loadSettings() {
   try {
     const [s] = await api(`shops?select=*&id=eq.${SID()}`);
     $("shopName").value = s.name;
+    hasKindCol = "kind" in s; hasThemeCol = "theme" in s;
+    $("themeWrap").hidden = !hasThemeCol;
+    $("themes").replaceChildren(...Object.entries(TEMAS).map(([k, t]) => {
+      const l = el("label", "theme"); const r = input(null, { type: "radio", name: "theme", value: k }); r.checked = k === (s.theme || "azul"); r.addEventListener("change", () => aplicarTema(k));
+      const sw = el("span", "sw"); sw.style.background = `linear-gradient(135deg, ${t.hero} 0 55%, ${t.cta} 55% 100%)`;
+      l.append(r, sw, el("small", null, t.nombre)); return l;
+    }));
+    $("shopKindWrap").hidden = !hasKindCol;
+    $("shopKind").replaceChildren(...Object.entries(RUBROS).map(([k, r]) => new Option(r.nombre, k, false, k === (s.kind || "barberia"))));
     showLogo(s.logo_url);
     $("startTime").value = hm(s.start_min); $("endTime").value = hm(s.end_min);
     $("stepMin").value = String(s.step_min); $("daysAhead").value = String(s.days_ahead);
@@ -145,6 +155,8 @@ $("settingsForm").addEventListener("submit", async e => {
   const open = [...document.querySelectorAll("#openDays input:checked")].map(c => Number(c.value));
   const body = { name: $("shopName").value.trim(), open_days: open, start_min: toMin($("startTime").value || "00:00"), end_min: toMin($("endTime").value || "00:00"), step_min: Number($("stepMin").value), days_ahead: Number($("daysAhead").value) };
   if (!body.name) return toast("Falta el nombre del local.", true);
+  if (hasKindCol) body.kind = $("shopKind").value;
+  if (hasThemeCol) body.theme = (document.querySelector('#themes input:checked') || {}).value || "azul";
   if (!open.length) return toast("Marcá al menos un día de atención.", true);
   if (body.start_min >= body.end_min) return toast("El cierre tiene que ser después de la apertura.", true);
   try { await api(`shops?id=eq.${SID()}`, { method: "PATCH", body: JSON.stringify(body) }); Object.assign(shop, body); toast("Cambios guardados."); renderShopBar(); }
@@ -251,6 +263,9 @@ function renderShopBar() {
   $("shopPickWrap").hidden = shops.length < 2;
   pick.replaceChildren(...shops.map(x => new Option(x.name + (x.active ? "" : " (pausada)"), x.id, false, shop && x.id === shop.id)));
   $("brand").textContent = shop ? shop.name : "Panel";
+  aplicarTema(shop && shop.theme);
+  const v = voc(shop && shop.kind);
+  $("tabTeam").textContent = capi(v.pros); $("addBarber").textContent = `+ Agregar ${v.pro}`;
   const a = $("pubLink");
   if (shop) { a.href = pubUrl(shop); a.textContent = pubUrl(shop).replace(/^https?:\/\//, ""); }
   $("pubLink").parentElement.hidden = !shop;

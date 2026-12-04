@@ -20,6 +20,7 @@ const MO = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct"
 const toDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const money = n => "$" + Number(n).toLocaleString("es-AR");
 const cap = s => s[0].toUpperCase() + s.slice(1);
+const V = () => voc(state.settings && state.settings.kind);
 const longDate = s => { const d = toDate(s); return `${cap(WDL[d.getDay()])} ${d.getDate()} de ${MO[d.getMonth()]}`; };
 
 const state = { settings: null, services: [], barbers: [], days: [], service: null, barber: null, date: null, time: null, taken: new Set(), loaded: false, busy: false, step: 0 };
@@ -131,7 +132,7 @@ function renderSummary() {
   const s = serviceOf(state.service), b = barberOf(state.barber), box = $("summary");
   box.replaceChildren();
   if (s && b && state.time) {
-    [["Servicio", s.name], ["Barbero", b.name], ["Día", `${longDate(state.date)}, ${state.time}`]].forEach(([k, v]) => box.append(el("dt", null, k), el("dd", null, v)));
+    [["Servicio", s.name], [capi(V().pro), b.name], ["Día", `${longDate(state.date)}, ${state.time}`]].forEach(([k, v]) => box.append(el("dt", null, k), el("dd", null, v)));
     box.append(el("dt", "tot", "Total"), el("dd", "tot", money(s.price)));
   }
   $("confirm").disabled = !(state.time && $("name").value.trim().length >= 2 && $("phone").value.trim().length >= 6 && !state.busy);
@@ -161,10 +162,10 @@ async function loadTaken() {
 
 const ERRORS = {
   ocupado: "Ese horario se acaba de ocupar. Volvé atrás y elegí otro.",
-  dia_cerrado: "Ese día la barbería está cerrada.",
+  dia_cerrado: "Ese día está cerrado.",
   horario_invalido: "Ese horario no está disponible.",
   fecha_invalida: "Ese horario ya pasó. Volvé atrás y elegí otro.",
-  barbero_invalido: "Ese barbero ya no está disponible.",
+  barbero_invalido: "Ese profesional ya no está disponible.",
   servicio_invalido: "Ese servicio ya no está disponible.",
 };
 
@@ -207,11 +208,11 @@ function showDone({ barber, service, date, time, name, phone }) {
 }
 
 function notFound() {
-  $("shopName").textContent = "Barbería no encontrada";
-  document.title = "Barbería no encontrada";
+  $("shopName").textContent = "No encontrado";
+  document.title = "No encontrado";
   $("hours").textContent = "—"; $("stepInfo").textContent = "—";
   const e = $("loadError"); e.hidden = false;
-  e.textContent = "No encontramos ninguna barbería con esta dirección. Revisá el link que te pasaron.";
+  e.textContent = "No encontramos ningún local con esta dirección. Revisá el link que te pasaron.";
 }
 
 async function init() {
@@ -233,10 +234,12 @@ async function init() {
   }
   const s = state.settings;
   $("shopName").textContent = s.name; document.title = `Turnos · ${s.name}`;
+  $("qServ").textContent = V().que;
+  aplicarTema(s.theme);
   if (s.logo_url) { const lg = $("shopLogo"); lg.src = s.logo_url; lg.alt = `Logo de ${s.name}`; lg.hidden = false; }
   if (!state.services.length || !state.barbers.length) {
     const e = $("loadError"); e.hidden = false;
-    e.textContent = "Esta barbería todavía no cargó sus servicios o barberos. Volvé a intentar más tarde.";
+    e.textContent = `Este ${V().lugar} todavía no cargó sus servicios o ${V().pros}. Volvé a intentar más tarde.`;
   }
   const od = [...s.open_days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
   $("hours").textContent = `${cap(WDL[od[0]])} a ${WDL[od[od.length - 1]]} · ${hm(s.start_min)} a ${hm(s.end_min)}`;

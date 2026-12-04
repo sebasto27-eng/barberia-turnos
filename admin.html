@@ -21,14 +21,14 @@
     <div class="hero">
       <div class="pole" aria-hidden="true"></div>
       <h1 class="tz-hero"><span class="tz-word">Altoque</span><span class="tz-stripe" aria-hidden="true"></span></h1>
-      <p>Panel de tu barbería: turnos, barberos, precios y horarios.</p>
+      <p>Panel de tu negocio: turnos, equipo, precios y horarios.</p>
     </div>
     <form id="loginForm" class="content" novalidate>
       <label class="field" for="email"><span>Email</span><input id="email" type="email" autocomplete="username" required></label>
       <label class="field" for="password"><span>Contraseña</span><input id="password" type="password" autocomplete="current-password" required></label>
       <p class="msg" id="loginMsg" role="status"></p>
       <button class="cta" type="submit" id="loginBtn">Entrar</button>
-      <p class="hint">Solo para el personal de la barbería.</p>
+      <p class="hint">Solo para el personal del local.</p>
     </form>
   </section>
 
@@ -37,16 +37,16 @@
     <header class="top admin-top">
       <div class="nav"><span class="brand-wrap"><img src="/icon-64.png" alt="" width="34" height="34" class="brand-ico"><strong class="brand" id="brand">Panel</strong></span><button class="back" type="button" id="logout">Salir</button></div>
       <div class="shopbar">
-        <label class="shop-pick" for="shopPick" id="shopPickWrap" hidden><span>Barbería</span><select id="shopPick"></select></label>
+        <label class="shop-pick" for="shopPick" id="shopPickWrap" hidden><span>Local</span><select id="shopPick"></select></label>
         <div class="publink"><span>Link para clientes</span><a id="pubLink" href="#" target="_blank" rel="noopener"></a><button class="btn small" type="button" id="copyLink">Copiar</button></div>
       </div>
       <nav class="tabs" role="tablist">
         <button role="tab" type="button" data-tab="turnos" aria-selected="true">Turnos</button>
-        <button role="tab" type="button" data-tab="barberos" aria-selected="false">Barberos</button>
+        <button role="tab" type="button" data-tab="barberos" aria-selected="false" id="tabTeam">Barberos</button>
         <button role="tab" type="button" data-tab="servicios" aria-selected="false">Precios</button>
         <button role="tab" type="button" data-tab="horarios" aria-selected="false">Local</button>
         <button role="tab" type="button" data-tab="cuenta" aria-selected="false">Cuenta</button>
-        <button role="tab" type="button" data-tab="barberias" aria-selected="false" id="tabSuper" hidden>Barberías</button>
+        <button role="tab" type="button" data-tab="barberias" aria-selected="false" id="tabSuper" hidden>Locales</button>
       </nav>
     </header>
 
@@ -69,13 +69,15 @@
 
     <div class="content" id="tab-horarios" role="tabpanel" hidden>
       <form id="settingsForm" class="card-form" novalidate>
-        <div class="field"><span>Logo de la barbería</span>
+        <div class="field"><span>Logo del local</span>
           <div class="logo-row">
             <img id="logoPrev" class="logo-prev" alt="Logo actual" hidden><div class="logo-empty" id="logoEmpty">Sin logo</div>
             <div class="logo-btns"><label class="btn small" for="logoFile" id="logoPick">Subir logo</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button class="btn small danger" type="button" id="logoRemove" hidden>Quitar</button></div>
           </div>
           <span class="preview">Una imagen PNG o JPG, mejor cuadrada. Se muestra arriba en la página de turnos, debajo de Altoque.</span>
         </div>
+        <label class="field" for="shopKind" id="shopKindWrap" hidden><span>Rubro</span><select id="shopKind"></select><span class="preview">Cambia los textos de tu página: barbero, estilista, manicurista, masajista…</span></label>
+        <fieldset class="field" id="themeWrap" hidden><legend><span>Color de tu página</span></legend><div id="themes" class="themes"></div></fieldset>
         <label class="field" for="shopName"><span>Nombre del local</span><input id="shopName" maxlength="40" required></label>
         <fieldset class="field days-pick"><legend><span>Días de atención</span></legend><div id="openDays"></div></fieldset>
         <div class="row2">
@@ -102,15 +104,15 @@
       </form>
     </div>
     <div class="content" id="tab-barberias" role="tabpanel" hidden>
-      <p class="lead">Todas las barberías. Cada una tiene su link, sus barberos, precios y horarios, y sus dueños solo ven lo suyo.</p>
+      <p class="lead">Todos los locales. Cada uno tiene su link, su equipo, precios y horarios, y sus dueños solo ven lo suyo.</p>
       <div id="shopsList" class="list"></div>
       <form id="newShopForm" class="card-form" novalidate>
-        <h3 class="form-h">Nueva barbería</h3>
-        <label class="field" for="nsName"><span>Nombre</span><input id="nsName" maxlength="40" placeholder="Ej: Barbería El Tano" autocomplete="off" required></label>
+        <h3 class="form-h">Nuevo local</h3>
+        <label class="field" for="nsName"><span>Nombre</span><input id="nsName" maxlength="40" placeholder="Ej: Barbería El Tano o Uñas by Sofi" autocomplete="off" required></label>
         <label class="field" for="nsSlug"><span>Link</span><input id="nsSlug" maxlength="40" placeholder="el-tano" autocomplete="off" required><span class="preview" id="nsSlugPrev"></span></label>
         <label class="field" for="nsEmail"><span>Email del dueño</span><input id="nsEmail" type="email" autocomplete="off" placeholder="dueno@gmail.com"></label>
         <label class="field" for="nsPass"><span>Contraseña temporal</span><input id="nsPass" autocomplete="off" minlength="8"><span class="preview">Se la pasás al dueño; la puede cambiar en la pestaña Cuenta.</span></label>
-        <button class="cta" type="submit">Crear barbería</button>
+        <button class="cta" type="submit">Crear local</button>
       </form>
     </div>
   </section>
@@ -119,6 +121,7 @@
   <div class="toast" id="toast" role="status" hidden></div>
 </main>
 <script src="config.js"></script>
+<script src="rubros.js"></script>
 <script src="admin.js"></script>
 <script src="admin-items.js"></script>
 <script src="admin-shops.js"></script>

@@ -5,7 +5,7 @@
 .brand{font-family:var(--display);font-weight:600;font-size:1.3rem;text-transform:uppercase;letter-spacing:.03em}
 .tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:-16px}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--red)}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--cta,var(--red))}
 .list{display:flex;flex-direction:column;gap:10px}
 .item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
 .item.off{opacity:.6}
@@ -76,3 +76,16 @@ fieldset{border:0;margin:0;padding:0}
 .theme input:checked + .sw{border-color:var(--fg);box-shadow:0 0 0 2px var(--surface) inset}
 .theme input:focus-visible + .sw{outline:2px solid var(--red);outline-offset:2px}
 .field .theme small{font-size:.75rem;letter-spacing:0;text-transform:none;font-weight:500;color:var(--fg)}
+/* Cabecera del panel con el color del local */
+.admin-top{background:var(--hero,#1f3a68);color:#fff;border-bottom:0}
+.admin-top .brand{color:#fff}
+.admin-top .back{color:#fff;opacity:.9}
+.admin-top .publink span,.admin-top .shop-pick{color:rgba(255,255,255,.7)}
+.admin-top .publink a{color:#fff}
+.admin-top .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.admin-top .publink a.btn{color:#fff}
+.admin-top .shop-pick select{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.admin-top .shop-pick select option{color:#111}
+.admin-top .tabs button{color:rgba(255,255,255,.65)}
+.admin-top .tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--cta,#ff5a63)}
+.admin-top .brand-ico{box-shadow:0 0 0 2px rgba(255,255,255,.25)}

@@ -135,7 +135,7 @@ async function loadSettings() {
     hasKindCol = "kind" in s; hasThemeCol = "theme" in s;
     $("themeWrap").hidden = !hasThemeCol;
     $("themes").replaceChildren(...Object.entries(TEMAS).map(([k, t]) => {
-      const l = el("label", "theme"); const r = input(null, { type: "radio", name: "theme", value: k }); r.checked = k === (s.theme || "azul");
+      const l = el("label", "theme"); const r = input(null, { type: "radio", name: "theme", value: k }); r.checked = k === (s.theme || "azul"); r.addEventListener("change", () => aplicarTema(k));
       const sw = el("span", "sw"); sw.style.background = `linear-gradient(135deg, ${t.hero} 0 55%, ${t.cta} 55% 100%)`;
       l.append(r, sw, el("small", null, t.nombre)); return l;
     }));
@@ -263,6 +263,7 @@ function renderShopBar() {
   $("shopPickWrap").hidden = shops.length < 2;
   pick.replaceChildren(...shops.map(x => new Option(x.name + (x.active ? "" : " (pausada)"), x.id, false, shop && x.id === shop.id)));
   $("brand").textContent = shop ? shop.name : "Panel";
+  aplicarTema(shop && shop.theme);
   const v = voc(shop && shop.kind);
   $("tabTeam").textContent = capi(v.pros); $("addBarber").textContent = `+ Agregar ${v.pro}`;
   const a = $("pubLink");

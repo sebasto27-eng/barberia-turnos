@@ -60,7 +60,7 @@ function friendly(e) {
   if (m.includes("barbers_whatsapp_digits")) return "El WhatsApp no es válido. Revisá el número.";
   if (m.includes("name_len")) return "Falta el nombre.";
   if (m.includes("services_price_pos")) return "El precio no puede ser negativo.";
-  if (m.includes("slug_ocupado") || m.includes("shops_slug_key")) return "Ese link ya lo usa otra barbería. Elegí otro.";
+  if (m.includes("slug_ocupado") || m.includes("shops_slug_key")) return "Ese link ya lo usa otro local. Elegí otro.";
   if (m.includes("shops_slug_check")) return "El link solo puede tener letras minúsculas, números y guiones (3 a 40).";
   if (m.includes("email_invalido")) return "El email no es válido.";
   if (m.includes("clave_corta")) return "La contraseña temporal tiene que tener al menos 8 caracteres.";

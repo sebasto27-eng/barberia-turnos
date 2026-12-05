@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Oswald:wght@500;600;700&family=Pacifico&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#888;font-family:Inter,sans-serif;color:#1c1f26}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;display:none}
+.s.story{height:1920px}
+.s:target{display:block}
+.navy{background:radial-gradient(120% 80% at 85% 0%,#2a4d86 0%,#1f3a68 45%,#14284a 100%);color:#fff}
+.cream{background:#f3f1ee}
+.logo{font-family:Pacifico,cursive;line-height:1.1;display:inline-block;position:relative}
+.logo::after{content:"";position:absolute;left:2%;right:0;height:.075em;bottom:.08em;border-radius:99px;background:repeating-linear-gradient(-50deg,#ff5a63 0 .09em,transparent .09em .15em,var(--st,#fff) .15em .24em,transparent .24em .3em)}
+.cream .logo,.light .logo{color:#1f3a68;--st:#1f3a68}
+.cream .logo::after{background:repeating-linear-gradient(-50deg,#c22a33 0 .09em,transparent .09em .15em,#1f3a68 .15em .24em,transparent .24em .3em)}
+h1,h2,.osw{font-family:Oswald;font-weight:700;text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+em{font-style:normal;color:#ff6b72}
+.cream em{color:#c22a33}
+.pole{position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(-45deg,#c22a33 0 22px,#fff 22px 44px,#1f3a68 44px 66px,#fff 66px 88px)}
+.ph{position:absolute;width:300px}
+.ph img{width:100%;display:block;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chip{padding:14px 26px;border-radius:99px;font-weight:700;font-size:30px;color:#fff}
+.url{font-family:Oswald;font-weight:600;font-size:40px}
+.gift{display:inline-block;background:#c22a33;color:#fff;font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:44px;padding:12px 30px;border-radius:14px;transform:rotate(-2deg)}
+
+/* ---- P1 qué es ---- */
+#p1 .top{position:absolute;left:80px;top:80px;right:80px}
+#p1 .logo{font-size:150px}
+#p1 h1{font-size:104px;margin-top:40px}
+#p1 p{font-size:36px;line-height:1.35;color:#dbe3f2;margin-top:26px;max-width:880px}
+#p1 .ph{top:640px}
+#p1 .chips{position:absolute;left:80px;right:80px;bottom:70px;justify-content:center}
+
+/* ---- P2 cómo funciona ---- */
+#p2 .head{padding:80px 80px 0}
+#p2 .k{font-family:Oswald;font-weight:600;font-size:34px;letter-spacing:.2em;color:#c22a33}
+#p2 h1{font-size:96px;color:#1f3a68;margin-top:14px}
+#p2 .grid{position:absolute;left:60px;right:60px;top:380px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#p2 .st{text-align:center}
+#p2 .st img{width:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
+#p2 .n{width:72px;height:72px;border-radius:50%;background:#1f3a68;color:#fff;font-family:Oswald;font-weight:700;font-size:40px;display:grid;place-items:center;margin:0 auto 18px}
+#p2 .st b{display:block;font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:34px;color:#1c1f26;margin-top:20px;line-height:1}
+#p2 .st small{display:block;font-size:22px;color:#5b616d;margin-top:8px;line-height:1.25}
+#p2 .wa{position:absolute;left:80px;right:80px;bottom:80px;background:#fff;border-radius:30px;padding:30px 36px;display:flex;align-items:center;gap:26px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+#p2 .wa i{flex:none;width:84px;height:84px;border-radius:50%;background:#25a85d;display:grid;place-items:center;font-style:normal;font-size:44px}
+#p2 .wa b{font-size:36px;display:block}
+#p2 .wa span{font-size:28px;color:#5b616d}
+
+/* ---- P3 precio ---- */
+#p3 .in{position:absolute;left:80px;right:80px;top:80px}
+#p3 .logo{font-size:110px}
+#p3 h1{font-size:90px;margin-top:30px}
+#p3 .card{margin-top:40px;background:#fff;color:#1c1f26;border-radius:36px;padding:44px 50px;position:relative}
+#p3 .card .gift{position:absolute;right:40px;top:-30px}
+#p3 .price{font-family:Oswald;font-weight:700;font-size:150px;color:#1f3a68;line-height:1}
+#p3 .price small{font-size:50px;color:#5b616d;font-weight:600}
+#p3 ul{list-style:none;padding:0;margin-top:26px;display:grid;gap:16px}
+#p3 li{font-size:32px;font-weight:600;display:flex;gap:16px;align-items:center}
+#p3 li::before{content:"✓";flex:none;width:44px;height:44px;border-radius:50%;background:#c22a33;color:#fff;display:grid;place-items:center;font-weight:900;font-size:26px}
+#p3 .extra{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+#p3 .extra div{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:26px;padding:24px 28px;font-size:26px;line-height:1.3;color:#dbe3f2}
+#p3 .extra b{display:block;font-family:Oswald;text-transform:uppercase;font-size:34px;color:#fff;margin-bottom:6px}
+
+/* ---- Carrusel ---- */
+.rub{color:#fff}
+.rub .k{position:absolute;left:80px;top:80px;font-family:Oswald;font-weight:600;font-size:34px;letter-spacing:.2em;opacity:.8}
+.rub h1{position:absolute;left:80px;top:130px;font-size:150px;line-height:.9}
+.rub p{position:absolute;left:80px;top:340px;width:420px;font-size:36px;line-height:1.35;opacity:.92}
+.rub p b{opacity:1}
+.rub .tags{position:absolute;left:80px;top:680px;width:420px;display:flex;flex-direction:column;gap:14px}
+.rub .tags span{align-self:flex-start;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);border-radius:99px;padding:10px 24px;font-size:28px;font-weight:600}
+.rub .ph{width:450px;right:60px;top:330px;transform:rotate(4deg)}
+.rub .foot{position:absolute;left:80px;bottom:70px;display:flex;align-items:center;gap:18px;font-size:28px;opacity:.85}
+.rub .foot .logo{font-size:52px;color:#fff;--st:#fff}
+.rub .n{position:absolute;right:80px;top:84px;font-family:Oswald;font-size:30px;opacity:.7}
+
+#c0 .in{position:absolute;left:80px;right:80px;top:90px}
+#c0 .logo{font-size:110px}
+#c0 h1{font-size:120px;margin-top:40px}
+#c0 p{font-size:36px;color:#dbe3f2;margin-top:24px;line-height:1.35}
+#c0 .fan{position:absolute;left:0;right:0;bottom:-40px;height:720px}
+#c0 .fan .ph{width:280px;top:60px}
+#c0 .sw{position:absolute;right:80px;top:96px;font-family:Oswald;font-size:34px;letter-spacing:.1em;opacity:.8}
+
+#c6 .in{position:absolute;left:80px;right:80px;top:100px;text-align:center}
+#c6 h1{font-size:104px;color:#1f3a68}
+#c6 p{font-size:36px;line-height:1.35;color:#4a505c;margin-top:26px}
+#c6 .dots{display:flex;justify-content:center;gap:22px;margin-top:50px}
+#c6 .dots span{width:90px;height:90px;border-radius:50%;box-shadow:0 8px 20px rgba(0,0,0,.15);border:6px solid #fff}
+#c6 .box{position:absolute;left:80px;right:80px;bottom:110px;background:#1f3a68;color:#fff;border-radius:40px;padding:50px;text-align:center}
+#c6 .box .logo{font-size:110px;color:#fff}
+#c6 .box .logo::after{background:repeating-linear-gradient(-50deg,#ff5a63 0 .09em,transparent .09em .15em,#fff .15em .24em,transparent .24em .3em)}
+#c6 .box .gift{margin-top:20px}
+#c6 .box .url{margin-top:24px}
+
+/* ---- Historia ---- */
+#st .in{position:absolute;left:80px;right:80px;top:170px;text-align:center}
+#st .logo{font-size:150px}
+#st h1{font-size:116px;margin-top:40px}
+#st p{font-size:40px;color:#dbe3f2;margin-top:30px;line-height:1.35}
+#st .fan{position:absolute;left:0;right:0;top:860px;height:760px}
+#st .fan .ph{width:300px}
+#st .cta{position:absolute;left:80px;right:80px;bottom:150px;text-align:center}
+#st .cta .btn{display:inline-block;background:#fff;color:#1f3a68;font-family:Oswald;font-weight:700;font-size:48px;padding:24px 54px;border-radius:99px;margin-top:24px}
+</style></head><body>
+
+<!-- Post 1 · Qué es -->
+<section class="s navy" id="p1">
+  <div class="top">
+    <div class="logo">Altoque</div>
+    <h1>Sacá tu turno<br><em>altoque</em></h1>
+    <p>Turnos online para <b>barberías, peluquerías, uñas, estética, masajes</b> y cualquier negocio que trabaje con turnos.</p>
+  </div>
+  <div class="ph" style="left:70px;transform:rotate(-8deg);top:690px"><img src="capturas/rubros/unas/celu-app-1-inicio.png"></div>
+  <div class="ph" style="left:390px;z-index:2;width:310px"><img src="capturas/rubros/barberia/celu-app-1-inicio.png"></div>
+  <div class="ph" style="left:710px;transform:rotate(8deg);top:690px"><img src="capturas/rubros/masajes/celu-app-1-inicio.png"></div>
+  <div class="pole" style="z-index:3"></div>
+</section>
+
+<!-- Post 2 · Cómo funciona -->
+<section class="s cream" id="p2">
+  <div class="head"><div class="k">CÓMO FUNCIONA</div><h1>Tu cliente reserva<br>en <span style="color:#c22a33">4 toques</span></h1></div>
+  <div class="grid">
+    <div class="st"><div class="n">1</div><img src="capturas/rubros/peluqueria/celu-app-2-servicio.png"><b>Servicio</b><small>Elige qué se hace</small></div>
+    <div class="st"><div class="n">2</div><img src="capturas/rubros/peluqueria/celu-app-3-profesional.png"><b>Con quién</b><small>Elige profesional</small></div>
+    <div class="st"><div class="n">3</div><img src="capturas/rubros/peluqueria/celu-app-4-dia-y-horario.png"><b>Cuándo</b><small>Día y horario libre</small></div>
+    <div class="st"><div class="n">4</div><img src="capturas/rubros/peluqueria/celu-app-6-reservado.png"><b>¡Listo!</b><small>Turno reservado</small></div>
+  </div>
+  <div class="wa"><i>💬</i><div><b>Y a vos te llega por WhatsApp</b><span>Sin apps, sin cuentas, sin audios eternos.</span></div></div>
+  <div class="pole"></div>
+</section>
+
+<!-- Post 3 · Precio -->
+<section class="s navy" id="p3">
+  <div class="in">
+    <div class="logo">Altoque</div>
+    <h1>Un solo plan.<br><em>Todo incluido.</em></h1>
+    <div class="card">
+      <span class="gift">1er mes gratis</span>
+      <div class="price">$14.900<small> /mes</small></div>
+      <ul>
+        <li>Profesionales ilimitados</li>
+        <li>Tu link y tu QR para reservar</li>
+        <li>Cada turno te llega por WhatsApp</li>
+        <li>Tu logo y tu color</li>
+      </ul>
+    </div>
+    <div class="extra">
+      <div><b>Pago anual</b>Pagás 10 meses y usás 12.</div>
+      <div><b>Precio fundador</b>Las primeras 10 cuentas, congelado 6 meses.</div>
+    </div>
+  </div>
+  <div class="pole"></div>
+</section>
+
+<!-- Carrusel · portada -->
+<section class="s navy" id="c0">
+  <div class="sw">DESLIZÁ →</div>
+  <div class="in">
+    <div class="logo">Altoque</div>
+    <h1>Un turnero<br>para <em>cada rubro</em></h1>
+    <p>Cada negocio con sus textos, su logo y su color.</p>
+  </div>
+  <div class="fan">
+    <div class="ph" style="left:20px;transform:rotate(-12deg);top:150px"><img src="capturas/rubros/peluqueria/celu-app-1-inicio.png"></div>
+    <div class="ph" style="left:230px;transform:rotate(-5deg);top:80px;z-index:2"><img src="capturas/rubros/unas/celu-app-1-inicio.png"></div>
+    <div class="ph" style="left:400px;top:40px;z-index:3"><img src="capturas/rubros/barberia/celu-app-1-inicio.png"></div>
+    <div class="ph" style="left:570px;transform:rotate(5deg);top:80px;z-index:2"><img src="capturas/rubros/estetica/celu-app-1-inicio.png"></div>
+    <div class="ph" style="left:780px;transform:rotate(12deg);top:150px"><img src="capturas/rubros/masajes/celu-app-1-inicio.png"></div>
+  </div>
+</section>
+
+<section class="s rub" id="c1" style="background:#1f3a68">
+  <div class="k">TURNOS PARA</div><h1>Barbería</h1>
+  <p>Corte, barba o los dos. <b>El cliente elige barbero y horario</b> sin escribirte.</p>
+  <div class="tags"><span>Corte</span><span>Corte + barba</span><span>Corte niño</span></div>
+  <div class="ph"><img src="capturas/rubros/barberia/celu-app-2-servicio.png"></div>
+  <div class="foot"><span class="logo">Altoque</span></div><div class="n">1/5</div>
+</section>
+<section class="s rub" id="c2" style="background:#3f2a7a">
+  <div class="k">TURNOS PARA</div><h1>Peluquería</h1>
+  <p>Color, alisado o brushing. <b>Cada servicio con su duración</b> y la agenda no se pisa.</p>
+  <div class="tags"><span>Corte y brushing</span><span>Color</span><span>Alisado</span></div>
+  <div class="ph"><img src="capturas/rubros/peluqueria/celu-app-2-servicio.png"></div>
+  <div class="foot"><span class="logo">Altoque</span></div><div class="n">2/5</div>
+</section>
+<section class="s rub" id="c3" style="background:#8f2d5a">
+  <div class="k">TURNOS PARA</div><h1>Uñas</h1>
+  <p>Semi, esculpidas o kapping. <b>Tus clientas reservan con su manicurista</b> a cualquier hora.</p>
+  <div class="tags"><span>Semipermanente</span><span>Esculpidas</span><span>Kapping</span></div>
+  <div class="ph"><img src="capturas/rubros/unas/celu-app-2-servicio.png"></div>
+  <div class="foot"><span class="logo">Altoque</span></div><div class="n">3/5</div>
+</section>
+<section class="s rub" id="c4" style="background:#0b525a">
+  <div class="k">TURNOS PARA</div><h1>Estética</h1>
+  <p>Faciales, pestañas y cejas. <b>Tu agenda llena</b> sin pasar el día contestando.</p>
+  <div class="tags"><span>Limpieza facial</span><span>Lifting de pestañas</span><span>Cejas</span></div>
+  <div class="ph"><img src="capturas/rubros/estetica/celu-app-2-servicio.png"></div>
+  <div class="foot"><span class="logo">Altoque</span></div><div class="n">4/5</div>
+</section>
+<section class="s rub" id="c5" style="background:#164d39">
+  <div class="k">TURNOS PARA</div><h1>Masajes</h1>
+  <p>Turnos de una hora o lo que dure tu sesión. <b>Vos atendés tranquila,</b> la agenda se llena sola.</p>
+  <div class="tags"><span>Descontracturante</span><span>Relajante</span><span>Piedras calientes</span></div>
+  <div class="ph"><img src="capturas/rubros/masajes/celu-app-2-servicio.png"></div>
+  <div class="foot"><span class="logo">Altoque</span></div><div class="n">5/5</div>
+</section>
+
+<section class="s cream" id="c6">
+  <div class="in">
+    <h1>¿Tu rubro<br>no está?</h1>
+    <p>Si trabajás con turnos, te sirve: tatuajes, kinesiología, nutrición, clases y más. Elegís tu rubro y tu color desde el panel.</p>
+    <div class="dots"><span style="background:#1f3a68"></span><span style="background:#3f2a7a"></span><span style="background:#8f2d5a"></span><span style="background:#0b525a"></span><span style="background:#164d39"></span><span style="background:#8f3a20"></span><span style="background:#161616"></span></div>
+  </div>
+  <div class="box"><div class="logo">Altoque</div><div><span class="gift">1er mes gratis</span></div><div class="url">altoqueturnos.click</div></div>
+  <div class="pole"></div>
+</section>
+
+<!-- Historia -->
+<section class="s story navy" id="st">
+  <div class="in">
+    <div class="logo">Altoque</div>
+    <h1>Sacá tu turno<br><em>altoque</em></h1>
+    <p>Barberías · Peluquerías · Uñas<br>Estética · Masajes · y más</p>
+  </div>
+  <div class="fan">
+    <div class="ph" style="left:60px;transform:rotate(-9deg);top:60px"><img src="capturas/rubros/unas/celu-app-4-dia-y-horario.png"></div>
+    <div class="ph" style="left:390px;z-index:2;width:310px"><img src="capturas/rubros/peluqueria/celu-app-6-reservado.png"></div>
+    <div class="ph" style="left:720px;transform:rotate(9deg);top:60px"><img src="capturas/rubros/masajes/celu-app-2-servicio.png"></div>
+  </div>
+  <div class="cta"><span class="gift">1er mes gratis</span><br><span class="btn">altoqueturnos.click</span></div>
+  <div class="pole"></div>
+</section>
+</body></html>

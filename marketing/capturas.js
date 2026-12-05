@@ -9,6 +9,7 @@ const DATA = {
   unas: { s: [['Semipermanente', 12000], ['Esculpidas', 18000], ['Kapping', 15000], ['Retiro', 5000]], p: ['Sofía', 'Camila'] },
   masajes: { s: [['Descontracturante', 20000], ['Relajante', 18000], ['Piedras calientes', 25000]], p: ['Lucía', 'Martín'] },
   peluqueria: { s: [['Corte y brushing', 15000], ['Color', 30000], ['Alisado', 45000]], p: ['Vale', 'Romi'] },
+  estetica: { s: [['Limpieza facial', 16000], ['Lifting de pestañas', 14000], ['Perfilado de cejas', 7000]], p: ['Mica', 'Flor'] },
 }[KIND];
 const d = new Date(); d.setDate(d.getDate() + 1); while (![1, 2, 3, 4, 5, 6].includes(d.getDay())) d.setDate(d.getDate() + 1);
 const ymd = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;

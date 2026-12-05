@@ -5,7 +5,7 @@ Orden sugerido para subir (de más viejo a más nuevo, así queda bien en el per
 2. post-2-como-funciona.png
 3. post-1-que-es.png
 4. carrusel (7 imágenes, en orden)
-5. reel-todos-los-rubros.mp4
+5. reel-todos-los-rubros-carlos.mp4 (o la versión -franco)
 Fijá en el perfil: post 1, post 2 y el reel.
 
 ---
@@ -66,7 +66,7 @@ Barbería, peluquería, uñas, estética, masajes… cada negocio con sus servic
 
 #turnosonline #agendaonline #barberia #peluqueria #uñas #estetica #masajes #manicura #pestañas
 
-## Reel · Todos los rubros (voz de Sol, 19 s)
+## Reel · Todos los rubros (locutor, 19 s)
 ¿Barbería, peluquería, uñas, estética o masajes? 👀
 Tus clientes sacan turno solos en 4 toques y a vos te llega por WhatsApp.
 
